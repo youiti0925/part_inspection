@@ -11,6 +11,9 @@ import { codeOf } from './_code.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
+/** 読む元(src/App.jsx か、段10 で小物を出した src/OperationsSimulationPanel.jsx)の台帳上の名前。 */
+const fromRel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
+
 /** App.jsx の字+移した先の字(App.jsx が先・位置の読み方は変わらない)。 */
 export function readAppPlus(appPath = path.join(ROOT, 'src', 'App.jsx')) {
   if (appPath instanceof URL) appPath = fileURLToPath(appPath);
@@ -20,7 +23,7 @@ export function readAppPlus(appPath = path.join(ROOT, 'src', 'App.jsx')) {
   const seen = new Set();
   const parts = [app];
   for (const m of mf.moves) {
-    if (m.from !== 'src/App.jsx' || seen.has(m.to)) continue;
+    if (m.from !== fromRel(appPath) || seen.has(m.to)) continue;
     seen.add(m.to);
     const p = path.join(ROOT, m.to);
     if (fs.existsSync(p)) parts.push(fs.readFileSync(p, 'utf8'));
@@ -36,7 +39,7 @@ export function codeOfPlus(appPath = path.join(ROOT, 'src', 'App.jsx')) {
   const seen = new Set();
   const parts = [codeOf(appPath)];
   for (const m of mf.moves) {
-    if (m.from !== 'src/App.jsx' || seen.has(m.to)) continue;
+    if (m.from !== fromRel(appPath) || seen.has(m.to)) continue;
     seen.add(m.to);
     const p = path.join(ROOT, m.to);
     if (fs.existsSync(p)) parts.push(codeOf(p));

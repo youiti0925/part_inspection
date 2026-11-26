@@ -1983,6 +1983,50 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "b6bc112ef6a23c2a687a14f910c7572daf5a1405",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/panelBits.js",
+   "decls": [
+    {
+     "name": "ABSENCE_DAY_CHOICES",
+     "sha256": "8dcf980456d08d8f2bdc611574e3832759751ddeadd25bee8405a104d36cc824",
+     "chars": 50,
+     "lines": 1
+    },
+    {
+     "name": "OVERTIME_EXTRA_CHOICES",
+     "sha256": "ba924c4d908329d311d59eaf83400bc76324813a84cfe727fae603de5bd5222b",
+     "chars": 236,
+     "lines": 5
+    },
+    {
+     "name": "isNum",
+     "sha256": "048d3a266ad145a8e59de733e2e8eb4584edfcebd941d3bb51b41cba259be1dc",
+     "chars": 65,
+     "lines": 1
+    },
+    {
+     "name": "pad2",
+     "sha256": "ba0ef2e2657c8c38102c7ea1f36c5d5fc1edd7fd64e0f7e8990003fccdac07da",
+     "chars": 47,
+     "lines": 1
+    },
+    {
+     "name": "SELECT_CLASS",
+     "sha256": "cd3623a9e81e91cf7fc905187e26cafad20ca908e3ab92fd7f98954633d62d81",
+     "chars": 149,
+     "lines": 1
+    },
+    {
+     "name": "REALISM_TAP",
+     "sha256": "664c5db0721dc3d094a676db4b298df4ca5296b362543e9daa6920c29806856d",
+     "chars": 56,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

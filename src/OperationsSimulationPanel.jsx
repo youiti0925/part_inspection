@@ -231,6 +231,7 @@ import {
   readOpsimLotFocus, readOpsimPriorityClass, lotFocusScenarioOf, lotFocusBasisLine, priorityClassBasisLine,
   TEMPLATE_PREF_MODE_KEY, TEMPLATE_PREF_MODE_CHOICES, TEMPLATE_PREF_MODE_LABEL, TEMPLATE_PREF_MODE_FACT, readOpsimTemplatePrefMode,
 } from './opsim/realism.js';
+import { ABSENCE_DAY_CHOICES, OVERTIME_EXTRA_CHOICES, SELECT_CLASS, REALISM_TAP, isNum, pad2 } from './opsim/panel/panelBits.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // -----------------------------------------------------------------------------
 // 決め打ちの値。🚨 ここ以外に散らかさない。
@@ -529,25 +530,15 @@ const ENABLED_SCENARIOS = Object.freeze(['normal', 'overtime', 'absence', 'allSk
 /** 休みを入れる日を数える時の「働く日」。normalizeInput の DEFAULT_WORKDAYS と同じ月〜金。 */
 const ABSENCE_WORKDAYS = Object.freeze([1, 2, 3, 4, 5]);
 /** 休みにできる日数の選択肢（指示書5.8-3「1日または2日休み」）。 */
-const ABSENCE_DAY_CHOICES = Object.freeze([1, 2]);
 
 /**
  * 追記(2026-08-29 契約C2): 残業の量の3択。既定は満額(従来どおり)。
  *   ＋30/＋60 は scenario.overtimeExtraMinutes として送るだけで、分数の解釈
  *   (min(定時+刻み, policyの540分)) は normalizeInput が決める。ここで分数を計算しない。
  */
-const OVERTIME_EXTRA_CHOICES = Object.freeze([
-  { key: '30', label: '＋30分', hint: '定時に30分だけ足す' },
-  { key: '60', label: '＋60分', hint: '定時に60分だけ足す' },
-  { key: 'full', label: '満額(9時間)', hint: '1日の直接作業を540分(policyの満額)として数える。従来どおり' },
-]);
 
 const MS_HOUR = 3600000;
 
-// -----------------------------------------------------------------------------
-// 小さい道具。🚨 数は必ず丸めてから文字にする（0.30000000000000004 を出さない）。
-// -----------------------------------------------------------------------------
-const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 const round1 = (n) => Math.round((Number(n) || 0) * 10) / 10;
 
 /**
@@ -582,7 +573,6 @@ const roundToStep = (n, step) => {
   const s = Number(step) > 0 ? Number(step) : 0.1;
   return Math.round((Number(n) || 0) / s) * s;
 };
-const pad2 = (n) => String(n).padStart(2, '0');
 const ymdOf = (ms) => {
   const d = new Date(ms);
   return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
@@ -713,7 +703,6 @@ function PickerRow({ label, children, note }) {
 }
 
 /** 選び直すと計算をやり直す物。狭い画面でも押せるよう、高さは 40px を割らない。 */
-const SELECT_CLASS = 'min-h-[40px] max-w-full rounded-lg border border-slate-300 bg-white px-2 text-xs font-bold text-slate-700 disabled:opacity-40';
 
 function NoticeBar({ tone = 'slate', icon: Icon, children }) {
   const tones = {
@@ -742,7 +731,6 @@ function NoticeBar({ tone = 'slate', icon: Icon, children }) {
 //   表({id:n}) だと merge:true で1件消しても消えない（2026-07-26 の穴）。
 // =============================================================================
 /** 押す物は 44px 以上・文字は 12px 以上（text-xs = 12px）。 */
-const REALISM_TAP = { minHeight: 'max(2.75rem, 44px)' };
 
 /** 1つぶんの札の並び。⚠ 目印(data-*)は文言ではなく鍵で付ける（言い方を直しても見張りが赤にならない為）。 */
 function RealismPicks({ name, value, choices, onPick, canEdit }) {
