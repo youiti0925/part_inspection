@@ -53,3 +53,7 @@ auth_export/
 # デプロイのたびに数百MBになるのでコミットしない。dist と同じ扱い。
 .hosting-attic/
 .vite-cache-k9
+
+
+# Python
+__pycache__/
