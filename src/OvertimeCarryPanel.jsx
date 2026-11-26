@@ -2,6 +2,8 @@
 // 目的: 「あふれるか」の先の「だから残業は何時間・どこで・いつ」「持ち越しはいつ無くなるか・早く無くすには残業はいくつ」を 一番上の1行で答える。
 // 数は作らない(src/domain/sapOvertime.js と sapGroups.js の答えを置くだけ)。残業の上限(1人1日)と 片付ける目標は 画面で変えられる(おすすめ=上限 2h)。
 // 入力: orders・基準時刻・台数/人数/掛け持ちの設定(今の画面と同じ)・数える資源(機械/人)
+// 出力: 画面(機械グループの一番上の1行: 残業はいくつ要るか・持ち越しはいつ無くなるか)。上限と目標の入力は画面の中の状態だけ
+// 呼ぶ人: src/MachineGroupView.jsx(旗 feature:sapSort が ON の時だけ)
 // 触る外の物: なし(Firebase・ネットワーク・保存に触れない。画面の中の状態だけ)
 // 確かめ方: node --test src/domain/__tests__/sapOvertime.test.mjs / sap-demo.html で実データを選ぶ
 import React, { useMemo, useState } from 'react';

@@ -1,7 +1,8 @@
 // 🔤 画面の言葉の辞書(labels/1): 「アプリの言葉を全部編集できる」形の土台。辞書が空なら画面は1文字も変わらない
-// 目的: 司令塔・グループごとに画面の言葉(単語・画面名・見出し・ボタン)を変えられる様にする。今の文字をコードに残し、上書きだけをデータで持つ。
+// 目的: 「裏方(画面なし) → 画面の言葉の辞書」 司令塔・グループごとに画面の言葉(単語・画面名・見出し・ボタン)を変えられる様にする。今の文字をコードに残し、上書きだけをデータで持つ。
 // 入力: t('機械の場所の目印', '今の文字') / 辞書 { schema:'labels/1', words:{単語:置き換え}, keys:{目印:文字} }(重ね方: コードの今の文字 → 種類の既定 → 司令塔 → グループ)
 // 出力: 文字列(辞書に無い・壊れている時は 今の文字のまま。例外は投げない)
+// 呼ぶ人: src/MachineGroupView.jsx・src/SapProgressPanel.jsx・src/SapSortAdmin.jsx・src/domain/sapSortEdit.js
 // 触る外の物: なし(メモリの中だけ・Firebase に触れない)。置き場の設計は docs/設計_最上位司令塔とSAP工程の登録_1125.md §3
 // 確かめ方: node --test src/domain/__tests__/labels.test.mjs
 import { LABEL_CATALOG, COMMON_WORDS, KIND_LABEL_DEFAULTS } from './labelsDefault.js';

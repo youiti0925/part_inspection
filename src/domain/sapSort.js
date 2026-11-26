@@ -1,7 +1,8 @@
 // 🗂 SAP 工程の仕分けの登録を読んで、1つの工程を「どの司令塔のどのグループか」に分ける(純粋関数)
-// 目的: 今まで sapProgress.js・sapBoard.js・束を作る係(feed.py)に別々に書いてあった分類表を、登録 sap-sort/1(sap_sort.default.json)1つにまとめる。
+// 目的: 「裏方(画面なし) → SAP 工程の仕分けの登録を読む」 今まで sapProgress.js・sapBoard.js・束を作る係(feed.py)に別々に書いてあった分類表を、登録 sap-sort/1(sap_sort.default.json)1つにまとめる。
 // 入力: classifyOp(作業テキスト, 作業区, 登録) / validateSapSort(登録) / resolveSapSort(登録の候補)
 // 出力: { name, kind, group, commander }(kind: machine / inspect / wash / misc)・並び順・アプリ別の作業区
+// 呼ぶ人: src/domain/sapProgress.js・sapBoard.js・machineDigest.js・sapSortStore.js・sapSortEdit.js・src/SapProgressPanel.jsx・SapSortAdmin.jsx・TopPublishBar.jsx
 // 触る外の物: なし(同梱の JSON を読むだけ・Firebase・ネットワーク・保存に触れない)。今使う登録の差し替え(setActiveSapSort)はメモリの中だけ
 // 確かめ方: node --test src/domain/__tests__/sapSort.test.mjs
 import bundled from './sap_sort.default.json' with { type: 'json' };

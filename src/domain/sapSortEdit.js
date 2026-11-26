@@ -1,7 +1,8 @@
 // ✏ SAP 工程の仕分けの登録を「直す」ための部品(純粋関数・保存はしない)
-// 目的: 管理者の登録画面(SapSortAdmin.jsx)が使う、作業区 → グループの付け替え・重ね入れ・テンプレートの結びつけ・辞書の書き換え・保存前の「今 → 変えた後」の比べ。登録は元を変えず新しい物を返す。
+// 目的: 「マスタ設定 → SAP 工程の仕分けの登録を直す部品」 管理者の登録画面(SapSortAdmin.jsx)が使う、作業区 → グループの付け替え・重ね入れ・テンプレートの結びつけ・辞書の書き換え・保存前の「今 → 変えた後」の比べ。登録は元を変えず新しい物を返す。
 // 入力: 登録 sap-sort/1・作業区の番号(文字)・グループの目印 / 仕分ける行 [{ text, code, n }] / 辞書 labels/1
 // 出力: 新しい登録・数え直した表(グループごとの件数の 今 → 変えた後・未分類・全体の和が変わらない事)・画面に出す文字列
+// 呼ぶ人: src/SapSortAdmin.jsx・src/SapProgressPanel.jsx
 // 触る外の物: なし(ネットワーク・Firebase・保存に触れない。保存は sapSortStore.js の saveSapSort=管理者だけ)
 // 確かめ方: node --test src/domain/__tests__/sapSortEdit.test.mjs
 import { validateSapSort, groupsOfWc, withTemplateOps } from './sapSort.js';

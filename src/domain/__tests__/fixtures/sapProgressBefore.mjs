@@ -2,6 +2,7 @@
 // 目的: 11-25 に分類表を登録 sap-sort/1 へ集約する前の readWorkName と、それを使う集計を、そのまま残す。切り替え後との差 0 を数字で比べる為だけに使う
 // 入力: コミット 4e29a6f の src/domain/sapProgress.js(1文字も変えていない・下の本文)
 // 出力: 本文のとおり(readWorkName・buildOrders・loadByGroup など)
+// 呼ぶ人: src/domain/__tests__/sapSort.test.mjs・sapSortStore.test.mjs(切り替え前後の差 0 を数字で比べる試験だけ)
 // 触る外の物: なし
 // 確かめ方: node --test src/domain/__tests__/sapSort.test.mjs
 // 🏭 SAP 工程の進み(純粋関数・部品検査に届く見込みと機械グループの負荷)

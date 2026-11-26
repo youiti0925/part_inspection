@@ -2,6 +2,7 @@
 // 目的: ①作業区を機械のグループ(旋盤・研削…)へ仕分ける ②検査テンプレートを SAP の作業区に結びつける ③画面の言葉(辞書)を変える。直した所は「保存」を押した時の1件だけ書く(読み取りは増やさない)
 // 入力: loader(登録を読む=開いた時に1回だけ)・saver(保存=管理者だけ通る)・userName・templates/modelTemplates(結びつけの選び肢)・groupLabels(グループの辞書)。SAP の表の行は sapSortEdit.js の置き場から(端末の中だけ)
 // 呼ぶ人: App.jsx のマスタ設定(SapProgressPanel の下)
+// 出力: 画面(作業区 → グループの仕分け・テンプレートとの結びつけ・辞書の編集)。保存は渡された saver が行う
 // 触る外の物: 保存だけ(saver 経由で settings/sap_sort の1文書)。管理者でない人は見るだけ(押しても書かない)
 // 確かめ方: node --test src/domain/__tests__/sapSortEdit.test.mjs ／ エミュレータの実画面(docs/登録画面_1126)
 import { useEffect, useMemo, useState } from 'react';

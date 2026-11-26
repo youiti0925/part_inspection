@@ -1,7 +1,8 @@
 // 🗄 SAP 工程の仕分けの登録の置き場: 読む(開いた時に1回・同じ日は端末の控え)・書く(管理者だけ)・未分類の数え方
-// 目的: 登録 sap-sort/1 を Firestore の settings/sap_sort(1文書)に置く。Firestore は「配列の中の配列」を入れられないので、入れる時に形を変えて読む時に戻す。
+// 目的: 「裏方(画面なし) → SAP 工程の仕分けの登録の置き場」 登録 sap-sort/1 を Firestore の settings/sap_sort(1文書)に置く。Firestore は「配列の中の配列」を入れられないので、入れる時に形を変えて読む時に戻す。
 // 入力: provider(getOne/save を持つ窓口)・名前空間・登録・使う人({ name }) / 仕分ける行 [{ text, code }]
 // 出力: 読み込み結果 { reg, usedDefault, errors, source, commanderLabels } / 保存(管理者でなければ SapSortError で拒む)/ 未分類の件数と作業区の一覧
+// 呼ぶ人: src/App.jsx(開いた時に1回読む)・src/SapSortAdmin.jsx・src/SapProgressPanel.jsx・src/MachineGroupView.jsx・src/TopPublishBar.jsx・src/domain/machineDigest.js・sapSortEdit.js
 // 触る外の物: 窓口経由の settings/sap_sort の読み書きだけ(呼ぶ側が窓口を渡す)・端末の localStorage(控え・旗)。本番へ書く道はここだけで、管理者の区別を通らないと開かない
 // 確かめ方: node --test src/domain/__tests__/sapSortStore.test.mjs ／ emulator: node scripts/verify-sap-sort-emulator.mjs
 import { validateSapSort, resolveSapSort, DEFAULT_SAP_SORT, classifyCore, groupsOfWc, overlapMarks, setActiveSapSort } from './sapSort.js';

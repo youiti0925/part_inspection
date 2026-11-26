@@ -4,6 +4,7 @@
 // 入力: 環境変数 VITE_USE_EMULATOR=1・FIRESTORE_EMULATOR_HOST=127.0.0.1:ポート・FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:ポート(エミュレータは呼ぶ側が起動・本番へは繋がない)
 //       SYNTH_APP_XLSX=アプリ用に絞った作り物の xlsx(無ければ python で作る)・SYNTH_BASE_DATE=基準日(既定 2026-11-26)
 // 出力: 各確認の ✅/❌ と、最後に RESULT: OK / RESULT: FAIL(失敗があれば終了値 1)。SEED_ONLY=1 なら載せた後に止まらず終了(③の画面の確かめ用に載せたままにする)
+// 呼ぶ人: 人(機械の集計を最上位司令塔へ載せる道を、本物の Firestore の決まりで確かめたい時)。npm run check には入っていない(エミュレータが要る)
 // 触る外の物: 127.0.0.1 のエミュレータだけ(demo- で始まるプロジェクト)・作り物の xlsx の読み取り。本番・.env.local・ネットワークの外には触れない
 // 確かめ方: node scripts/verify-top-machine-emulator.mjs
 import './net-guard.mjs';

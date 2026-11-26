@@ -2,6 +2,7 @@
 // 目的: 試験の見本窓口でなく、本物の Firestore の決まり(配列の中の配列を断る・firestore.rules)で 登録の保存→読み戻し・辞書の保存→読み戻し・管理者でない時の拒みを確かめる。
 // 入力: 環境変数 VITE_USE_EMULATOR=1・FIRESTORE_EMULATOR_HOST=127.0.0.1:ポート・FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:ポート(エミュレータは呼ぶ側が起動・本番へは繋がない)
 // 出力: 各確認の ✅/❌ と、最後に RESULT: OK / RESULT: FAIL(失敗があれば終了値 1)
+// 呼ぶ人: 人(SAP 仕分けの登録・辞書の保存と読み戻しを、本物の Firestore の決まりで確かめたい時)。npm run check には入っていない(エミュレータが要る)
 // 触る外の物: 127.0.0.1 のエミュレータだけ(demo- で始まるプロジェクト)。本番・.env.local・ネットワークの外には触れない
 // 確かめ方: node scripts/verify-sap-sort-emulator.mjs(エミュレータの起動は docs でなくこの先頭コメントの環境変数を参照)
 import './net-guard.mjs';
