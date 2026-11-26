@@ -1515,6 +1515,43 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "bb773d4758f2f142666a093959c869771b9204a4",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/GrowthView.jsx",
+   "decls": [
+    {
+     "name": "GROWTH_SORTS",
+     "sha256": "987cc0ec4b94f0320f3fd8f39b637a3658cea6c37a217b422aef578debbf1a17",
+     "chars": 194,
+     "lines": 7
+    },
+    {
+     "name": "GrowthTierBadge",
+     "sha256": "197ad1bbd46a9b765cca68dbdf8ff39f1a1eef4d440c6b7282655a0c8ffd26ba",
+     "chars": 810,
+     "lines": 12
+    },
+    {
+     "name": "GrowthBaselineBadge",
+     "sha256": "eaf85f4a7930f7f721eb51b402d9993e081da6c61e7750507a543f83c2ce9703",
+     "chars": 704,
+     "lines": 14
+    },
+    {
+     "name": "GrowthView",
+     "sha256": "a2ffcd0857f1b556332513c638a983befe74567d6815930ca5026c545f7c88b3",
+     "chars": 20468,
+     "lines": 303
+    }
+   ],
+   "droppedImports": [
+    "normalizeTrainingConfig(./domain/traineeProgress.js)",
+    "collectTraineeCells(./domain/traineeProgress.js)",
+    "buildTraineeReport(./domain/traineeProgress.js)",
+    "traineeTargetSecOf(./domain/measureWindow.js)"
+   ]
   }
  ]
 }
