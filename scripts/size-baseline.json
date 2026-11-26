@@ -1,0 +1,702 @@
+{
+ "_これは何": "src の各ファイルの行数の台帳(増えたら赤)。下げる時だけ --update。上げる更新には --reason \"20字以上\" が要り、_履歴に残る。",
+ "_更新日": "2026-11-26",
+ "_履歴": [
+  "2026-11-26 size 部品の分割の骨組み(段2): 1101f11 の今の値で台帳を新しく作る(600行超 40 本・2万字超 73 本を凍結)"
+ ],
+ "summary": {
+  "count": 394,
+  "over600": 40,
+  "max": 37873
+ },
+ "bigChars": {
+  "src/App.jsx": {
+   "chars": 2447552,
+   "reason": "本体。分割(段4〜9)で減らす物・凍結"
+  },
+  "src/AppFeedback.jsx": {
+   "chars": 22493,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/AppNotice.jsx": {
+   "chars": 29352,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/HelpManual.jsx": {
+   "chars": 26313,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/KnowledgeCourses.jsx": {
+   "chars": 58737,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/LiveCamera.jsx": {
+   "chars": 86546,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/MachineGroupView.jsx": {
+   "chars": 21790,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/ModelMasterPanel.jsx": {
+   "chars": 44771,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/OperationsSimulationPanel.jsx": {
+   "chars": 262008,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/ReworkAnalysisPanel.jsx": {
+   "chars": 25722,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/SapDueList.jsx": {
+   "chars": 35674,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/SapProgressPanel.jsx": {
+   "chars": 29943,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/SkillMap.jsx": {
+   "chars": 37258,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/SoloDependencyPanel.jsx": {
+   "chars": 30991,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/StarChartView.jsx": {
+   "chars": 38021,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/StrictModeManager.jsx": {
+   "chars": 36349,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/VideoEditor.jsx": {
+   "chars": 168611,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/VideoLibrary.jsx": {
+   "chars": 30613,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/VideoStudio.jsx": {
+   "chars": 118726,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/WorkStandardModals.jsx": {
+   "chars": 21874,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/WorkerProfilesEditor.jsx": {
+   "chars": 28407,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/contact/ContactHub.jsx": {
+   "chars": 48042,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/contact/ContactKit.jsx": {
+   "chars": 344996,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/data/provider.js": {
+   "chars": 24694,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/contactBoard.js": {
+   "chars": 23440,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/finishEta.js": {
+   "chars": 22108,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/fullPair/scheduler.mjs": {
+   "chars": 22990,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/importMarkBackfill.js": {
+   "chars": 28829,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/liveSession.js": {
+   "chars": 22972,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/calendar.js": {
+   "chars": 52486,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/education.js": {
+   "chars": 33897,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/equipmentCapacity.js": {
+   "chars": 26944,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/explain.js": {
+   "chars": 22806,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/forecast.js": {
+   "chars": 29667,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/historyEligibility.js": {
+   "chars": 30345,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/interruptionRate.js": {
+   "chars": 20129,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/monthly.js": {
+   "chars": 44826,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/normalizeInput.js": {
+   "chars": 70899,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/priority.js": {
+   "chars": 34826,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/resample.js": {
+   "chars": 27510,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/reworkRate.js": {
+   "chars": 21457,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/scenarios.js": {
+   "chars": 25638,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/sharedWorkerPlan.js": {
+   "chars": 54250,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/simulate.js": {
+   "chars": 112755,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/workerAvailability.js": {
+   "chars": 21702,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/operationsSimulation/workerSpeed.js": {
+   "chars": 20016,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/parallelLab/lotPair.js": {
+   "chars": 31821,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/progressSheet.js": {
+   "chars": 57325,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/saveOrder.js": {
+   "chars": 28829,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/soloDependency.js": {
+   "chars": 32792,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/videoProject.js": {
+   "chars": 26663,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/domain/workTimeGuard.js": {
+   "chars": 21132,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/goal/GoalLayerView.jsx": {
+   "chars": 23140,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/mapviews/MapViewLanes.jsx": {
+   "chars": 42471,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/mapviews/MapViewTimeline.jsx": {
+   "chars": 59349,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/Board.jsx": {
+   "chars": 103459,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/DecisionBoard.jsx": {
+   "chars": 26138,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/DueCalendar.jsx": {
+   "chars": 40142,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/Header.jsx": {
+   "chars": 120852,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/Monthly.jsx": {
+   "chars": 30727,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/PersonDay.jsx": {
+   "chars": 24320,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/SharedWorkerPlan.jsx": {
+   "chars": 38384,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/Side.jsx": {
+   "chars": 41102,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/TodayOrders.jsx": {
+   "chars": 24049,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/nextMonth/NextMonthPlan.jsx": {
+   "chars": 38673,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/nextMonth/model.js": {
+   "chars": 25944,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/parallelLab/LotPairLab.jsx": {
+   "chars": 40255,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/parallelLab/ParallelLabPanel.jsx": {
+   "chars": 35505,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/planControl/PlanControlPanel.jsx": {
+   "chars": 24868,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/opsim/realism.js": {
+   "chars": 24499,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/useOperationsSimulation.js": {
+   "chars": 27576,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/videoExport.js": {
+   "chars": 24388,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/workers/operationsSimulation.worker.js": {
+   "chars": 61414,
+   "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  }
+ },
+ "files": {
+  "src/App.jsx": 37873,
+  "src/AppFeedback.jsx": 369,
+  "src/AppNotice.jsx": 485,
+  "src/ArrivalCheck.jsx": 165,
+  "src/DataUsageTable.jsx": 365,
+  "src/DriveFileViewer.jsx": 166,
+  "src/ErrorBoundary.jsx": 118,
+  "src/HelpManual.jsx": 600,
+  "src/IncomingArrivals.jsx": 283,
+  "src/InspectArrivalSection.jsx": 42,
+  "src/InspectArrivalView.jsx": 184,
+  "src/InspectWhoView.jsx": 112,
+  "src/JuggleGuideSwitch.jsx": 49,
+  "src/KnowledgeCourses.jsx": 988,
+  "src/LiveCamera.jsx": 1786,
+  "src/LotDuplicatesPanel.jsx": 53,
+  "src/LotImportPanels.jsx": 128,
+  "src/LotsReadNotice.jsx": 56,
+  "src/MachineGroupView.jsx": 180,
+  "src/MarkCanvas.jsx": 381,
+  "src/MascotFx.jsx": 172,
+  "src/MasterPropagateModal.jsx": 104,
+  "src/MimamoriCard.jsx": 134,
+  "src/MinorReportLedgerModal.jsx": 194,
+  "src/ModelMasterPanel.jsx": 573,
+  "src/OperationsSimulationPanel.jsx": 5256,
+  "src/PartsVideoHub.jsx": 178,
+  "src/PendingImportPanel.jsx": 58,
+  "src/ProgressImportExtras.jsx": 132,
+  "src/ProgressSheetMapPanel.jsx": 284,
+  "src/QsDaysPropagate.jsx": 70,
+  "src/RecipeMarks.jsx": 117,
+  "src/ReworkAnalysisPanel.jsx": 374,
+  "src/ReworkKindEditor.jsx": 57,
+  "src/RotaryMeasurements.jsx": 235,
+  "src/SapArrivalStrip.jsx": 47,
+  "src/SapDueList.jsx": 414,
+  "src/SapProgressPanel.jsx": 335,
+  "src/ShrinkConfirm.jsx": 62,
+  "src/SignoffModal.jsx": 244,
+  "src/SjhGuide.jsx": 17,
+  "src/SkillMap.jsx": 550,
+  "src/SoloDependencyPanel.jsx": 539,
+  "src/StandardChangeBanner.jsx": 135,
+  "src/StarChartView.jsx": 769,
+  "src/StrictModeManager.jsx": 495,
+  "src/TemplateSkipPanel.jsx": 211,
+  "src/TemplateSyncPanel.jsx": 209,
+  "src/VideoEditor.jsx": 3045,
+  "src/VideoLibrary.jsx": 667,
+  "src/VideoStudio.jsx": 1741,
+  "src/WorkStandardModals.jsx": 380,
+  "src/WorkerAvatar.jsx": 26,
+  "src/WorkerProfilesEditor.jsx": 437,
+  "src/ZoneTravelSettings.jsx": 93,
+  "src/calendar/FactoryCalendarPanel.jsx": 159,
+  "src/calendar/saveFactoryCalendar.js": 9,
+  "src/contact/ContactHub.jsx": 757,
+  "src/contact/ContactKit.jsx": 5039,
+  "src/data/capabilities.js": 152,
+  "src/data/connectPocketbase.js": 63,
+  "src/data/docMerge.js": 95,
+  "src/data/outbox.js": 231,
+  "src/data/payloadHash.js": 63,
+  "src/data/pbClient.js": 217,
+  "src/data/pbDocStore.js": 387,
+  "src/data/pocketbaseBackend.js": 440,
+  "src/data/provider.js": 511,
+  "src/data/queryLocal.js": 189,
+  "src/data/routes.js": 325,
+  "src/data/sentinels.js": 160,
+  "src/domain/__tests__/_code.mjs": 318,
+  "src/domain/__tests__/flowScan.mjs": 224,
+  "src/domain/achieveShelf.js": 215,
+  "src/domain/appFeedback.js": 182,
+  "src/domain/appNotices.js": 143,
+  "src/domain/appVersion.js": 246,
+  "src/domain/arrivalActual.js": 225,
+  "src/domain/arrivalSplits.js": 220,
+  "src/domain/autoOpportunity.js": 212,
+  "src/domain/autoOpportunityReport.js": 136,
+  "src/domain/backupBundle.js": 237,
+  "src/domain/batchLiveTime.js": 68,
+  "src/domain/completeSplit.js": 114,
+  "src/domain/contactBoard.js": 499,
+  "src/domain/dailyWork.js": 170,
+  "src/domain/diagramOffload.js": 216,
+  "src/domain/directWork.js": 127,
+  "src/domain/dispatchWords.js": 139,
+  "src/domain/dueConflict.js": 180,
+  "src/domain/dueDefense.js": 356,
+  "src/domain/editHistory.js": 241,
+  "src/domain/educationEvents.js": 349,
+  "src/domain/factoryCalendar.js": 501,
+  "src/domain/fileOffload.js": 84,
+  "src/domain/finishEta.js": 573,
+  "src/domain/fullPair/arrivalExecution.mjs": 130,
+  "src/domain/fullPair/fieldPlan.mjs": 87,
+  "src/domain/fullPair/fixture.mjs": 10,
+  "src/domain/fullPair/input.mjs": 76,
+  "src/domain/fullPair/scheduler.mjs": 334,
+  "src/domain/fullPair/workSurface.mjs": 96,
+  "src/domain/goal/effectiveGate.js": 59,
+  "src/domain/goal/fiscalMath.js": 22,
+  "src/domain/goal/occurrence.js": 34,
+  "src/domain/goal/pager.js": 24,
+  "src/domain/goal/portfolioPlanner.js": 66,
+  "src/domain/goal/verdictEngine.js": 55,
+  "src/domain/imageBudget.js": 105,
+  "src/domain/importExistingCheck.js": 80,
+  "src/domain/importMarkBackfill.js": 703,
+  "src/domain/importPlan.js": 375,
+  "src/domain/incomingWork.js": 23,
+  "src/domain/interruptionLog.js": 135,
+  "src/domain/itemMaster.js": 147,
+  "src/domain/juggleGuide.js": 262,
+  "src/domain/juggleGuideSwitch.js": 3,
+  "src/domain/knowledgeCourses.js": 452,
+  "src/domain/layoutMode.js": 139,
+  "src/domain/liveDataUsage.js": 477,
+  "src/domain/liveRecording.js": 391,
+  "src/domain/liveSession.js": 609,
+  "src/domain/lotCapacity.js": 267,
+  "src/domain/lotCapacityGate.js": 59,
+  "src/domain/lotDuplicates.js": 107,
+  "src/domain/lotPriority.js": 134,
+  "src/domain/lotRemaining.js": 98,
+  "src/domain/lotSavePipeline.js": 213,
+  "src/domain/lotSavePolicy.js": 60,
+  "src/domain/lotStartGuard.js": 81,
+  "src/domain/lotsDeltaController.js": 338,
+  "src/domain/lotsDeltaSync.js": 362,
+  "src/domain/machineRuns.js": 130,
+  "src/domain/modelMaster.js": 96,
+  "src/domain/modelMasterPropagate.js": 354,
+  "src/domain/noteImages.js": 85,
+  "src/domain/noticeDrafts.js": 167,
+  "src/domain/operationsSimulation/actualPins.js": 143,
+  "src/domain/operationsSimulation/arrivalAccounting.js": 231,
+  "src/domain/operationsSimulation/arrivalHabit.js": 282,
+  "src/domain/operationsSimulation/atRisk.js": 135,
+  "src/domain/operationsSimulation/buildJobs.js": 241,
+  "src/domain/operationsSimulation/calendar.js": 1259,
+  "src/domain/operationsSimulation/dailyLoadThrottle.js": 316,
+  "src/domain/operationsSimulation/decisionBoard.js": 225,
+  "src/domain/operationsSimulation/dueListOrder.js": 92,
+  "src/domain/operationsSimulation/dueRowFacts.js": 44,
+  "src/domain/operationsSimulation/education.js": 925,
+  "src/domain/operationsSimulation/educationLeadTime.js": 584,
+  "src/domain/operationsSimulation/equipmentCapacity.js": 717,
+  "src/domain/operationsSimulation/estimate.js": 461,
+  "src/domain/operationsSimulation/explain.js": 558,
+  "src/domain/operationsSimulation/forecast.js": 853,
+  "src/domain/operationsSimulation/handoff.js": 187,
+  "src/domain/operationsSimulation/historyEligibility.js": 774,
+  "src/domain/operationsSimulation/idleReason.js": 338,
+  "src/domain/operationsSimulation/interruptionRate.js": 529,
+  "src/domain/operationsSimulation/lateDone.js": 108,
+  "src/domain/operationsSimulation/lateForecast.js": 95,
+  "src/domain/operationsSimulation/lotFocus.js": 170,
+  "src/domain/operationsSimulation/lotPins.js": 70,
+  "src/domain/operationsSimulation/monthly.js": 1157,
+  "src/domain/operationsSimulation/normalizeInput.js": 1614,
+  "src/domain/operationsSimulation/overtimePlan.js": 316,
+  "src/domain/operationsSimulation/personDay.js": 198,
+  "src/domain/operationsSimulation/policy.js": 507,
+  "src/domain/operationsSimulation/priority.js": 957,
+  "src/domain/operationsSimulation/remedyRank.js": 117,
+  "src/domain/operationsSimulation/resample.js": 719,
+  "src/domain/operationsSimulation/rescueLadder.js": 512,
+  "src/domain/operationsSimulation/reworkRate.js": 549,
+  "src/domain/operationsSimulation/scenarios.js": 737,
+  "src/domain/operationsSimulation/setupChange.js": 486,
+  "src/domain/operationsSimulation/sharedWorker.js": 127,
+  "src/domain/operationsSimulation/sharedWorkerPlan.js": 1336,
+  "src/domain/operationsSimulation/shipDeadline.js": 258,
+  "src/domain/operationsSimulation/simInputDoc.js": 159,
+  "src/domain/operationsSimulation/simulate.js": 2666,
+  "src/domain/operationsSimulation/skipHistory.js": 81,
+  "src/domain/operationsSimulation/splitArrivalLoad.js": 252,
+  "src/domain/operationsSimulation/templatePrefStats.js": 58,
+  "src/domain/operationsSimulation/untouchedPile.js": 383,
+  "src/domain/operationsSimulation/whatifDiff.js": 140,
+  "src/domain/operationsSimulation/workerAvailability.js": 548,
+  "src/domain/operationsSimulation/workerLoad.js": 84,
+  "src/domain/operationsSimulation/workerSpeed.js": 488,
+  "src/domain/operationsSimulation/zoneCapacity.js": 176,
+  "src/domain/opsimBaseNow.js": 179,
+  "src/domain/opsimRules.js": 147,
+  "src/domain/parallelLab/adoption.js": 172,
+  "src/domain/parallelLab/compareThree.js": 107,
+  "src/domain/parallelLab/fullPairInput.js": 226,
+  "src/domain/parallelLab/juggling.js": 95,
+  "src/domain/parallelLab/lotPair.js": 540,
+  "src/domain/parallelLab/lotParallel.js": 112,
+  "src/domain/parallelLab/phaseProfile.js": 96,
+  "src/domain/parallelLab/wholePlan.js": 121,
+  "src/domain/partsVideoFolder.js": 4,
+  "src/domain/planControl/engineLocks.js": 16,
+  "src/domain/planControl/fieldOrders.js": 120,
+  "src/domain/planControl/localPlanStore.js": 70,
+  "src/domain/planControl/planActuals.js": 112,
+  "src/domain/planControl/planConditions.js": 127,
+  "src/domain/planControl/planControl.js": 193,
+  "src/domain/planControl/planReview.js": 121,
+  "src/domain/planControl/resultAdapter.js": 78,
+  "src/domain/planControl/sharedPlanStore.js": 380,
+  "src/domain/planControl/submissionEvidence.js": 62,
+  "src/domain/planningReview/excelAudit.js": 97,
+  "src/domain/planningReview/placement.js": 117,
+  "src/domain/portalBridge.js": 119,
+  "src/domain/processTimes.js": 73,
+  "src/domain/progressSheet.js": 1120,
+  "src/domain/progressSheetAudit.js": 163,
+  "src/domain/progressShipDone.js": 23,
+  "src/domain/qsDaysPropagate.js": 21,
+  "src/domain/qualitySources.js": 220,
+  "src/domain/quotaBand.js": 69,
+  "src/domain/quotaMeter.js": 313,
+  "src/domain/readBudget.js": 432,
+  "src/domain/readEstimate.js": 214,
+  "src/domain/repairContact.js": 33,
+  "src/domain/reworkAnalysis.js": 330,
+  "src/domain/sapArrival.js": 107,
+  "src/domain/sapArrivalForecast.js": 160,
+  "src/domain/sapArrivalStore.js": 16,
+  "src/domain/sapBoard.js": 136,
+  "src/domain/sapBundleCheck.js": 25,
+  "src/domain/sapCapacity.js": 119,
+  "src/domain/sapGroups.js": 193,
+  "src/domain/sapInspect.js": 94,
+  "src/domain/sapInspectAlloc.js": 76,
+  "src/domain/sapPeg.js": 82,
+  "src/domain/sapProgress.js": 291,
+  "src/domain/sapSchedule.js": 177,
+  "src/domain/sapXlsx.js": 95,
+  "src/domain/saveOrder.js": 708,
+  "src/domain/seqScreen.js": 218,
+  "src/domain/settleSave.js": 69,
+  "src/domain/skillRegistry.js": 183,
+  "src/domain/skipKeepingRecord.js": 61,
+  "src/domain/soloDependency.js": 841,
+  "src/domain/starChart.js": 421,
+  "src/domain/subtitles.js": 180,
+  "src/domain/taskTimeQuality.js": 65,
+  "src/domain/teachingQueue.js": 212,
+  "src/domain/templateSkip.js": 213,
+  "src/domain/templateSync.js": 334,
+  "src/domain/timeIntervals.js": 55,
+  "src/domain/timelineLayout.js": 55,
+  "src/domain/traineeProgress.js": 330,
+  "src/domain/trainingChapters.js": 104,
+  "src/domain/unreadBadge.js": 84,
+  "src/domain/usageRollup.js": 482,
+  "src/domain/videoBox.js": 49,
+  "src/domain/videoMarks.js": 344,
+  "src/domain/videoOverlay.js": 272,
+  "src/domain/videoPlan.js": 217,
+  "src/domain/videoProject.js": 678,
+  "src/domain/videoRecipe.js": 80,
+  "src/domain/videoRotation.js": 107,
+  "src/domain/videoWatchLog.js": 133,
+  "src/domain/videoWords.js": 356,
+  "src/domain/voiceOver.js": 205,
+  "src/domain/workClock.js": 106,
+  "src/domain/workExecution.js": 74,
+  "src/domain/workRouting/routeInputs.js": 80,
+  "src/domain/workRouting/routeShelf.js": 103,
+  "src/domain/workRouting/workRouting.js": 85,
+  "src/domain/workSessions.js": 148,
+  "src/domain/workStandardDoc.js": 219,
+  "src/domain/workStandardLibrary.js": 238,
+  "src/domain/workStandardPrint.js": 326,
+  "src/domain/workTimeGuard.js": 542,
+  "src/domain/workerDailyActual.js": 143,
+  "src/domain/workerPause.js": 248,
+  "src/domain/workerPlan.js": 149,
+  "src/driveClient.js": 76,
+  "src/goal/GoalLayerView.jsx": 315,
+  "src/liveLink.js": 353,
+  "src/liveRooms.js": 131,
+  "src/main.jsx": 68,
+  "src/mapviews/MapViewLanes.jsx": 812,
+  "src/mapviews/MapViewTimeline.jsx": 1146,
+  "src/measurement-utils.js": 124,
+  "src/offline/firestorePending.js": 45,
+  "src/offline/offlineBadge.js": 224,
+  "src/opsim/Board.jsx": 2396,
+  "src/opsim/DailyLoadRefreshButton.jsx": 63,
+  "src/opsim/DecisionBoard.jsx": 519,
+  "src/opsim/DueCalendar.jsx": 663,
+  "src/opsim/Header.jsx": 2648,
+  "src/opsim/IdleStrip.jsx": 220,
+  "src/opsim/JugglingStrip.jsx": 119,
+  "src/opsim/LadderPreviewApp.jsx": 62,
+  "src/opsim/LotDrawer.jsx": 104,
+  "src/opsim/ModelLabel.jsx": 49,
+  "src/opsim/Monthly.jsx": 636,
+  "src/opsim/OtherDueList.jsx": 264,
+  "src/opsim/OvertimePlanCard.jsx": 318,
+  "src/opsim/PeriodStrip.jsx": 376,
+  "src/opsim/PersonDay.jsx": 374,
+  "src/opsim/RescueLadder.jsx": 469,
+  "src/opsim/RiskFlowBoard.jsx": 227,
+  "src/opsim/ScenarioCompare.jsx": 386,
+  "src/opsim/SharedWorkerPlan.jsx": 730,
+  "src/opsim/SharedWorkerStrip.jsx": 149,
+  "src/opsim/Side.jsx": 981,
+  "src/opsim/TodayDecisions.jsx": 144,
+  "src/opsim/TodayOrders.jsx": 513,
+  "src/opsim/TodaySignal.jsx": 372,
+  "src/opsim/Toolbox.jsx": 185,
+  "src/opsim/WhyDrawer.jsx": 279,
+  "src/opsim/WorkerLanes.jsx": 378,
+  "src/opsim/WorkloadMeter.jsx": 25,
+  "src/opsim/__tests__/_jsxRuntime.mjs": 11,
+  "src/opsim/__tests__/_lucideStub.mjs": 16,
+  "src/opsim/__tests__/_reactHost.mjs": 156,
+  "src/opsim/arrivalLine.js": 52,
+  "src/opsim/basisRegistry.js": 218,
+  "src/opsim/boardDims.js": 142,
+  "src/opsim/dailyLoadRefresh.js": 226,
+  "src/opsim/dueAxis.js": 175,
+  "src/opsim/fmtNum.js": 4,
+  "src/opsim/fullBoard.js": 75,
+  "src/opsim/fullPair/ArrivalExecutionGuide.jsx": 39,
+  "src/opsim/fullPair/FullPairComparison.jsx": 185,
+  "src/opsim/fullPair/PairPicture.jsx": 220,
+  "src/opsim/fullPair/ParallelWorkSurface.jsx": 83,
+  "src/opsim/fullPair/WorkingHoursFields.jsx": 23,
+  "src/opsim/fullPair/fullPair.worker.mjs": 13,
+  "src/opsim/fullPair/pairPicture.mjs": 120,
+  "src/opsim/fullPair/useWorkSurface.js": 18,
+  "src/opsim/fullPair/workSurface.worker.mjs": 15,
+  "src/opsim/horizonRange.js": 229,
+  "src/opsim/idleTone.js": 35,
+  "src/opsim/ladderPreview.jsx": 26,
+  "src/opsim/ladderRunner.js": 191,
+  "src/opsim/lateTone.js": 39,
+  "src/opsim/lotSwitchWhy.js": 70,
+  "src/opsim/mainWorker.js": 72,
+  "src/opsim/nextJob.js": 31,
+  "src/opsim/nextMonth/NextMonthPlan.jsx": 757,
+  "src/opsim/nextMonth/index.js": 7,
+  "src/opsim/nextMonth/model.js": 642,
+  "src/opsim/opsimPresentation.js": 171,
+  "src/opsim/parallelLab/LotPairLab.jsx": 463,
+  "src/opsim/parallelLab/ParallelLabPanel.jsx": 354,
+  "src/opsim/parallelLab/engine.mjs": 72,
+  "src/opsim/parallelLab/fieldMode.mjs": 24,
+  "src/opsim/parallelLab/inspectionInput.mjs": 59,
+  "src/opsim/parallelLab/ui.js": 47,
+  "src/opsim/partsItemName.jsx": 42,
+  "src/opsim/planControl/FieldPlanStrip.jsx": 35,
+  "src/opsim/planControl/PlanControlPanel.jsx": 233,
+  "src/opsim/planControl/submissionReport.js": 96,
+  "src/opsim/planControl/useAdoptedPlan.js": 45,
+  "src/opsim/planningReview/engine.js": 2,
+  "src/opsim/planningReview/main.jsx": 134,
+  "src/opsim/playPace.js": 94,
+  "src/opsim/realism.js": 570,
+  "src/opsim/skillGrid/SkillGrid.jsx": 150,
+  "src/opsim/skillGrid/build-preview.mjs": 11,
+  "src/opsim/skillGrid/index.js": 2,
+  "src/opsim/skillGrid/model.js": 148,
+  "src/opsim/skillGrid/preview.jsx": 60,
+  "src/opsim/subLabel.js": 43,
+  "src/opsim/todayDecisions.js": 98,
+  "src/opsim/vizKit.jsx": 264,
+  "src/opsim/workRouting/WorkRoutingAction.jsx": 118,
+  "src/opsim/workerColors.js": 58,
+  "src/opsim/workloadMeter.js": 22,
+  "src/polyfills.js": 48,
+  "src/push.js": 103,
+  "src/reloadGate.js": 41,
+  "src/reworkKinds.js": 29,
+  "src/sapDemoMain.jsx": 20,
+  "src/sapOpsimDemoMain.jsx": 62,
+  "src/sjhText.js": 3,
+  "src/skillColors.js": 7,
+  "src/trainingRecorder.js": 342,
+  "src/useOperationsSimulation.js": 708,
+  "src/useSapArrivalFeed.js": 9,
+  "src/videoDraft.js": 305,
+  "src/videoEngine.js": 414,
+  "src/videoExport.js": 539,
+  "src/videoFrames.js": 129,
+  "src/videoTranscribe.js": 135,
+  "src/workStandardExport.js": 285,
+  "src/workerTone.js": 6,
+  "src/workers/operationsSimulation.worker.js": 1383,
+  "src/workscreen/DefectPhotoMarks.jsx": 50,
+  "src/workscreen/JuggleGuide.jsx": 113,
+  "src/workscreen/SeqParts.jsx": 244
+ }
+}

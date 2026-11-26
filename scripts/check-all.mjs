@@ -326,6 +326,18 @@ const STAGES = [
       { title: 'import の向きの自己試験', cmd: [node, S('selftest-import-direction.mjs')] },
       { title: 'import の向き(違反0)', cmd: [node, S('verify-import-direction.mjs')] },
       { title: 'import の輪(台帳 0)', cmd: [node, S('verify-import-cycles.mjs')] },
+      { title: 'size 基準の自己試験', cmd: [node, S('selftest-size-baseline.mjs')] },
+      { title: '大きさの台帳(600行・2万字・増やさない)', cmd: [node, S('verify-size-baseline.mjs')] },
+      { title: 'ヘッダ検査の自己試験', cmd: [node, S('selftest-headers.mjs')] },
+      { title: '6行ヘッダの凍結リスト+画面の言葉', cmd: [node, S('verify-headers.mjs')] },
+    ],
+  },
+  {
+    // 2026-11-26 段2: 3アプリ共通の src ファイル 188 本(最終・製品・部品で本文が同じ)。台帳は製品と同じ中身。通信の記録の7本は部品に在る(つないでいない・別の日の別の仕事)。
+    id: 19, name: '共通ファイルの同期(3アプリ)',
+    steps: [
+      { title: '同期の門の自己試験', cmd: [node, S('selftest-shared-sync.mjs')] },
+      { title: '共通ファイルの本文が台帳どおり', cmd: [node, S('verify-shared-sync.mjs')] },
     ],
   },
 ];
