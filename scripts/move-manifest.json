@@ -1833,6 +1833,43 @@
     "oneShotEstimate(./domain/readEstimate.js)",
     "isLongGap(./domain/readEstimate.js)"
    ]
+  },
+  {
+   "base": "9774a90d6f4f377e527b2a1098caad1f11f37461",
+   "from": "src/App.jsx",
+   "to": "src/platform/storageUpload.js",
+   "decls": [
+    {
+     "name": "_storageInstance",
+     "sha256": "b967ac445a421317e994badf909dd770ca002f9acaa3b9827878ae0493862a67",
+     "chars": 28,
+     "lines": 1
+    },
+    {
+     "name": "getStorageInstance",
+     "sha256": "1acd477df748acbaca8de534bd200d8d7819668c48c87477b3804f07a5c32439",
+     "chars": 222,
+     "lines": 9
+    },
+    {
+     "name": "uploadImageToStorage",
+     "sha256": "2834fe41af90499cab2bbce83929b6bfbdb5d1e28e6c7921e70f668fb7b79ff0",
+     "chars": 863,
+     "lines": 19
+    },
+    {
+     "name": "uploadFileToStorage",
+     "sha256": "7333ed8e41e20ca65be822b235367a973b257df247b8cfb602ed8a2cdfaa155c",
+     "chars": 672,
+     "lines": 15
+    }
+   ],
+   "droppedImports": [
+    "getStorage(firebase/storage)",
+    "storageRef(firebase/storage)",
+    "uploadString(firebase/storage)",
+    "getDownloadURL(firebase/storage)"
+   ]
   }
  ]
 }

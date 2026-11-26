@@ -254,9 +254,7 @@ import {
 /** 参照/クエリ → 置き場所ごとの名前(課金の見込みの帳面だけが使う)。 */
 /** 数えるだけの覆い。⚠呼ぶ Firestore の関数・引数・戻り値・投げる失敗は今までと同じ。 */
 /** 窓口へ渡すのはこちら(数えるだけの覆いを着せた物)。⚠鍵の一覧は FS_API と同じ。 */
-import {
-  getStorage, ref as storageRef, uploadString, getDownloadURL, deleteObject
-} from "firebase/storage";
+import { deleteObject } from "firebase/storage";
 
 // 切り出した測定機能ヘルパー (純粋関数)
 import { evaluateFormula, evalArith, BLOCK_GAUGE_PRESETS, CALCULATION_METHODS, MAX_CALCULATIONS } from './measurement-utils';
@@ -395,6 +393,7 @@ import { GrowthView } from './features/analytics/GrowthView.jsx'; // 🚚 移動
 import { ImprovementCardModal } from './features/analytics/ImprovementCardModal.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { ProfitDetailModal } from './features/analytics/ProfitDetailModal.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { rememberOldPrevTally, estSetOnPrev, estClearOnPrev, estSetTallyNow, estFlushNow, estNoteOpen, estCountRest, DATA, APP_DATA_ID } from './platform/dataWindow.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { uploadImageToStorage, uploadFileToStorage } from './platform/storageUpload.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -408,54 +407,8 @@ try {
 
 
 
-let _storageInstance = null;
-const getStorageInstance = () => {
-  if (_storageInstance) return _storageInstance;
-  try {
-    _storageInstance = getStorage();
-  } catch (e) {
-    console.warn('Storage init failed', e);
-  }
-  return _storageInstance;
-};
 
-const uploadImageToStorage = async (base64DataUrl, pathHint = 'images') => {
-  // 100KB 未満なら base64 維持（小さい画像は Storage より直保存の方が早い）
-  if (!base64DataUrl || typeof base64DataUrl !== 'string') return base64DataUrl;
-  if (!base64DataUrl.startsWith('data:')) return base64DataUrl; // 既に URL
-  const sizeKB = base64DataUrl.length / 1024;
-  if (sizeKB < 100) return base64DataUrl;
-  try {
-    const storage = getStorageInstance();
-    if (!storage) return base64DataUrl;
-    const fileId = `${Date.now()}_${Math.random().toString(36).slice(2, 9)}.jpg`;
-    const ref = storageRef(storage, `artifacts/${APP_DATA_ID}/${pathHint}/${fileId}`);
-    await uploadString(ref, base64DataUrl, 'data_url');
-    const url = await getDownloadURL(ref);
-    return url;
-  } catch (e) {
-    console.warn('Image upload failed, falling back to base64', e);
-    return base64DataUrl;
-  }
-};
 
-// PDF など画像以外のファイルを Cloud Storage へ。data URL から contentType を保持してアップロード。
-// 失敗時は null を返す (PDF を base64 のまま Firestore に入れると 1MB 上限を超えるため、base64 へはフォールバックしない)。
-const uploadFileToStorage = async (base64DataUrl, pathHint = 'files', ext = 'bin') => {
-  if (!base64DataUrl || typeof base64DataUrl !== 'string') return base64DataUrl;
-  if (!base64DataUrl.startsWith('data:')) return base64DataUrl; // 既に URL
-  try {
-    const storage = getStorageInstance();
-    if (!storage) return null;
-    const fileId = `${Date.now()}_${Math.random().toString(36).slice(2, 9)}.${ext}`;
-    const ref = storageRef(storage, `artifacts/${APP_DATA_ID}/${pathHint}/${fileId}`);
-    await uploadString(ref, base64DataUrl, 'data_url');
-    return await getDownloadURL(ref);
-  } catch (e) {
-    console.warn('File upload failed', e);
-    return null;
-  }
-};
 
 
 // ===== ExcelJS が読めない xlsx (Google スプレッドシート由来など) のフォールバック (製品から移植) =====
