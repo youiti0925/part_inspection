@@ -1,6 +1,7 @@
 // 🏷 品目名簿 (品目コード → 品名) の **配線** の見張り(部品検査・2026-09-21)。純関数の見張りは itemMaster.test.mjs。
 //   🚨 直す前は settings.itemMaster を読む所が3箇所あるのに **書く所が1つも無かった**。
 //      名簿が「在るのに永久に空」に戻らないよう、書く画面が在る事をここで固定する。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -9,7 +10,7 @@ import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', '..', 'App.jsx');
-const app = codeOf(APP);
+const app = codeOfPlus(APP);
 
 // 画面の本体だけを切り出す (後ろの別の部品を巻き込まないため)
 const panelStart = app.indexOf('const ItemMasterPanel = (');

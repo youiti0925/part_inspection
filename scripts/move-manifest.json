@@ -870,6 +870,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "f4459beba43d74cf6f0b7fec468a6e14a7e10a86",
+   "from": "src/App.jsx",
+   "to": "src/features/history/HistoryView.jsx",
+   "decls": [
+    {
+     "name": "lotHasTraineeWork",
+     "sha256": "b991ffca2a61aedfedd3c5b43fa308ee37349a9040d73b378760002aa76913d8",
+     "chars": 102,
+     "lines": 1
+    },
+    {
+     "name": "HistoryView",
+     "sha256": "9dbffc675f2435c61fe6acc78779b1044dfd9fe319411e6f1efab5c618fe146c",
+     "chars": 28346,
+     "lines": 338
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

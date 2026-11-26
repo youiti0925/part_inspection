@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { codeOf } from './_code.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
@@ -23,6 +24,22 @@ export function readAppPlus(appPath = path.join(ROOT, 'src', 'App.jsx')) {
     seen.add(m.to);
     const p = path.join(ROOT, m.to);
     if (fs.existsSync(p)) parts.push(fs.readFileSync(p, 'utf8'));
+  }
+  return parts.join('\n');
+}
+
+/** codeOf(App.jsx) の置き換え: App.jsx と移した先を、それぞれコメントを落としてから足した字(落とし残しは codeOf が throw する)。 */
+export function codeOfPlus(appPath = path.join(ROOT, 'src', 'App.jsx')) {
+  if (appPath instanceof URL) appPath = fileURLToPath(appPath);
+  let mf = { moves: [] };
+  try { mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'move-manifest.json'), 'utf8')); } catch { /* 台帳が無ければ App だけ */ }
+  const seen = new Set();
+  const parts = [codeOf(appPath)];
+  for (const m of mf.moves) {
+    if (m.from !== 'src/App.jsx' || seen.has(m.to)) continue;
+    seen.add(m.to);
+    const p = path.join(ROOT, m.to);
+    if (fs.existsSync(p)) parts.push(codeOf(p));
   }
   return parts.join('\n');
 }
