@@ -528,6 +528,28 @@
    "droppedImports": [
     "getCalibratedTargetTime(./domain/measureWindow.js)"
    ]
+  },
+  {
+   "base": "c44f01707da472b35e3e07909cdf956609b9ef90",
+   "from": "src/App.jsx",
+   "to": "src/domain/dueFormat.js",
+   "decls": [
+    {
+     "name": "DOW_JP",
+     "sha256": "96a7eb50e039cf6115e421c8c74159097f1995620e111658f08e3aa2c2c0e0b4",
+     "chars": 51,
+     "lines": 1
+    },
+    {
+     "name": "fmtDue",
+     "sha256": "b4207a67c35e3e2ff3197fc563a1e4d363f8a5b3763d4a27149d6b0eeec34bda",
+     "chars": 244,
+     "lines": 6
+    }
+   ],
+   "droppedImports": [
+    "parseDueParts(./domain/dueParts.js)"
+   ]
   }
  ]
 }

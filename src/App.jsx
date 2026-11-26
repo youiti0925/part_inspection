@@ -581,7 +581,7 @@ import { makeRoomApi } from './liveRooms.js';
 import { codeFromUrl } from './domain/liveSession.js';
 import { NOTICE_COL, noticeConfigOf } from './domain/appNotices.js';
 import { loadExcelJS } from './platform/excelJsLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
-import { parseDueParts, dueMsOf } from './domain/dueParts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { dueMsOf } from './domain/dueParts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { todayStartMsNow, dueVizOf } from './domain/dueViz.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { formatTime } from './domain/formatTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { generateId } from './domain/generateId.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
@@ -601,6 +601,7 @@ import { toDateShort, escapeHtml } from './domain/reportText.js'; // 🚚 移動
 import { INITIAL_MAP_ZONES, DEFAULT_DEFECT_PROCESS_OPTIONS, DEFAULT_COMPLAINT_OPTIONS, DEFAULT_INDIRECT_CATEGORIES, DEFAULT_LOT_CARD_DISPLAY } from './domain/settingsDefaultOptions.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { DEFAULT_WORK_SCHEDULE, timeStrToMinutes, computeWorkHours } from './domain/workHours.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { achieveRowsOf } from './domain/achieveRows.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { fmtDue } from './domain/dueFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -617,18 +618,6 @@ try {
 // ローカル日付文字列 (UTC変換しない。JST で 1 日ズレるのを防ぐ)。日付の絞り込み・集計・納期計算に使う。
 // ※ ダウンロードファイル名等は従来通り UTC でも実害がないため置換不要。
 const localYMD = (d) => { const x = (d instanceof Date) ? d : new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
-// ── 納期など「日付だけ」の値を、あらゆる入力形式から1つの正規表現に統一する(最終検査 golden と同一) ──
-//  受理: YYYY-MM-DD / YYYY-M-D / YYYY/M/D / YY/M/D / M/D/YYYY / M/D(年なし) / YYYY年M月D日 / 全角数字 /
-//        括弧の曜日 "7/14 (火)" / Excelシリアル値(数値・5桁文字列) / ミリ秒タイムスタンプ / Date。返り {y,m,d} or null。
-//  ⚠表示(fmtDue)・比較(dueMs)・並び替えの唯一の入口。new Date(lot.dueDate) 直呼び/文字列比較は別形式で化けるので廃止。
-const DOW_JP = ['日', '月', '火', '水', '木', '金', '土'];
-// 表示: 2026/8/15（金）。パース不能値は元文字列をそのまま返す(データを隠さない)。
-const fmtDue = (raw, withDow = true) => {
-  const p = parseDueParts(raw);
-  if (!p) return raw == null ? '' : String(raw);
-  const dt = new Date(p.y, p.m - 1, p.d);
-  return `${p.y}/${p.m}/${p.d}${withDow ? `（${DOW_JP[dt.getDay()]}）` : ''}`;
-};
 
 
 let _storageInstance = null;
