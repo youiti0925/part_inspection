@@ -928,6 +928,20 @@
     "splitsOf(./domain/arrivalSplits.js)",
     "formatSplits(./domain/arrivalSplits.js)"
    ]
+  },
+  {
+   "base": "e28c6b8f2b8c2c0cdabd8cf941ca26b40428cad4",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/LotAssignmentModal.jsx",
+   "decls": [
+    {
+     "name": "LotAssignmentModal",
+     "sha256": "0519bc3c808a1a85e04113d75c55620ac20cc7b0a3805f559b9c278b8cc41e3d",
+     "chars": 9388,
+     "lines": 158
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
