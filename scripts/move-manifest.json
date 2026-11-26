@@ -630,6 +630,29 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "70c4cefa72fa41e46da961d20f720bac3a54b796",
+   "from": "src/App.jsx",
+   "to": "src/platform/geminiProxy.js",
+   "decls": [
+    {
+     "name": "GEMINI_PROXY_URL",
+     "sha256": "30d8410aab998510456d3dcdb9da471204a4857945dc1e979352bb694ddea502",
+     "chars": 97,
+     "lines": 1
+    },
+    {
+     "name": "callGeminiViaProxy",
+     "sha256": "c0e330554fd43b4f1f30241e4adf20901cd8de158a7a0824a3eb9d443dfdc538",
+     "chars": 701,
+     "lines": 16
+    }
+   ],
+   "droppedImports": [
+    "isAppOffline(./offline/offlineBadge.js)",
+    "offlineFeatureMessage(./offline/offlineBadge.js)"
+   ]
   }
  ]
 }

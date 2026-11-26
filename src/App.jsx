@@ -6,7 +6,7 @@
 //   4件の嘘の赤を溜めると、本物の no-undef が来た時に見分けが付かなくなる。
 //   → 最終検査(golden)の src/App.firebase.jsx:1 と同じ書き方で、この2つだけを名指しで宣言する。
 // 📴 2026-11-02 通信が要る機能(AI)は切れている時に先に断る
-import { isAppOffline, offlineFeatureMessage, settleOrQueued } from './offline/offlineBadge.js';
+import { settleOrQueued } from './offline/offlineBadge.js';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { 
@@ -606,6 +606,7 @@ import { sameGroupModels } from './domain/groupOfModel.js'; // 🚚 移動だけ
 import { calculateLotEstimatedTime } from './domain/lotEstimatedTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { formatWorkElapsed, targetSecOfStep } from './domain/workElapsed.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { localYMD, csvCell } from './domain/ymdCsv.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { GEMINI_PROXY_URL, callGeminiViaProxy } from './platform/geminiProxy.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -3625,18 +3626,6 @@ const analyzeLotsForReview = (steps = [], completedLots = []) => {
   return { perLot, tmplTitles, autoTitles: [...autoTitles], skipRate, blockAgg, orderSignatures, lotsWithTime: perLot.length, totalLots: completedLots.length };
 };
 
-// ===========================================================================
-// 🚨🚨🚨 AIの鍵は **ブラウザに置かない**。必ず Worker(サーバ)を通す。
-// ---------------------------------------------------------------------------
-// 2026-07 に、この形(`?key=${apiKey}` をブラウザから直に叩く)で **鍵が漏れました**。
-// 原因は「.env をコミットした」+「VITE_ の値はビルドで公開バンドルへ焼き込まれる」の2つ。
-// 🚨 `import.meta.env.VITE_GEMINI_API_KEY` は **1文字も書かない事**。
-//   書いた瞬間、誰かが .env に値を入れれば、その鍵は本番の JS に入って全世界に配られます。
-//   「いまは空だから安全」は理由になりません(次に入れる人が居ます)。
-// ⚠ この決まりは scripts/verify-no-browser-api-key.mjs が毎回見張っています。
-//   プロキシのURL(VITE_GEMINI_PROXY_URL)は **秘密ではない**ので VITE_ でよい。鍵だけが駄目。
-// ---------------------------------------------------------------------------
-const GEMINI_PROXY_URL = String(import.meta.env.VITE_GEMINI_PROXY_URL || '').replace(/\/+$/, '');
 
 /**
  * Worker 経由で Gemini を呼ぶ。鍵は Worker の secret(GEMINI_API_KEY)にだけ在る。
@@ -3645,22 +3634,6 @@ const GEMINI_PROXY_URL = String(import.meta.env.VITE_GEMINI_PROXY_URL || '').rep
  * @param {object} payload { contents, generationConfig } … いままでと同じ中身
  * @param {string} modelName
  */
-const callGeminiViaProxy = async (payload, modelName = 'gemini-2.5-flash') => {
-  // 📴 2026-11-02 切れている時は先に断る(記録の入力は止めない)
-  if (isAppOffline()) throw new Error(offlineFeatureMessage('AI'));
-  if (!GEMINI_PROXY_URL) {
-    throw new Error('AIサーバーが未設定です。\n管理者: .env の VITE_GEMINI_PROXY_URL に Worker の URL を設定して、ビルドし直してください。');
-  }
-  const res = await fetch(`${GEMINI_PROXY_URL}/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: modelName, ...payload }),
-  });
-  if (!res.ok) throw new Error(`AIサーバーのエラー: HTTP ${res.status}`);
-  const j = await res.json();
-  if (j && j.error) throw new Error(`AIサーバーのエラー: ${j.error}`);
-  return j;
-};
 
 // === Gemini AI による作業順提案 (オプション) ===
 // VITE_GEMINI_PROXY_URL が設定されている場合のみ呼べる。analysis を JSON で投げて推奨順を取得
