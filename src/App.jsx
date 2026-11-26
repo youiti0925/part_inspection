@@ -587,6 +587,7 @@ import { loadExcelJS } from './platform/excelJsLoader.js'; // 🚚 移動だけ(
 import { parseDueParts, dueMsOf } from './domain/dueParts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { todayStartMsNow, dueVizOf } from './domain/dueViz.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { formatTime } from './domain/formatTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { generateId } from './domain/generateId.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1040,17 +1041,6 @@ const applyFontSizes = (fontSizes = {}) => {
   styleEl.textContent = rules.join('\n');
 };
 
-// --- Utilities ---
-// 衝突防止: crypto.randomUUID 利用可能ならそれを使う、なければ Math.random.
-// substr は deprecated なので slice を使用
-const generateId = () => {
-  try {
-    if (typeof crypto !== 'undefined' && crypto.randomUUID) {
-      return crypto.randomUUID().replace(/-/g, '').slice(0, 12);
-    }
-  } catch {}
-  return Math.random().toString(36).slice(2, 11) + Math.random().toString(36).slice(2, 5);
-};
 const toDatetimeLocal = (timestamp) => {
   const d = new Date(timestamp);
   const pad = (n) => n.toString().padStart(2, '0');

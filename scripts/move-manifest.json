@@ -94,6 +94,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "31f79e93d940afcb08e1fe77c85b5cf4c2d3827b",
+   "from": "src/App.jsx",
+   "to": "src/domain/generateId.js",
+   "decls": [
+    {
+     "name": "generateId",
+     "sha256": "0ca3a811b57798a67e3629b06c8a72a14e17ce3be5c42b3049432165b36d4209",
+     "chars": 274,
+     "lines": 8
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
