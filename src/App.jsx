@@ -620,6 +620,7 @@ import { HistoryView } from './features/history/HistoryView.jsx'; // 🚚 移動
 import { DailySummaryModal } from './features/lots/DailySummaryModal.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { ArrivalCell, NarrowFold } from './features/lots/listParts.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { LotAssignmentModal } from './features/lots/LotAssignmentModal.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { WorkerBadge } from './features/lots/lotBadges.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -2456,15 +2457,6 @@ const DEMO_STEPS = [
 
 // --- 1. Basic Components ---
 
-const WorkerBadge = ({ id, workers }) => {
-  const w = workers.find(w => w.id === id);
-  if (!w) return <span className="text-xs text-slate-400 bg-slate-100 px-1 rounded">未割当</span>;
-  return (
-    <span className="text-xs font-bold text-slate-700 bg-slate-100 px-1 rounded flex items-center gap-1 border border-slate-200 truncate max-w-[80px]">
-      <div className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></div>{w.name}
-    </span>
-  );
-};
 
 // ===== Google Drive 資料フォルダ連動 (方式3: フォルダ自動同期) =====
 // Driveの「検査資料」フォルダに置いた動画・PDF・画像を、Workerプロキシ(読み取り専用サービスアカウント)経由で

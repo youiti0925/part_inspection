@@ -942,6 +942,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "af02e90d510cfa9935e309ec4d331178e455f7cf",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/lotBadges.jsx",
+   "decls": [
+    {
+     "name": "WorkerBadge",
+     "sha256": "1f41c5f5a61ad1ac0b02c19e642fcbc7a946fc88aac523f364ce254fe0094dca",
+     "chars": 449,
+     "lines": 9
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
