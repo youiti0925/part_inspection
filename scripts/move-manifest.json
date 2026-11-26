@@ -1574,6 +1574,22 @@
     "pdcaFmtDateTime(./domain/pdcaFormat.js)",
     "pdcaKpiDisplay(./domain/pdcaFormat.js)"
    ]
+  },
+  {
+   "base": "5db764b7f5178f9f07e01692ec27a02b47492b10",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ProfitDetailModal.jsx",
+   "decls": [
+    {
+     "name": "ProfitDetailModal",
+     "sha256": "5fe4bc545887ff39def60b73dca22c4305bba9bb06a58256f2adcc554698c253",
+     "chars": 8482,
+     "lines": 85
+    }
+   ],
+   "droppedImports": [
+    "profitDetail(./features/analytics/profitRanking.js)"
+   ]
   }
  ]
 }
