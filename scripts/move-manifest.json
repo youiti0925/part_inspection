@@ -1552,6 +1552,28 @@
     "buildTraineeReport(./domain/traineeProgress.js)",
     "traineeTargetSecOf(./domain/measureWindow.js)"
    ]
+  },
+  {
+   "base": "f3dfcad0f85f933cd550cd6ba2d71e1bff0d3077",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ImprovementCardModal.jsx",
+   "decls": [
+    {
+     "name": "ImprovementCardModal",
+     "sha256": "24b75099886d7acfaa9ee74d216ca1a181bc9f68af27b1f2422f965f95bbbee5",
+     "chars": 20136,
+     "lines": 248
+    }
+   ],
+   "droppedImports": [
+    "qualityGuardOf(./domain/goal/effectiveGate.js)",
+    "canCloseEffective(./domain/goal/effectiveGate.js)",
+    "sustainCheckDue(./domain/goal/effectiveGate.js)",
+    "sustainVerdict(./domain/goal/effectiveGate.js)",
+    "cardStageOf(./domain/goal/effectiveGate.js)",
+    "pdcaFmtDateTime(./domain/pdcaFormat.js)",
+    "pdcaKpiDisplay(./domain/pdcaFormat.js)"
+   ]
   }
  ]
 }

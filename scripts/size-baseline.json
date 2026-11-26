@@ -333,6 +333,10 @@
   "src/features/analytics/GrowthView.jsx": {
    "chars": 24389,
    "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/analytics/ImprovementCardModal.jsx": {
+   "chars": 21184,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
   }
  },
  "files": {
