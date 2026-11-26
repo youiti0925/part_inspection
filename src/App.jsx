@@ -605,6 +605,7 @@ import { fmtDue } from './domain/dueFormat.js'; // 🚚 移動だけ(gen-move-de
 import { sameGroupModels } from './domain/groupOfModel.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { calculateLotEstimatedTime } from './domain/lotEstimatedTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { formatWorkElapsed, targetSecOfStep } from './domain/workElapsed.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { localYMD, csvCell } from './domain/ymdCsv.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -616,11 +617,6 @@ try {
   }
 } catch {}
 
-// 画像を Cloud Storage にアップロードして URL を返す。失敗時は base64 のまま返す (フォールバック)
-// 既存データ (base64 直保存) と互換: <img src={...}> は URL/base64 両方扱える
-// ローカル日付文字列 (UTC変換しない。JST で 1 日ズレるのを防ぐ)。日付の絞り込み・集計・納期計算に使う。
-// ※ ダウンロードファイル名等は従来通り UTC でも実害がないため置換不要。
-const localYMD = (d) => { const x = (d instanceof Date) ? d : new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; };
 
 
 let _storageInstance = null;
@@ -1107,9 +1103,6 @@ const getBase64 = (file) => new Promise((resolve) => { const r = new FileReader(
 // 🎓 P155 このロットに「教育中として記録された作業」が入っているか (記録 = task.trainee)。製品 App.jsx と同じ1行。
 //   ⚠今その人が教育中か (workers[].trainee) ではない。卒業しても過去の記録の🎓は残るのが正しい。
 const lotHasTraineeWork = (lot) => Object.values(lot?.tasks || {}).some(t => t && t.trainee === true);
-// CSVセルのエスケープ。カンマ/引用符/改行を含む値(品名・指図名のユーザー入力や toLocaleString のカンマ)を
-// 正しく引用し、列ずれ・破損を防ぐ。RFC4180準拠(" は "" にエスケープ)。
-const csvCell = (v) => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 
 // 儲けどころランキング: 品目コード×工程ごとに「年間台数 × 実績中央値 × 時給」で年間人件費・年間削減見込(円)を出す純関数。
 // reductionPerUnit = max(0, 実績中央値 − 目標)。年間台数は窓内標本を365日換算。低頻度(年lowFreq台未満)は flag。

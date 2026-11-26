@@ -610,6 +610,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "63c0020bd19dcd58ea469db4e5c0c1dcc523b28a",
+   "from": "src/App.jsx",
+   "to": "src/domain/ymdCsv.js",
+   "decls": [
+    {
+     "name": "localYMD",
+     "sha256": "4943230f434a5e67f1e46247a60e956b0a7e8ac679b3d072bcf8b277b516818e",
+     "chars": 187,
+     "lines": 1
+    },
+    {
+     "name": "csvCell",
+     "sha256": "fa47b2b8e31a9f3c00df302b388c4058e645872e3e57f8e33b9f9dc18617397b",
+     "chars": 116,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
