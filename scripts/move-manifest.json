@@ -1441,6 +1441,80 @@
    "droppedImports": [
     "statsOf(./domain/pdcaFormat.js)"
    ]
+  },
+  {
+   "base": "e98c1ff9aba529d33f49891e4fd1e5caa09bdfe9",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/goalCalc.js",
+   "decls": [
+    {
+     "name": "GOAL_SHARED_NS",
+     "sha256": "a6d19c4369bdbca641839f42c3dd9e8e0b07011f424b82f51358d518a0747e36",
+     "chars": 40,
+     "lines": 1
+    },
+    {
+     "name": "GOAL_DEFAULT_YEAR",
+     "sha256": "cdfbbc840fba61368edc59bd5c62a2b8c798baa4f6015b54ce0cb796ca44a0a4",
+     "chars": 93,
+     "lines": 1
+    },
+    {
+     "name": "fiscalYearOf",
+     "sha256": "09630a0d872058b0f93eabdb0716c779e11241806a647ef9d4717487900409dc",
+     "chars": 604,
+     "lines": 12
+    },
+    {
+     "name": "dataStartMsOf",
+     "sha256": "b3c1c78893054d65b8ed48721e03b9bffda77cba0e99481ae54b17319a75b33e",
+     "chars": 541,
+     "lines": 14
+    },
+    {
+     "name": "goalMeasureWindow",
+     "sha256": "35980eb1e06f9107eb5396b7530b3312df2d34aef4313df72d078e09763ed3f7",
+     "chars": 311,
+     "lines": 6
+    },
+    {
+     "name": "goalAppSummary",
+     "sha256": "96903bbdaf6bcb2b410454f86ce7cd19ed88810017e657e8da05bc463a2a1596",
+     "chars": 594,
+     "lines": 7
+    },
+    {
+     "name": "goalCardYen",
+     "sha256": "2733463bf607e120720080eab2ce82d057fcb3e756529c0dcc4e296b57948dfa",
+     "chars": 1297,
+     "lines": 19
+    },
+    {
+     "name": "goalBankOf",
+     "sha256": "7e1bdc1c285b56bf134c1a1602674179fd60e2951be4faa86d249d22e4c3b8f2",
+     "chars": 2206,
+     "lines": 34
+    },
+    {
+     "name": "goalWeekKey",
+     "sha256": "a47654316310b104844ebc3b86c94fd86ae879bec2a9569ef0ce84569c72fc7d",
+     "chars": 304,
+     "lines": 6
+    },
+    {
+     "name": "GOAL_ENGINE_DEFAULTS",
+     "sha256": "2487c5ac97f3d25c68901f2acc52eb9571047dedc4c560efe23e2857bbef2bc6",
+     "chars": 728,
+     "lines": 14
+    },
+    {
+     "name": "goalEngineOf",
+     "sha256": "0fa8ee6b6dfab615147e9faa6b66fc7f0b056cfca4592efe053c352271598167",
+     "chars": 104,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
