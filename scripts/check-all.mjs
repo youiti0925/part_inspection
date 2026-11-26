@@ -317,6 +317,17 @@ const STAGES = [
       { title: '本番の道具は CI では動かない・エミュレータが無ければ本番へ戻らない(A01/A03)', cmd: [node, S('selftest-no-prod-in-ci.mjs')] },
     ],
   },
+  {
+    // 2026-11-26 部品の分割の準備(段1): 分割の道具は製品検査 split-product-1121 の写し(本文は変えない)。
+    //   size/headers の台帳の門は段2 で足す。--from src/App.jsx を毎回渡す(道具の既定は最終の App.firebase.jsx)。
+    id: 18, name: '分割の道具(試験・import の向き・輪0)',
+    steps: [
+      { title: '分割の道具の自己試験', cmd: [node, S('selftest-split-tools.mjs')] },
+      { title: 'import の向きの自己試験', cmd: [node, S('selftest-import-direction.mjs')] },
+      { title: 'import の向き(違反0)', cmd: [node, S('verify-import-direction.mjs')] },
+      { title: 'import の輪(台帳 0)', cmd: [node, S('verify-import-cycles.mjs')] },
+    ],
+  },
 ];
 
 // -----------------------------------------------------------------------------
