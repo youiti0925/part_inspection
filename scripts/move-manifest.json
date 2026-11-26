@@ -1969,6 +1969,20 @@
     "withItem(./domain/itemMaster.js)",
     "withoutItem(./domain/itemMaster.js)"
    ]
+  },
+  {
+   "base": "5abd90e06e8c476b51d8ae77f713258791f48338",
+   "from": "src/App.jsx",
+   "to": "src/features/progress/ShiftHandoverModal.jsx",
+   "decls": [
+    {
+     "name": "ShiftHandoverModal",
+     "sha256": "9bb96170f53de463025c0e56f3b7b41e3a386579e15c4e5b13baa57b7a78f094",
+     "chars": 8280,
+     "lines": 166
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
