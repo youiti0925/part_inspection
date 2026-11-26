@@ -512,6 +512,22 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "f1cd636f88f0e704845cfdf3da75ab8adcc081bd",
+   "from": "src/App.jsx",
+   "to": "src/domain/achieveRows.js",
+   "decls": [
+    {
+     "name": "achieveRowsOf",
+     "sha256": "69cf2e84ca359781c296c09c770ca565e5028c02cfb929e8fb723dbef0581abc",
+     "chars": 2054,
+     "lines": 36
+    }
+   ],
+   "droppedImports": [
+    "getCalibratedTargetTime(./domain/measureWindow.js)"
+   ]
   }
  ]
 }

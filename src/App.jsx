@@ -589,7 +589,7 @@ import { localYM } from './domain/localYM.js'; // 🚚 移動だけ(gen-move-dec
 import { LOT_ONCE_RE, lotOnceKeysOf, lotOnceCountOf } from './domain/lotOnce.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { computeLotProgress, formatHHMM, checkLotProcessing, isUnassignedLot } from './domain/lotProgress.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { collectCrossStepValues, calculateMeasurementResults } from './domain/measurementCalc.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
-import { targetTimeStepKey, getEffectiveTargetTime, toMsAny, isStatTask, getCalibratedTargetTime, traineeTargetSecOf, measureWindow } from './domain/measureWindow.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { targetTimeStepKey, getEffectiveTargetTime, toMsAny, isStatTask, traineeTargetSecOf, measureWindow } from './domain/measureWindow.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { modelGroupsOf } from './domain/modelGroups.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { oaBlinkCls } from './domain/oaBlink.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { findObsPlan, stepObsPlan, findObsPlanModel } from './domain/obsPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
@@ -600,6 +600,7 @@ import { getQsTemplateEntries } from './domain/qsTemplateEntries.js'; // 🚚 �
 import { toDateShort, escapeHtml } from './domain/reportText.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { INITIAL_MAP_ZONES, DEFAULT_DEFECT_PROCESS_OPTIONS, DEFAULT_COMPLAINT_OPTIONS, DEFAULT_INDIRECT_CATEGORIES, DEFAULT_LOT_CARD_DISPLAY } from './domain/settingsDefaultOptions.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { DEFAULT_WORK_SCHEDULE, timeStrToMinutes, computeWorkHours } from './domain/workHours.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { achieveRowsOf } from './domain/achieveRows.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -18038,46 +18039,6 @@ const ManagerDashboard = ({ lots = [], settings = {}, minorReports = [] }) => {
   );
 };
 
-// 📊 2026-10-04 達成率の行を作る係(画面と ③ へ渡す集計で **同じ1つ** を使う。数える作業の決まりを2か所に書かない)。
-//   行に足した物: worker(担当)・cal(較正済みの標準秒。customTargetTimes(+型式グループ)に無ければ 0 = 標準時間が未設定)。
-//   ⚠ tgt(画面の達成率の目標)は今までどおり getEffectiveTargetTime(較正値 → 無ければテンプレ既定)。ここは1文字も変えていない。
-// 全完了タスクを {完了時刻, 品目コード, テンプレ, 工程名, 目標秒, 実績秒} に展開 (抜取スキップ/目標未設定/0秒は除外)
-const achieveRowsOf = (lots, customTargetTimes, settings, templates) => {
-  const toMs = (raw) => { if (raw == null) return null; if (typeof raw === 'number') return raw; if (raw.seconds) return raw.seconds * 1000; const t = new Date(raw).getTime(); return isNaN(t) ? null : t; };
-  const groups = modelGroupsOf(settings);
-  const out = [];
-  (lots || []).forEach(l => {
-    const steps = l.steps || []; const qty = l.quantity || 1; const tasks = l.tasks || {};
-    const lotMs = toMs(l.completedAt) || toMs(l.updatedAt);
-    const tpl = (templates || []).find(tp => tp.id === l.templateId)?.name || '(テンプレなし)';
-    steps.forEach((st, si) => {
-      const tgt = getEffectiveTargetTime(st, l.model, customTargetTimes, groups);
-      if (!(tgt > 0)) return;
-      const cal = getCalibratedTargetTime(st, l.model, customTargetTimes, groups); // 📊 較正済みだけ(無ければ 0 = 標準時間が未設定)
-      // ロット1回工程: 回数キー(lot-k)の実績を1回=1行で収集 (目標は1回あたり)
-      if (st.lotOnce) {
-        lotOnceKeysOf(tasks, st).forEach(k => {
-          const t = tasks[k];
-          if (!t || (t.status !== 'completed' && t.status !== 'ng')) return;
-          if (!isStatTask(t)) return; // 抜取スキップ(0秒扱い)・教育中はロット1回工程でも入れない(製品と同じ)
-          const d = t.duration || 0; if (d <= 0) return;
-          const ms = toMs(t.endTime) || lotMs; if (!ms) return;
-          out.push({ ms, model: l.model || '不明', tpl, step: st.title || '(工程名なし)', tgt, act: d, within: d <= tgt, worker: t.workerName || '', cal });
-        });
-        return;
-      }
-      for (let u = 0; u < qty; u++) {
-        const t = tasks[st.id ? `${st.id}-${u}` : `${si}-${u}`] || tasks[`${si}-${u}`];
-        if (!t || (t.status !== 'completed' && t.status !== 'ng')) continue;
-        if (!isStatTask(t)) continue; // 抜取スキップ/教育中は除外
-        const d = t.duration || 0; if (d <= 0) continue;
-        const ms = toMs(t.endTime) || lotMs; if (!ms) continue;
-        out.push({ ms, model: l.model || '不明', tpl, step: st.title || '(工程名なし)', tgt, act: d, within: d <= tgt, worker: t.workerName || '', cal });
-      }
-    });
-  });
-  return out;
-};
 
 // =============================================================================
 //  達成率分析 — 標準時間(目標)に対する実績の達成率(能率)
