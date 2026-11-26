@@ -570,6 +570,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "15f8bcf66be8ee250b20824695f39aa518cc3b24",
+   "from": "src/App.jsx",
+   "to": "src/domain/lotEstimatedTime.js",
+   "decls": [
+    {
+     "name": "calculateLotEstimatedTime",
+     "sha256": "d3fee69fc9a8263ea1795c34fbb476add14716b53d30297ce8e99a931d51ce46",
+     "chars": 508,
+     "lines": 10
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

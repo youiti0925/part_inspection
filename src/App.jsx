@@ -603,6 +603,7 @@ import { DEFAULT_WORK_SCHEDULE, timeStrToMinutes, computeWorkHours } from './dom
 import { achieveRowsOf } from './domain/achieveRows.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { fmtDue } from './domain/dueFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { sameGroupModels } from './domain/groupOfModel.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { calculateLotEstimatedTime } from './domain/lotEstimatedTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1805,18 +1806,6 @@ const writeRotaryCommand = async (db, kind, { workId, station, model, machine, m
   }
 };
 
-// ロットの推定総時間。customTargetTimes があれば品目別較正値を使う。
-// ロット1回工程は台数を掛けず1回分のみ加算 (段取りは台数に比例しない)。
-const calculateLotEstimatedTime = (lot, customTargetTimes = null, modelGroups = null) => {
-  if (!lot?.steps || !Array.isArray(lot.steps)) return 0;
-  let perUnitTime = 0, lotOnceTime = 0;
-  lot.steps.forEach(step => {
-    // 品目グループ較正(modelGroups)も渡す。較正値を共有している品目コードで、計画(本関数)と達成率の目標基準が一致する。
-    const t = getEffectiveTargetTime(step, lot.model, customTargetTimes, modelGroups);
-    if (step?.lotOnce) lotOnceTime += t; else perUnitTime += t;
-  });
-  return perUnitTime * (lot.quantity || 1) + lotOnceTime;
-};
 
 
 
