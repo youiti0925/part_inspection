@@ -584,6 +584,32 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "75718f99cc4a6933412d8dcd74f44f291a359001",
+   "from": "src/App.jsx",
+   "to": "src/domain/workElapsed.js",
+   "decls": [
+    {
+     "name": "computeElapsedWorkSeconds",
+     "sha256": "0a2cc0df4bc1e2149c17f97ed9fff6727bf28ff2c5da855078181e9b4b3a51fe",
+     "chars": 2539,
+     "lines": 51
+    },
+    {
+     "name": "formatWorkElapsed",
+     "sha256": "0e05fe30937147630cdc15d29a690ecf4fa05357a491e1f0a613ca83661fe25e",
+     "chars": 319,
+     "lines": 9
+    },
+    {
+     "name": "targetSecOfStep",
+     "sha256": "a83cfce3beef7761468907be7e6dd172bab8c137e8f592ef95fe585089443391",
+     "chars": 96,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

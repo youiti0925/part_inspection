@@ -12,6 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 
 /** App.jsx の字+移した先の字(App.jsx が先・位置の読み方は変わらない)。 */
 export function readAppPlus(appPath = path.join(ROOT, 'src', 'App.jsx')) {
+  if (appPath instanceof URL) appPath = fileURLToPath(appPath);
   const app = fs.readFileSync(appPath, 'utf8');
   let mf = { moves: [] };
   try { mf = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'move-manifest.json'), 'utf8')); } catch { /* 台帳が無ければ App だけ */ }
