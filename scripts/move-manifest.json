@@ -786,6 +786,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "0b3d06e91f8f571a24ea4864623f702b8b9fb5f9",
+   "from": "src/App.jsx",
+   "to": "src/platform/geminiFramesDraft.js",
+   "decls": [
+    {
+     "name": "requestGeminiFramesDraft",
+     "sha256": "faf14c036ac88d46bc10cd6bb7c187ee2bb8dd9b4ac7e8a0673dcff32202e553",
+     "chars": 1113,
+     "lines": 20
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
