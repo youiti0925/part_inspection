@@ -608,6 +608,7 @@ import { localYMD, csvCell } from './domain/ymdCsv.js'; // 🚚 移動だけ(gen
 import { GEMINI_PROXY_URL, callGeminiViaProxy } from './platform/geminiProxy.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { loadJSZip } from './platform/jszipLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { useLayout } from './platform/layoutShared.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { LotCardDisplayContext, WorkScheduleContext } from './platform/lotContexts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -2563,12 +2564,8 @@ const EMBED_MAP = typeof window !== 'undefined' && new URLSearchParams(window.lo
 const LIVE_CODE = typeof window !== 'undefined' ? codeFromUrl(window.location.href) : '';
 
 
-// アプリ全体で共有: 各 LotCard が個別に display を渡さなくても済む
-const LotCardDisplayContext = React.createContext(DEFAULT_LOT_CARD_DISPLAY);
 // 📒 品目名簿(settings.itemMaster)。LotCard がロットに品名が無い時に名簿から補うため(resolveItemName)。
 const ItemMasterContext = React.createContext(null);
-// 勤務スケジュール (停止理由などの経過時間を勤務時間内だけでカウントするため)
-const WorkScheduleContext = React.createContext(DEFAULT_WORK_SCHEDULE);
 
 
 // 🛠 カードの ✏編集／🗑削除 を出す窓(2026-09-09 清水さん「現場マップとかで編集とか削除するところがボタン隠れてて見えない」)。

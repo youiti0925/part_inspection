@@ -723,6 +723,26 @@
     "saveLayoutMode(./domain/layoutMode.js)",
     "layoutModeLabel(./domain/layoutMode.js)"
    ]
+  },
+  {
+   "base": "116e275c04f513a426ccf13208ff71819371c0df",
+   "from": "src/App.jsx",
+   "to": "src/platform/lotContexts.js",
+   "decls": [
+    {
+     "name": "LotCardDisplayContext",
+     "sha256": "790dcbbdb449e7c2e94f9bc52512891e4104a4fa5433eb41cf59839eef524ff3",
+     "chars": 76,
+     "lines": 1
+    },
+    {
+     "name": "WorkScheduleContext",
+     "sha256": "65bb15649a8342c4610d2523fac2c1c219808af47205b4444448709689c6bf1a",
+     "chars": 71,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
