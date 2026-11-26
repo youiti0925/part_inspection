@@ -1590,6 +1590,249 @@
    "droppedImports": [
     "profitDetail(./features/analytics/profitRanking.js)"
    ]
+  },
+  {
+   "base": "9a97d0ecac752e1dd52d4b1ef6f3289e632e7da5",
+   "from": "src/App.jsx",
+   "to": "src/platform/dataWindow.js",
+   "decls": [
+    {
+     "name": "FS_API",
+     "sha256": "4367592f2cdbbdd75749911281a4f07b734b4252a28a3a13d32af6fc90c03759",
+     "chars": 245,
+     "lines": 1
+    },
+    {
+     "name": "_oldPrevTally",
+     "sha256": "a255be460936561edaca84143782ce0353d2458b6626fd8f35697d8339915962",
+     "chars": 25,
+     "lines": 1
+    },
+    {
+     "name": "rememberOldPrevTally",
+     "sha256": "0484b96764c1ac4e66773d1008854ecadbb5b0afa5b26f010e5b1669011f8b0d",
+     "chars": 59,
+     "lines": 1
+    },
+    {
+     "name": "tallyDayToWindowKey",
+     "sha256": "965479df59c2ccfb61bce7047f0dcef0bb14ff82938e92359a751b58df5e48ec",
+     "chars": 212,
+     "lines": 6
+    },
+    {
+     "name": "oldTallyFor",
+     "sha256": "eca5610fafa45f330d8fe5791cf687935d4036f6b83d99fc8a5dc80d80efa0f7",
+     "chars": 282,
+     "lines": 7
+    },
+    {
+     "name": "EST",
+     "sha256": "1615ce19ffeb16c4b1e848ce9039b6f65384e23f6ffbb809bb0b3602439fd066",
+     "chars": 288,
+     "lines": 6
+    },
+    {
+     "name": "estSetOnPrev",
+     "sha256": "5b68c66f92b517e9688f436c321fec73b594974910dc62886677e4213ac5db7d",
+     "chars": 50,
+     "lines": 1
+    },
+    {
+     "name": "estClearOnPrev",
+     "sha256": "1c9cab46af369881dac71b9c5bba630a33081ade2df40256d8482dd1c2a791c3",
+     "chars": 77,
+     "lines": 1
+    },
+    {
+     "name": "estSetTallyNow",
+     "sha256": "a9f75213e34c4fcebec421bc9ad5598259f9720688657d4a637008d21e996e15",
+     "chars": 54,
+     "lines": 1
+    },
+    {
+     "name": "estStart",
+     "sha256": "1da0937c8bfc9dd95cdc935d1190954c66488a41b9f21520c3ad7886f8889702",
+     "chars": 577,
+     "lines": 14
+    },
+    {
+     "name": "estFlushNow",
+     "sha256": "4c27ad4441c9d8fb1b53c89d98fdb411649273e23c586201c8ef6ab3d50bbbaf",
+     "chars": 966,
+     "lines": 21
+    },
+    {
+     "name": "estFlushSoon",
+     "sha256": "8d5e9e57db22736d5844b0d1eaa1fdadf351f47191e57f5318bbc1f581d9bd82",
+     "chars": 131,
+     "lines": 4
+    },
+    {
+     "name": "estBillAll",
+     "sha256": "35e5f2b8e367f2c654348289fe90dd3b0de00e0b10eae9232fa50ec4ad03ecaa",
+     "chars": 469,
+     "lines": 10
+    },
+    {
+     "name": "estAlive",
+     "sha256": "f61704fcee268fd1a7bf553d10d2511ef849f41ee42236c972b705a94414e411",
+     "chars": 137,
+     "lines": 4
+    },
+    {
+     "name": "estTick",
+     "sha256": "4588102048139a4745e0e1b372f4b7682e0bb4224f35b99dabaeba617167ed00",
+     "chars": 245,
+     "lines": 8
+    },
+    {
+     "name": "estRead",
+     "sha256": "d0d2e8d61c533d347d5b3ed2dd265118c42887d1648539a9263031d85a527e78",
+     "chars": 159,
+     "lines": 3
+    },
+    {
+     "name": "estNoteOpen",
+     "sha256": "eb580eeaff5c2fbd78348333e2db7102abcc64282d2aeffb1be571721a355f58",
+     "chars": 147,
+     "lines": 3
+    },
+    {
+     "name": "estCountRest",
+     "sha256": "110ee7d0634c707d9dfa5b46b69464b1dd8d77870bc245b88d4a3c2d9bb18c1e",
+     "chars": 74,
+     "lines": 1
+    },
+    {
+     "name": "estSubStart",
+     "sha256": "5fa80e9345aad09967bcccabac5e4c7a7059da02b36a35c1760f5b9d3d44f45b",
+     "chars": 388,
+     "lines": 11
+    },
+    {
+     "name": "estSubEnd",
+     "sha256": "65d3b00df45c42550782a0e2b2409d99c8cd958d41568fa12dba1cc930ef7e6b",
+     "chars": 91,
+     "lines": 1
+    },
+    {
+     "name": "estOnSnapshot",
+     "sha256": "5e2f6489e1362394305a7099e04d9d5ee634a633cb423102f7954df39f436447",
+     "chars": 1496,
+     "lines": 35
+    },
+    {
+     "name": "_estPath",
+     "sha256": "492aa6c9b269fe1da855c84a49971a988abaa18c62b7b1bb1d314e60bac2dba2",
+     "chars": 31,
+     "lines": 1
+    },
+    {
+     "name": "tagEstPath",
+     "sha256": "fc18a0b352c8bdcd83902848ce6a18e7d194edc919304e18b3c5daf52baf7e41",
+     "chars": 130,
+     "lines": 1
+    },
+    {
+     "name": "estPathOf",
+     "sha256": "f471bc7a29550e91e45c6740a324657861969d70682d9a0560a394fcc5fa6f27",
+     "chars": 96,
+     "lines": 1
+    },
+    {
+     "name": "estMeter",
+     "sha256": "8517ac72e195eec9e35cbf927101e53ef0167b7e4d80341ee0da0e1a15d6d763",
+     "chars": 3092,
+     "lines": 57
+    },
+    {
+     "name": "FS_EST",
+     "sha256": "6ab369f3b5f16fd294d4f378e9ea8d9bebe5d6c3ba6435903ee7e59ae4cc773b",
+     "chars": 32,
+     "lines": 1
+    },
+    {
+     "name": "_routeProviders",
+     "sha256": "eaa7f5188e9bc6a2bac56c22bc634aef017ef5a649828052a62d198f4db23e74",
+     "chars": 40,
+     "lines": 1
+    },
+    {
+     "name": "_routePbConfig",
+     "sha256": "52b415c2b68a03df916afadeefbd5cfcf1eb3fa233e669db9d9129b5092dc7fb",
+     "chars": 26,
+     "lines": 1
+    },
+    {
+     "name": "applyDataRoute",
+     "sha256": "71fb0b5c08469f7e38ad36fbfc5088868b9f0b89b4cac98bc49330613ad6e079",
+     "chars": 811,
+     "lines": 14
+    },
+    {
+     "name": "DATA_ROUTE_KEY",
+     "sha256": "2de287ad1c34846be55b94bd307bfd0a84843adac71eb4aeb219ec80d9704c57",
+     "chars": 39,
+     "lines": 1
+    },
+    {
+     "name": "_routeInit",
+     "sha256": "f0a21519546fdcc2f4193e465a7a286166d01bcac52ce4801466b9fd6bb87fd4",
+     "chars": 23,
+     "lines": 1
+    },
+    {
+     "name": "ensureDataRoute",
+     "sha256": "3d5ac9bab9108b16f8c606c6760c6e826d88ba818da309169aeccd1db3ff71b8",
+     "chars": 289,
+     "lines": 8
+    },
+    {
+     "name": "DATA",
+     "sha256": "3ca8cad16ae5c612513448aadc7956a85a9121a1559a51e72fe8fb07c0c7c47d",
+     "chars": 109,
+     "lines": 1
+    },
+    {
+     "name": "APP_DATA_ID",
+     "sha256": "7a60470e438d261cff3d70d42c04d19b63276a7812ba0ee5e9e1b0622baebf3f",
+     "chars": 42,
+     "lines": 1
+    }
+   ],
+   "droppedImports": [
+    "collection(firebase/firestore)",
+    "doc(firebase/firestore)",
+    "setDoc(firebase/firestore)",
+    "deleteDoc(firebase/firestore)",
+    "onSnapshot(firebase/firestore)",
+    "serverTimestamp(firebase/firestore)",
+    "query(firebase/firestore)",
+    "orderBy(firebase/firestore)",
+    "limit(firebase/firestore)",
+    "where(firebase/firestore)",
+    "getDocs(firebase/firestore)",
+    "getDocsFromServer(firebase/firestore)",
+    "getDocsFromCache(firebase/firestore)",
+    "getDoc(firebase/firestore)",
+    "getDocFromServer(firebase/firestore)",
+    "getCountFromServer(firebase/firestore)",
+    "updateDoc(firebase/firestore)",
+    "deleteField(firebase/firestore)",
+    "runTransaction(firebase/firestore)",
+    "providerFor(./data/provider.js)",
+    "providersFromSettings(./data/routes.js)",
+    "pathColName(./domain/readEstimate.js)",
+    "emptyEstDelta(./domain/readEstimate.js)",
+    "estDeltaAdd(./domain/readEstimate.js)",
+    "estDeltaEmpty(./domain/readEstimate.js)",
+    "mergeEstDelta(./domain/readEstimate.js)",
+    "pushPrevLog(./domain/readEstimate.js)",
+    "listenerEstimate(./domain/readEstimate.js)",
+    "oneShotEstimate(./domain/readEstimate.js)",
+    "isLongGap(./domain/readEstimate.js)"
+   ]
   }
  ]
 }

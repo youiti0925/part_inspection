@@ -7,9 +7,10 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段8: 移した先(platform/dataWindow.js)の字も足して読む(読む先だけ・期待は不変)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.join(path.resolve(HERE, '..', '..', '..'), 'src', 'App.jsx'));
+const app = codeOfPlus(path.join(path.resolve(HERE, '..', '..', '..'), 'src', 'App.jsx'));
 
 test('UW-1 その日の写し(90秒後)は今までどおり。推定は入れ子の est にだけ添える', () => {
   assert.ok(app.includes('if (estLog && estLog.key === built.data.dayKey) data = { ...built.data, est: estSummary(estLog) };'), '推定を est 以外に入れている');
