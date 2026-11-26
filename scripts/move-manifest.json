@@ -1377,6 +1377,70 @@
     "laborSecOf(./domain/goal/occurrence.js)",
     "machineSecOf(./domain/goal/occurrence.js)"
    ]
+  },
+  {
+   "base": "64a317762f1aac9ed7c06483eb3885bb6c025a3a",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/svgCharts.js",
+   "decls": [
+    {
+     "name": "svgEsc",
+     "sha256": "d203024178daa1cf82028bc4d1e12fb402312a76951c691a1b14f0133152db38",
+     "chars": 110,
+     "lines": 1
+    },
+    {
+     "name": "SVG_FONT",
+     "sha256": "52bf8b4f1ed55ad7038355afc1e2e476a9d6c8a26c4d17764531e8a4496d0b18",
+     "chars": 85,
+     "lines": 1
+    },
+    {
+     "name": "svgWrap",
+     "sha256": "fb07fccf6a1174da2c00e6370b94d42ac01af36caeb0607b69057114fe50aa3e",
+     "chars": 216,
+     "lines": 1
+    },
+    {
+     "name": "svgPareto",
+     "sha256": "3deda3dc250b7e9963468f2d3e3cf30be0caae3b2deed113797b993db0d837ff",
+     "chars": 2993,
+     "lines": 33
+    },
+    {
+     "name": "svgStrip",
+     "sha256": "9e44a6e994a2b92d9b38e2cc16b55877547459ac88cd4e67e7574e78c4e2145c",
+     "chars": 2345,
+     "lines": 20
+    },
+    {
+     "name": "svgTrend",
+     "sha256": "9341c26c390296f8ee6c7692410219b3643979bec7c08af98f4935cc3f411822",
+     "chars": 1931,
+     "lines": 17
+    },
+    {
+     "name": "svgBars",
+     "sha256": "c4ac8cf0447f0dcd74c89a99723697ac1b5ee9c2e0dd1f4c42b3c471c8364595",
+     "chars": 1317,
+     "lines": 15
+    },
+    {
+     "name": "svgElement",
+     "sha256": "c9273c14e03d688a7d6c227bfc02088274bad2a502fe2387de0a061527fac7fa",
+     "chars": 1467,
+     "lines": 20
+    },
+    {
+     "name": "svgToPng",
+     "sha256": "4f1d7d011eaa9fa2b2f3e11f38cb1151d7a445317c39cc2c1e40c73a33cb3cb7",
+     "chars": 901,
+     "lines": 21
+    }
+   ],
+   "droppedImports": [
+    "statsOf(./domain/pdcaFormat.js)"
+   ]
   }
  ]
 }
