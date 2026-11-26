@@ -1168,6 +1168,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "7f508aa812cbbf67a84704e817f8773060521fb0",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/analysisGroups.js",
+   "decls": [
+    {
+     "name": "ANALYSIS_GROUPS",
+     "sha256": "00dfa46049d47ce4e24fd7b1bb96020ab585fb36a1972aab6c7ddec19c96ae99",
+     "chars": 1596,
+     "lines": 33
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

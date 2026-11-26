@@ -14,6 +14,7 @@
 //   ② 札の名前・順番・押した時の行き先が1つも変わっていない(全部並べて突き合わせる)
 //   ③ 畳んだ文言がソースに残っている(消していない)
 // ⚠ 字面ではなく **数える**。コメントは codeOf が落とすので、コメント化で緑にはできない。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -21,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 // 分析画面のヘッダー(帯の置き場)だけを切り出す。範囲を先に切らないと同名の物を拾う。
 const headerSlice = () => {
