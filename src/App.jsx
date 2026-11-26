@@ -596,6 +596,7 @@ import { findObsPlan, stepObsPlan, findObsPlanModel } from './domain/obsPlan.js'
 import { overflowPlan } from './domain/overflowPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { getPauseReasonColor } from './domain/pauseReasonColor.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { medianOf, statsOf, PDCA_STATUS_META, pdcaFmtSec, pdcaFmtDate, pdcaFmtDateTime, pdcaKpiDisplay } from './domain/pdcaFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { getQsTemplateEntries } from './domain/qsTemplateEntries.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1993,32 +1994,6 @@ const formatHoursMinutes = (totalMin) => {
 //   3) どちらも無ければ steps をそのまま返す
 // 戻り値: { steps: 加工後の steps, appliedStandard: ロットに焼き付けるスナップショット | null }
 
-// 規格の中の「テンプレートごと設定」一覧を取得 (新形式 + 旧形式の両方を吸収)
-//   新形式: qs.templates = [{ templateId, measurementOverrides, measurementConditions }, ...]
-//   旧形式: qs.templateId + qs.measurementOverrides + qs.measurementConditions (1 件のみ)
-const getQsTemplateEntries = (qs) => {
-  if (!qs) return [];
-  if (Array.isArray(qs.templates) && qs.templates.length > 0) {
-    // ...t で全フィールド (defaultValues / checklistItemsByStep / stepProfile 等) を保持する。
-    return qs.templates.map(t => ({
-      ...t,
-      templateId: t.templateId || '',
-      measurementOverrides: t.measurementOverrides || {},
-      measurementConditions: t.measurementConditions || {},
-    }));
-  }
-  if (qs.templateId) {
-    return [{
-      templateId: qs.templateId,
-      measurementOverrides: qs.measurementOverrides || {},
-      measurementConditions: qs.measurementConditions || {},
-      ...(qs.defaultValues ? { defaultValues: qs.defaultValues } : {}),
-      ...(qs.checklistItemsByStep ? { checklistItemsByStep: qs.checklistItemsByStep } : {}),
-      ...(qs.stepProfile ? { stepProfile: qs.stepProfile } : {}),
-    }];
-  }
-  return [];
-};
 
 const applyQualityStandardToSteps = (model, baseSteps, settings, templateId = null) => {
   if (!model || !baseSteps) return { steps: baseSteps, appliedStandard: null, naStepIds: [] };

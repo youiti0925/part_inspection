@@ -408,6 +408,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "e8741fa5657a64f359c0a68a6aeb5879057abfc0",
+   "from": "src/App.jsx",
+   "to": "src/domain/qsTemplateEntries.js",
+   "decls": [
+    {
+     "name": "getQsTemplateEntries",
+     "sha256": "65ba7280c91af2ba9b3446f68d9d99982f3fc1cef169e1804127b4ec341ab3a2",
+     "chars": 872,
+     "lines": 23
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
