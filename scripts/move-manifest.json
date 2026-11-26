@@ -264,6 +264,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "415170f01f7b6d7df1fec761f89a92d1b18651f8",
+   "from": "src/App.jsx",
+   "to": "src/domain/modelGroups.js",
+   "decls": [
+    {
+     "name": "modelGroupsOf",
+     "sha256": "2fce942c7d149d239fb618970e02f9a9dee41498eb97db356a7d11fff2162f32",
+     "chars": 114,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

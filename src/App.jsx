@@ -590,6 +590,7 @@ import { LOT_ONCE_RE, lotOnceKeysOf, lotOnceCountOf } from './domain/lotOnce.js'
 import { computeLotProgress, formatHHMM, checkLotProcessing, isUnassignedLot } from './domain/lotProgress.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { collectCrossStepValues, calculateMeasurementResults } from './domain/measurementCalc.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { targetTimeStepKey, getEffectiveTargetTime, toMsAny, isStatTask, getCalibratedTargetTime, traineeTargetSecOf, measureWindow } from './domain/measureWindow.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { modelGroupsOf } from './domain/modelGroups.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -3441,11 +3442,6 @@ const computeWorkerTimes = (lots, workerId, workerName = '') => {
 //     sampleLotCount, hasEnoughData
 //   }
 
-// === 品目グループ: 同じ製品・工程の品目コードを束ねてデータを共有する =========================
-// settings.modelGroups = [{ id, name, models: ['RWA/E/H-200L','RWA/E/H-200R', ...] }]
-//   ・製品が同じで品目コード(サイズ・L/R)が違うものをグループ化 → 作業順・目標時間のデータを合算。
-//   ・名前が変わってもグループに入れれば引き継ぐ。1品目コードは1グループまで。
-const modelGroupsOf = (settings) => (settings && Array.isArray(settings.modelGroups)) ? settings.modelGroups : [];
 const groupOfModel = (model, settings) => modelGroupsOf(settings).find(g => Array.isArray(g?.models) && g.models.includes(model)) || null;
 // 同グループの全品目コード(自分含む)。未所属なら [model] のみ。
 const sameGroupModels = (model, settings) => {
