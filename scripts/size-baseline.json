@@ -2,16 +2,17 @@
  "_これは何": "src の各ファイルの行数の台帳(増えたら赤)。下げる時だけ --update。上げる更新には --reason \"20字以上\" が要り、_履歴に残る。",
  "_更新日": "2026-11-26",
  "_履歴": [
-  "2026-11-26 size 部品の分割の骨組み(段2): 1101f11 の今の値で台帳を新しく作る(600行超 40 本・2万字超 73 本を凍結)"
+  "2026-11-26 size 部品の分割の骨組み(段2): 1101f11 の今の値で台帳を新しく作る(600行超 40 本・2万字超 73 本を凍結)",
+  "2026-11-26 size 11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる"
  ],
  "summary": {
-  "count": 397,
+  "count": 494,
   "over600": 43,
-  "max": 37873
+  "max": 27108
  },
  "bigChars": {
   "src/App.jsx": {
-   "chars": 2447552,
+   "chars": 1742004,
    "reason": "本体。分割(段4〜9)で減らす物・凍結"
   },
   "src/AppFeedback.jsx": {
@@ -35,7 +36,7 @@
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
   "src/MachineGroupView.jsx": {
-   "chars": 21790,
+   "chars": 22954,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
   "src/ModelMasterPanel.jsx": {
@@ -43,8 +44,12 @@
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
   "src/OperationsSimulationPanel.jsx": {
-   "chars": 262008,
+   "chars": 216033,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/OvertimeCarryPanel.jsx": {
+   "chars": 22607,
+   "reason": "11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる"
   },
   "src/ReworkAnalysisPanel.jsx": {
    "chars": 25722,
@@ -55,8 +60,12 @@
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
   "src/SapProgressPanel.jsx": {
-   "chars": 29943,
+   "chars": 31702,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/SapSortAdmin.jsx": {
+   "chars": 24909,
+   "reason": "11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる"
   },
   "src/SkillMap.jsx": {
    "chars": 37258,
@@ -103,7 +112,7 @@
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
   "src/data/provider.js": {
-   "chars": 24694,
+   "chars": 25596,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
   "src/domain/contactBoard.js": {
@@ -218,6 +227,46 @@
    "chars": 21132,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
+  "src/features/analytics/AuditBackupPanel.jsx": {
+   "chars": 22603,
+   "reason": "11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる"
+  },
+  "src/features/analytics/DataExportCenter.jsx": {
+   "chars": 21293,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/analytics/GrowthView.jsx": {
+   "chars": 24389,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/analytics/ImprovementCardModal.jsx": {
+   "chars": 21184,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/analytics/MonthlyReportView.jsx": {
+   "chars": 68776,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/history/HistoryView.jsx": {
+   "chars": 29921,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/history/ReportPreview.jsx": {
+   "chars": 63762,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/lots/DailySummaryModal.jsx": {
+   "chars": 22740,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/lots/InspectionListView.jsx": {
+   "chars": 53360,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/progress/DailyWorkerGantt.jsx": {
+   "chars": 28315,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
   "src/goal/GoalLayerView.jsx": {
    "chars": 23140,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
@@ -301,46 +350,10 @@
   "src/workers/operationsSimulation.worker.js": {
    "chars": 61414,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
-  },
-  "src/features/history/ReportPreview.jsx": {
-   "chars": 63762,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/history/HistoryView.jsx": {
-   "chars": 29921,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/lots/DailySummaryModal.jsx": {
-   "chars": 22740,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/lots/InspectionListView.jsx": {
-   "chars": 53360,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/progress/DailyWorkerGantt.jsx": {
-   "chars": 28315,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/analytics/DataExportCenter.jsx": {
-   "chars": 21293,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/analytics/MonthlyReportView.jsx": {
-   "chars": 68776,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/analytics/GrowthView.jsx": {
-   "chars": 24389,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
-  },
-  "src/features/analytics/ImprovementCardModal.jsx": {
-   "chars": 21184,
-   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
   }
  },
  "files": {
-  "src/App.jsx": 37873,
+  "src/App.jsx": 27108,
   "src/AppFeedback.jsx": 369,
   "src/AppNotice.jsx": 485,
   "src/ArrivalCheck.jsx": 165,
@@ -358,14 +371,15 @@
   "src/LotDuplicatesPanel.jsx": 53,
   "src/LotImportPanels.jsx": 128,
   "src/LotsReadNotice.jsx": 56,
-  "src/MachineGroupView.jsx": 180,
+  "src/MachineGroupView.jsx": 186,
   "src/MarkCanvas.jsx": 381,
   "src/MascotFx.jsx": 172,
   "src/MasterPropagateModal.jsx": 104,
   "src/MimamoriCard.jsx": 134,
   "src/MinorReportLedgerModal.jsx": 194,
   "src/ModelMasterPanel.jsx": 573,
-  "src/OperationsSimulationPanel.jsx": 5256,
+  "src/OperationsSimulationPanel.jsx": 4279,
+  "src/OvertimeCarryPanel.jsx": 219,
   "src/PartsVideoHub.jsx": 178,
   "src/PendingImportPanel.jsx": 58,
   "src/ProgressImportExtras.jsx": 132,
@@ -377,7 +391,8 @@
   "src/RotaryMeasurements.jsx": 235,
   "src/SapArrivalStrip.jsx": 47,
   "src/SapDueList.jsx": 414,
-  "src/SapProgressPanel.jsx": 335,
+  "src/SapProgressPanel.jsx": 356,
+  "src/SapSortAdmin.jsx": 223,
   "src/ShrinkConfirm.jsx": 62,
   "src/SignoffModal.jsx": 244,
   "src/SjhGuide.jsx": 17,
@@ -388,6 +403,7 @@
   "src/StrictModeManager.jsx": 495,
   "src/TemplateSkipPanel.jsx": 211,
   "src/TemplateSyncPanel.jsx": 209,
+  "src/TopPublishBar.jsx": 46,
   "src/VideoEditor.jsx": 3045,
   "src/VideoLibrary.jsx": 667,
   "src/VideoStudio.jsx": 1741,
@@ -407,12 +423,15 @@
   "src/data/pbClient.js": 217,
   "src/data/pbDocStore.js": 387,
   "src/data/pocketbaseBackend.js": 440,
-  "src/data/provider.js": 511,
+  "src/data/provider.js": 528,
   "src/data/queryLocal.js": 189,
-  "src/data/routes.js": 325,
+  "src/data/routes.js": 329,
   "src/data/sentinels.js": 160,
   "src/domain/__tests__/_code.mjs": 318,
+  "src/domain/__tests__/appTextReader.mjs": 48,
+  "src/domain/__tests__/fixtures/sapProgressBefore.mjs": 298,
   "src/domain/__tests__/flowScan.mjs": 224,
+  "src/domain/achieveRows.js": 54,
   "src/domain/achieveShelf.js": 215,
   "src/domain/appFeedback.js": 182,
   "src/domain/appNotices.js": 143,
@@ -424,6 +443,8 @@
   "src/domain/backupBundle.js": 237,
   "src/domain/batchLiveTime.js": 68,
   "src/domain/completeSplit.js": 114,
+  "src/domain/connHealth.js": 53,
+  "src/domain/connHealthJudge.js": 105,
   "src/domain/contactBoard.js": 499,
   "src/domain/dailyWork.js": 170,
   "src/domain/diagramOffload.js": 216,
@@ -431,23 +452,30 @@
   "src/domain/dispatchWords.js": 139,
   "src/domain/dueConflict.js": 180,
   "src/domain/dueDefense.js": 356,
+  "src/domain/dueFormat.js": 25,
+  "src/domain/dueParts.js": 55,
+  "src/domain/dueViz.js": 26,
   "src/domain/editHistory.js": 241,
   "src/domain/educationEvents.js": 349,
   "src/domain/factoryCalendar.js": 501,
   "src/domain/fileOffload.js": 84,
   "src/domain/finishEta.js": 573,
+  "src/domain/formatTime.js": 21,
   "src/domain/fullPair/arrivalExecution.mjs": 130,
   "src/domain/fullPair/fieldPlan.mjs": 87,
   "src/domain/fullPair/fixture.mjs": 10,
   "src/domain/fullPair/input.mjs": 76,
   "src/domain/fullPair/scheduler.mjs": 334,
   "src/domain/fullPair/workSurface.mjs": 96,
+  "src/domain/generateId.js": 22,
   "src/domain/goal/effectiveGate.js": 59,
   "src/domain/goal/fiscalMath.js": 22,
   "src/domain/goal/occurrence.js": 34,
   "src/domain/goal/pager.js": 24,
   "src/domain/goal/portfolioPlanner.js": 66,
   "src/domain/goal/verdictEngine.js": 55,
+  "src/domain/groupKinds.js": 28,
+  "src/domain/groupOfModel.js": 19,
   "src/domain/imageBudget.js": 105,
   "src/domain/importExistingCheck.js": 80,
   "src/domain/importMarkBackfill.js": 703,
@@ -458,25 +486,37 @@
   "src/domain/juggleGuide.js": 262,
   "src/domain/juggleGuideSwitch.js": 3,
   "src/domain/knowledgeCourses.js": 452,
+  "src/domain/labels.js": 79,
+  "src/domain/labelsDefault.js": 33,
   "src/domain/layoutMode.js": 139,
   "src/domain/liveDataUsage.js": 477,
   "src/domain/liveRecording.js": 391,
   "src/domain/liveSession.js": 609,
+  "src/domain/localYM.js": 12,
   "src/domain/lotCapacity.js": 267,
   "src/domain/lotCapacityGate.js": 59,
   "src/domain/lotDuplicates.js": 107,
+  "src/domain/lotEstimatedTime.js": 24,
+  "src/domain/lotOnce.js": 22,
   "src/domain/lotPriority.js": 134,
+  "src/domain/lotProgress.js": 139,
   "src/domain/lotRemaining.js": 98,
   "src/domain/lotSavePipeline.js": 213,
   "src/domain/lotSavePolicy.js": 60,
   "src/domain/lotStartGuard.js": 81,
   "src/domain/lotsDeltaController.js": 338,
   "src/domain/lotsDeltaSync.js": 362,
+  "src/domain/machineDigest.js": 207,
   "src/domain/machineRuns.js": 130,
+  "src/domain/measureWindow.js": 157,
+  "src/domain/measurementCalc.js": 151,
+  "src/domain/modelGroups.js": 16,
   "src/domain/modelMaster.js": 96,
   "src/domain/modelMasterPropagate.js": 354,
   "src/domain/noteImages.js": 85,
   "src/domain/noticeDrafts.js": 167,
+  "src/domain/oaBlink.js": 12,
+  "src/domain/obsPlan.js": 34,
   "src/domain/operationsSimulation/actualPins.js": 143,
   "src/domain/operationsSimulation/arrivalAccounting.js": 231,
   "src/domain/operationsSimulation/arrivalHabit.js": 282,
@@ -529,6 +569,7 @@
   "src/domain/operationsSimulation/zoneCapacity.js": 176,
   "src/domain/opsimBaseNow.js": 179,
   "src/domain/opsimRules.js": 147,
+  "src/domain/overflowPlan.js": 31,
   "src/domain/parallelLab/adoption.js": 172,
   "src/domain/parallelLab/compareThree.js": 107,
   "src/domain/parallelLab/fullPairInput.js": 226,
@@ -538,6 +579,8 @@
   "src/domain/parallelLab/phaseProfile.js": 96,
   "src/domain/parallelLab/wholePlan.js": 121,
   "src/domain/partsVideoFolder.js": 4,
+  "src/domain/pauseReasonColor.js": 23,
+  "src/domain/pdcaFormat.js": 50,
   "src/domain/planControl/engineLocks.js": 16,
   "src/domain/planControl/fieldOrders.js": 120,
   "src/domain/planControl/localPlanStore.js": 70,
@@ -556,28 +599,35 @@
   "src/domain/progressSheetAudit.js": 163,
   "src/domain/progressShipDone.js": 23,
   "src/domain/qsDaysPropagate.js": 21,
+  "src/domain/qsTemplateEntries.js": 37,
   "src/domain/qualitySources.js": 220,
   "src/domain/quotaBand.js": 69,
   "src/domain/quotaMeter.js": 313,
   "src/domain/readBudget.js": 432,
   "src/domain/readEstimate.js": 214,
   "src/domain/repairContact.js": 33,
+  "src/domain/reportText.js": 19,
   "src/domain/reworkAnalysis.js": 330,
   "src/domain/sapArrival.js": 107,
   "src/domain/sapArrivalForecast.js": 160,
   "src/domain/sapArrivalStore.js": 16,
-  "src/domain/sapBoard.js": 136,
+  "src/domain/sapBoard.js": 138,
   "src/domain/sapBundleCheck.js": 25,
   "src/domain/sapCapacity.js": 119,
   "src/domain/sapGroups.js": 193,
   "src/domain/sapInspect.js": 94,
   "src/domain/sapInspectAlloc.js": 76,
+  "src/domain/sapOvertime.js": 138,
   "src/domain/sapPeg.js": 82,
-  "src/domain/sapProgress.js": 291,
+  "src/domain/sapProgress.js": 268,
   "src/domain/sapSchedule.js": 177,
+  "src/domain/sapSort.js": 246,
+  "src/domain/sapSortEdit.js": 265,
+  "src/domain/sapSortStore.js": 201,
   "src/domain/sapXlsx.js": 95,
   "src/domain/saveOrder.js": 708,
   "src/domain/seqScreen.js": 218,
+  "src/domain/settingsDefaultOptions.js": 49,
   "src/domain/settleSave.js": 69,
   "src/domain/skillRegistry.js": 183,
   "src/domain/skipKeepingRecord.js": 61,
@@ -605,7 +655,9 @@
   "src/domain/videoWords.js": 356,
   "src/domain/voiceOver.js": 205,
   "src/domain/workClock.js": 106,
+  "src/domain/workElapsed.js": 87,
   "src/domain/workExecution.js": 74,
+  "src/domain/workHours.js": 81,
   "src/domain/workRouting/routeInputs.js": 80,
   "src/domain/workRouting/routeShelf.js": 103,
   "src/domain/workRouting/workRouting.js": 85,
@@ -617,7 +669,48 @@
   "src/domain/workerDailyActual.js": 143,
   "src/domain/workerPause.js": 248,
   "src/domain/workerPlan.js": 149,
+  "src/domain/ymdCsv.js": 20,
   "src/driveClient.js": 76,
+  "src/features/analytics/AIDeepAnalysisSection.jsx": 186,
+  "src/features/analytics/AchievementRateView.jsx": 206,
+  "src/features/analytics/AdminLiveAlerts.jsx": 132,
+  "src/features/analytics/AuditBackupPanel.jsx": 302,
+  "src/features/analytics/DataExportCenter.jsx": 269,
+  "src/features/analytics/GrowthView.jsx": 383,
+  "src/features/analytics/ImprovementCardModal.jsx": 267,
+  "src/features/analytics/LotTimeTable.jsx": 107,
+  "src/features/analytics/ManagerDashboard.jsx": 124,
+  "src/features/analytics/MonthlyReportView.jsx": 915,
+  "src/features/analytics/ObservationPlanEditor.jsx": 132,
+  "src/features/analytics/ProfitDetailModal.jsx": 101,
+  "src/features/analytics/analysisGroups.js": 46,
+  "src/features/analytics/goalCalc.js": 154,
+  "src/features/analytics/pdcaParts.jsx": 100,
+  "src/features/analytics/processAnalysisCalc.js": 126,
+  "src/features/analytics/profitRanking.js": 241,
+  "src/features/analytics/svgCharts.js": 158,
+  "src/features/analytics/weeklyBrief.js": 267,
+  "src/features/history/EditMeasurementModal.jsx": 193,
+  "src/features/history/EditTimeModal.jsx": 226,
+  "src/features/history/HistoryView.jsx": 365,
+  "src/features/history/ReportPreview.jsx": 963,
+  "src/features/history/TableReportDiagram.jsx": 173,
+  "src/features/lots/DailySummaryModal.jsx": 329,
+  "src/features/lots/InspectionListView.jsx": 831,
+  "src/features/lots/LotAssignmentModal.jsx": 178,
+  "src/features/lots/OrderGroupCard.jsx": 111,
+  "src/features/lots/listParts.jsx": 73,
+  "src/features/lots/lotBadges.jsx": 20,
+  "src/features/modelgroup/ModelGroupManager.jsx": 104,
+  "src/features/progress/DailyWorkerGantt.jsx": 471,
+  "src/features/progress/ShiftHandoverModal.jsx": 185,
+  "src/features/settings/ItemMasterPanel.jsx": 283,
+  "src/features/settings/WorkScheduleSettingsPanel.jsx": 190,
+  "src/features/templates/MeasurementOverridesPanel.jsx": 247,
+  "src/features/templates/TemplateListSection.jsx": 223,
+  "src/features/video/VideoToPhotosModal.jsx": 152,
+  "src/features/workorder/WorkOrderReviewModal.jsx": 156,
+  "src/features/workorder/workOrderCalc.js": 300,
   "src/goal/GoalLayerView.jsx": 315,
   "src/liveLink.js": 353,
   "src/liveRooms.js": 131,
@@ -686,6 +779,11 @@
   "src/opsim/nextMonth/index.js": 7,
   "src/opsim/nextMonth/model.js": 642,
   "src/opsim/opsimPresentation.js": 171,
+  "src/opsim/panel/AssumptionCard.jsx": 382,
+  "src/opsim/panel/RealismBox.jsx": 336,
+  "src/opsim/panel/ResultStrips.jsx": 156,
+  "src/opsim/panel/SmallDialogs.jsx": 149,
+  "src/opsim/panel/panelBits.js": 29,
   "src/opsim/parallelLab/LotPairLab.jsx": 463,
   "src/opsim/parallelLab/ParallelLabPanel.jsx": 354,
   "src/opsim/parallelLab/engine.mjs": 72,
@@ -712,6 +810,17 @@
   "src/opsim/workRouting/WorkRoutingAction.jsx": 118,
   "src/opsim/workerColors.js": 58,
   "src/opsim/workloadMeter.js": 22,
+  "src/platform/connHealthRecorder.js": 244,
+  "src/platform/dataWindow.js": 285,
+  "src/platform/excelJsLoader.js": 20,
+  "src/platform/geminiFramesDraft.js": 34,
+  "src/platform/geminiProxy.js": 41,
+  "src/platform/jszipLoader.js": 19,
+  "src/platform/layoutShared.js": 55,
+  "src/platform/lotContexts.js": 19,
+  "src/platform/stepMasterIndex.js": 20,
+  "src/platform/storageUpload.js": 62,
+  "src/platform/workerTrainee.js": 29,
   "src/polyfills.js": 48,
   "src/push.js": 103,
   "src/reloadGate.js": 41,
@@ -721,6 +830,10 @@
   "src/sjhText.js": 3,
   "src/skillColors.js": 7,
   "src/trainingRecorder.js": 342,
+  "src/ui/ConnHealth.jsx": 41,
+  "src/ui/ConnHealthCard.jsx": 59,
+  "src/ui/CustomCompactGrid.jsx": 223,
+  "src/ui/NoteImageView.jsx": 42,
   "src/useOperationsSimulation.js": 708,
   "src/useSapArrivalFeed.js": 9,
   "src/videoDraft.js": 305,
@@ -733,9 +846,6 @@
   "src/workers/operationsSimulation.worker.js": 1383,
   "src/workscreen/DefectPhotoMarks.jsx": 50,
   "src/workscreen/JuggleGuide.jsx": 113,
-  "src/workscreen/SeqParts.jsx": 244,
-  "src/features/history/ReportPreview.jsx": 963,
-  "src/features/lots/InspectionListView.jsx": 831,
-  "src/features/analytics/MonthlyReportView.jsx": 915
+  "src/workscreen/SeqParts.jsx": 244
  }
 }
