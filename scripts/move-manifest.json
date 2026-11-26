@@ -1134,6 +1134,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "1b1ec7b04ef69709c08ff1ef7ca05fd4297a4b0d",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AdminLiveAlerts.jsx",
+   "decls": [
+    {
+     "name": "AdminLiveAlerts",
+     "sha256": "0e357729c3a9e01531da2032bc676d13335059f7cc25d928a4b39ccb805f2a31",
+     "chars": 8373,
+     "lines": 112
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
