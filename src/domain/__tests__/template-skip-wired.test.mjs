@@ -1,4 +1,5 @@
 // 🧾 品目×テンプレ単位の抜取／スキップの **配線** の見張り(部品検査・2026-09-06)。純関数の見張りは templateSkip.test.mjs。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -6,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 const panel = codeOf(path.resolve(HERE, '..', '..', 'TemplateSkipPanel.jsx'));
 
 test('K1 作業最適化に「抜取/スキップ」の札と画面(品目の言い方)。決めるのは管理者', () => {
