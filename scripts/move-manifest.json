@@ -148,6 +148,38 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "57918d1083a90108215aa308bfff4b92d20bdf30",
+   "from": "src/App.jsx",
+   "to": "src/domain/lotProgress.js",
+   "decls": [
+    {
+     "name": "computeLotProgress",
+     "sha256": "4e5a24dc7e6f7f1e8527e19ac2c59ca4be87896d23fa91916df8f764fe149e9b",
+     "chars": 3114,
+     "lines": 76
+    },
+    {
+     "name": "formatHHMM",
+     "sha256": "f62d43e22c664c6531d4fee911495cee70a5b3954467d71d6fee87a15159ef91",
+     "chars": 178,
+     "lines": 5
+    },
+    {
+     "name": "checkLotProcessing",
+     "sha256": "9ec7205f0e81e7775d3349d9ebd85fdeb2aff3f2b3be1151583810a60ba09543",
+     "chars": 261,
+     "lines": 9
+    },
+    {
+     "name": "isUnassignedLot",
+     "sha256": "88da7ae56ca937ad233666d320ece5bc89cd587460e92e46de20e7f543af5177",
+     "chars": 412,
+     "lines": 11
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
