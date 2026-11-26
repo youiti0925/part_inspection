@@ -956,6 +956,46 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "30fc849a8e83cf4589f413ac609a7d5e42313fa6",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/OrderGroupCard.jsx",
+   "decls": [
+    {
+     "name": "lotStateForGroup",
+     "sha256": "cab319904c53573759353eff227c74138f757a6fe25c390b7ed9fa0db01f0a77",
+     "chars": 1243,
+     "lines": 20
+    },
+    {
+     "name": "GROUP_STATE_CLS",
+     "sha256": "2bae53b334299f31f305c67d09aac0344e116b36f8f5033ee4ab8d930cbd9558",
+     "chars": 387,
+     "lines": 8
+    },
+    {
+     "name": "fmtMd",
+     "sha256": "4ff927336bfdf6c0180cb069c08ae8e49a8c7a51e8f97db22e9177edc070891f",
+     "chars": 136,
+     "lines": 1
+    },
+    {
+     "name": "fmtMdHm",
+     "sha256": "5457147e2d3d81b89540e71a6860dbcfea6e0594588276cf04f25741009e8a01",
+     "chars": 222,
+     "lines": 1
+    },
+    {
+     "name": "OrderGroupCard",
+     "sha256": "e3b4aa18ad836364d94f7660ec2dc2b82b1e90052c6e354af0449be66adea187",
+     "chars": 4802,
+     "lines": 53
+    }
+   ],
+   "droppedImports": [
+    "arrivalWhenOf(./domain/contactBoard.js)"
+   ]
   }
  ]
 }

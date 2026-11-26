@@ -1,4 +1,5 @@
 // 📦 検査リスト「指図ごとにまとめる」(2026-09-06・製品検査から移植)の見張り。部品検査には到着予定の口が無い。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -6,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 const listAt = app.indexOf('const InspectionListView = (');
 assert.ok(listAt >= 0, 'InspectionListView が見つからない');
 const list = app.slice(listAt, listAt + 60000);
 const cardAt = app.indexOf('const OrderGroupCard = (');
 assert.ok(cardAt >= 0, 'OrderGroupCard が見つからない');
-const card = app.slice(cardAt, listAt);
+const card = app.slice(cardAt, app.indexOf('\nexport {', cardAt)); // 🚚 部品 段6: OrderGroupCard は移した先の export 行までを読む(読む先だけ・期待は不変)
 
 test('G1 押す口(data-list-group-toggle)が在り、押した時だけ まとめ表示(グリッド／リストは残る)', () => {
   assert.match(list, /const \[groupByOrder, setGroupByOrder\] = useState\(false\);/, '既定で まとめ表示になっている／覚えが無い');
