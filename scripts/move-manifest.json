@@ -208,6 +208,62 @@
    "droppedImports": [
     "groupKeyFor(./measurement-utils)"
    ]
+  },
+  {
+   "base": "27b5e9b4812e5b3aa1239170936ca4dcc4969f38",
+   "from": "src/App.jsx",
+   "to": "src/domain/measureWindow.js",
+   "decls": [
+    {
+     "name": "targetTimeStepKey",
+     "sha256": "e18c3d3067126a1e349c3dd56367468d276c19ee126587b251e2391545554108",
+     "chars": 83,
+     "lines": 1
+    },
+    {
+     "name": "getEffectiveTargetTime",
+     "sha256": "323c66509db9077147d2953195677231a15204c0f98e49e3cdee259bd4b64a8b",
+     "chars": 771,
+     "lines": 18
+    },
+    {
+     "name": "toMsAny",
+     "sha256": "2ed804e59618d5b2983e7a7d10f814441141443fa7a8e258dbd93ebf71aa18e0",
+     "chars": 260,
+     "lines": 7
+    },
+    {
+     "name": "isStatTask",
+     "sha256": "a033aaf6632740e84f6a196c9c0f8bab72f019f9d91cf3336c24151970e28319",
+     "chars": 74,
+     "lines": 1
+    },
+    {
+     "name": "getCalibratedTargetTime",
+     "sha256": "71a550341b2de7dfcbd49142f0e40ea462b1e1f6e47925ce56703faba13813bd",
+     "chars": 630,
+     "lines": 15
+    },
+    {
+     "name": "traineeTargetSecOf",
+     "sha256": "da00d875fe937ab4522903e61573786a362c7f2d27aef160cf2e7c6be7acf566",
+     "chars": 204,
+     "lines": 4
+    },
+    {
+     "name": "statTaskFilterOf",
+     "sha256": "ef27e8f9642842d61a310bd93e6dfbef36e59e51b61b7a76ddfaa8f3f03524fa",
+     "chars": 242,
+     "lines": 5
+    },
+    {
+     "name": "measureWindow",
+     "sha256": "7252600141b8683b35db986751aa9f9257fc8b31f42553e154516afdc0d59939",
+     "chars": 3942,
+     "lines": 70
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

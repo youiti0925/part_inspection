@@ -589,6 +589,7 @@ import { localYM } from './domain/localYM.js'; // 🚚 移動だけ(gen-move-dec
 import { LOT_ONCE_RE, lotOnceKeysOf, lotOnceCountOf } from './domain/lotOnce.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { computeLotProgress, formatHHMM, checkLotProcessing, isUnassignedLot } from './domain/lotProgress.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { collectCrossStepValues, calculateMeasurementResults } from './domain/measurementCalc.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { targetTimeStepKey, getEffectiveTargetTime, toMsAny, isStatTask, getCalibratedTargetTime, traineeTargetSecOf, measureWindow } from './domain/measureWindow.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1120,155 +1121,17 @@ const resizeImage = async (file, typeOrOpts = 'default') => {
 };
 const getBase64 = (file) => new Promise((resolve) => { const r = new FileReader(); r.readAsDataURL(file); r.onload = () => resolve(r.result); r.onerror = () => resolve(""); });
 
-// === 時間ソース一本化 (2026-05-31) ===
-// 「工程改善・目標時間最適化」タブが算出した較正値 (settings.customTargetTimes) を
-// 実際の目標時間として使うための単一ヘルパー。
-// 優先順位: 品目別較正値 (customTargetTimes[model_品目コード][category_title]) > step.targetTime (テンプレ既定)
-//
-// キー形式 (ProcessInsightsTab と一致させる):
-//   savedKey = `model_${model}`
-//   stepKey  = `${step.category || ''}_${step.title}`
-const targetTimeStepKey = (step) => `${step?.category || ''}_${step?.title || ''}`;
-const getEffectiveTargetTime = (step, model, customTargetTimes, modelGroups = null) => {
-  if (!step) return 0;
-  const fallback = step.targetTime || 0;
-  if (!model || !customTargetTimes) return fallback;
-  const sk = targetTimeStepKey(step);
-  const own = customTargetTimes[`model_${model}`]?.[sk];
-  if (typeof own === 'number' && own > 0) return own;
-  // 品目グループ: 自品目コードに較正値が無ければ同グループ品目コードの値を引き継ぐ(目標時間のデータ共有)
-  if (modelGroups && Array.isArray(modelGroups)) {
-    const g = modelGroups.find(gr => Array.isArray(gr?.models) && gr.models.includes(model));
-    if (g) for (const sm of g.models) {
-      if (sm === model) continue;
-      const v = customTargetTimes[`model_${sm}`]?.[sk];
-      if (typeof v === 'number' && v > 0) return v;
-    }
-  }
-  return fallback;
-};
 
 
-// === 改善PDCA: 効果測定エンジン (純関数) ===
-// 指定の品目×工程×期間窓で、時間統計(平均/中央値/σ/CV/最小最大)・達成率・不具合件数を出す。
-// 窓は「タスク完了時刻(endTime優先, 無ければロット完了/更新時刻)」で切る (updatedAtは作業中ロットで揺れるため標本の時刻には使わない)。
-const toMsAny = (raw) => {
-  if (raw == null) return null;
-  if (typeof raw === 'number') return raw;
-  if (raw.seconds) return raw.seconds * 1000 + Math.floor((raw.nanoseconds || 0) / 1e6);
-  const t = new Date(raw).getTime();
-  return isNaN(t) ? null : t;
-};
-// 統計(目標時間の提案・乖離アラート・達成率)に入れる台か。抜取スキップ(0秒扱い)と教育中を外す(製品 App.jsx と同じ1行)。
-const isStatTask = (t) => !!t && !t.samplingSkipped && t.trainee !== true;
 // 🎓 P155 このロットに「教育中として記録された作業」が入っているか (記録 = task.trainee)。製品 App.jsx と同じ1行。
 //   ⚠今その人が教育中か (workers[].trainee) ではない。卒業しても過去の記録の🎓は残るのが正しい。
 const lotHasTraineeWork = (lot) => Object.values(lot?.tasks || {}).some(t => t && t.trainee === true);
-// 🎓 E32 ものさし用: 較正済みの秒とテンプレ既定値の秒を分けて返す(製品 getCalibratedTargetTime と同じ中身=既定値へ落ちない版)。
-const getCalibratedTargetTime = (step, model, customTargetTimes, modelGroups = null) => {
-  if (!step || !model || !customTargetTimes) return 0;
-  const sk = targetTimeStepKey(step);
-  const own = customTargetTimes[`model_${model}`]?.[sk];
-  if (typeof own === 'number' && own > 0) return own;
-  if (Array.isArray(modelGroups)) {
-    const g = modelGroups.find(gr => Array.isArray(gr?.models) && gr.models.includes(model));
-    if (g) for (const sm of g.models) {
-      if (sm === model) continue;
-      const v = customTargetTimes[`model_${sm}`]?.[sk];
-      if (typeof v === 'number' && v > 0) return v;
-    }
-  }
-  return 0;
-};
-const traineeTargetSecOf = (step, model, customTargetTimes, modelGroups = null) => ({
-  sec: getCalibratedTargetTime(step, model, customTargetTimes, modelGroups),
-  templateSec: step?.targetTime || 0,
-});
 // CSVセルのエスケープ。カンマ/引用符/改行を含む値(品名・指図名のユーザー入力や toLocaleString のカンマ)を
 // 正しく引用し、列ずれ・破損を防ぐ。RFC4180準拠(" は "" にエスケープ)。
 const csvCell = (v) => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 // P083: 印刷窓へ document.write する時の文字の逃がし(製品 App.jsx:1454 と同じ)
 const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-// PDCA_MIN_N / PDCA_THRESHOLD_PCT / PDCA_STALE_DAYS は src/domain/goal/verdictEngine.js へ(製品と同じ・import済)
-// traineeMode: 'exclude'(既定=ものさし) / 'only'(教育の伸び画面) / 'all'(教育中も込みで見たい時)
-const statTaskFilterOf = (traineeMode = 'exclude') => {
-  if (traineeMode === 'only') return (t) => !!t && !t.samplingSkipped && t.trainee === true;
-  if (traineeMode === 'all') return (t) => !!t && !t.samplingSkipped;
-  return isStatTask;
-};
 
-// workerName: 指定するとその人の記録だけで時間統計を出す (🎓伸び画面の月別推移で使う)。
-//   ⚠既定は null = 今までどおり全員。不具合件数(defectCount)は作業者を持たないので絞らない。
-const measureWindow = (lots, { model, stepKey, templateId, customTargetTimes = {}, modelGroups = [], startMs = 0, endMs = Infinity, traineeMode = 'exclude', workerName = null } = {}) => {
-  const statOk = statTaskFilterOf(traineeMode);
-  const samples = []; // {d, tgt}
-  // 🎓「速さ(中央値)」と「回数」は別の母集団で数える (あら探し#3)。
-  //   中央値は教育中を外す(ものさしなので)が、**回数は実際にやった全部**でなければならない。
-  //   n(=教育中を外した件数)を年間回数の分子に使うと、新人が入った工程ほど年間人件費・削減見込(円)が
-  //   目減りする = 改善を何もしていないのに「新人を入れた/外した」だけで金額と順位が動く。
-  let execCountAll = 0;
-  let defectCount = 0, unitsSeen = 0, lotsSeen = 0;
-  const titlePart = stepKey ? (stepKey.includes('_') ? stepKey.slice(stepKey.indexOf('_') + 1) : stepKey) : null;
-  (lots || []).forEach(l => {
-    if (!l) return;
-    if (model && l.model !== model) return;
-    // テンプレ指定時はそのテンプレのロットだけに絞る (同名工程でも検査の種類が違えば別作業=混ぜると中央値が嘘になる)
-    if (templateId && l.templateId !== templateId) return;
-    // 不具合件数: 不具合自身の timestamp で窓を切る。完了/作業中に関係なく数える
-    // (defectStatsと対称=saveDataがupdatedAtを更新する作業中ロットの不具合を落とさない。完了ゲートより前で数える)
-    (l.interruptions || []).filter(i => i.type === 'defect').forEach(dft => {
-      const ms = toMsAny(dft.timestamp);
-      if (ms == null || ms < startMs || ms > endMs) return;
-      if (titlePart && (dft.stepInfo?.title || '') !== titlePart) return;
-      defectCount++;
-    });
-    // 時間統計の標本は完了ロットのみ (作業中の途中durationを混ぜない)
-    if (l.status !== 'completed' && l.location !== 'completed') return;
-    const lotMs = toMsAny(l.completedAt) || toMsAny(l.updatedAt);
-    let lotHasStep = !stepKey; // 検査機会(unitsSeen)の分母: この窓・このフィルタに該当するロットの台数
-    (l.steps || []).forEach((step, idx) => {
-      if (stepKey && targetTimeStepKey(step) !== stepKey) return;
-      lotHasStep = true;
-      const effTarget = getEffectiveTargetTime(step, l.model, customTargetTimes, modelGroups);
-      const keys = step.lotOnce
-        ? lotOnceKeysOf(l.tasks || {}, step)
-        : Array.from({ length: l.quantity || 1 }, (_, i) => ((l.tasks || {})[`${step.id}-${i}`] !== undefined ? `${step.id}-${i}` : `${idx}-${i}`));
-      keys.forEach(k => {
-        const t = (l.tasks || {})[k];
-        if (!t) return;
-        if (t.status !== 'completed' && t.status !== 'ng') return;
-        if (t.samplingSkipped) return; // 抜取でスキップした台は実際に作業していない(回数にも入れない)
-        if (workerName && (t.workerName || '') !== workerName) return; // 指定があればその人の記録だけ
-        const d = t.duration || 0; if (d <= 0) return;
-        const ms = toMsAny(t.endTime) || lotMs;
-        if (ms == null || ms < startMs || ms > endMs) return;
-        execCountAll++;                 // 🎓回数は教育中も込みで数える(実際にやった回数)
-        if (!statOk(t)) return; // 🎓教育中は「ものさし(速さ)」から外す
-        samples.push({ d, tgt: effTarget });
-      });
-    });
-    // 検査機会: 窓内に完了した該当ロットの台数(抜取でスキップした台も分母に入る=実施率の分母)
-    if (lotHasStep && lotMs != null && lotMs >= startMs && lotMs <= endMs) { lotsSeen++; unitsSeen += (l.quantity || 1); }
-  });
-  const ds = samples.map(x => x.d).sort((a, b) => a - b);
-  const n = ds.length;
-  const sum = ds.reduce((a, b) => a + b, 0);
-  const mean = n ? sum / n : 0;
-  const median = n ? (n % 2 ? ds[(n - 1) / 2] : (ds[n / 2 - 1] + ds[n / 2]) / 2) : 0;
-  const variance = n ? ds.reduce((a, b) => a + (b - mean) ** 2, 0) / n : 0;
-  const sigma = Math.sqrt(variance);
-  const sumTgt = samples.reduce((a, x) => a + (x.tgt || 0), 0);
-  const within = samples.filter(x => x.tgt > 0 && x.d <= x.tgt).length;
-  return {
-    n, mean: Math.round(mean), median: Math.round(median), sigma: Math.round(sigma),
-    cv: mean > 0 ? Math.round((sigma / mean) * 1000) / 1000 : 0,
-    min: n ? ds[0] : 0, max: n ? ds[n - 1] : 0,
-    achievementRate: sum > 0 && sumTgt > 0 ? Math.round((sumTgt / sum) * 1000) / 10 : null,
-    within, sumTgt, sumAct: sum, defectCount, unitsSeen, lotsSeen, execCountAll,
-    avgTarget: n ? Math.round(sumTgt / n) : 0, // 1台(1回)あたりの実効目標秒 (儲けどころの短縮余地算出に使う)
-    startMs, endMs, days: (isFinite(endMs) && startMs > 0) ? Math.max(1, (endMs - startMs) / 86400000) : null,
-  };
-};
 // 儲けどころランキング: 品目コード×工程ごとに「年間台数 × 実績中央値 × 時給」で年間人件費・年間削減見込(円)を出す純関数。
 // reductionPerUnit = max(0, 実績中央値 − 目標)。年間台数は窓内標本を365日換算。低頻度(年lowFreq台未満)は flag。
 const profitRanking = (lots, settings, { startMs = 0, endMs = Infinity, ratePerHour = 0, lowFreq = 10, annualUnitsByModel = null, byTemplate = false, templates = null, autoLaborPct = 100 } = {}) => {
