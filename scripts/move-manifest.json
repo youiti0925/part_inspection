@@ -856,6 +856,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "65585d049fd83e3b7a04675134dea4cd0f963da5",
+   "from": "src/App.jsx",
+   "to": "src/ui/CustomCompactGrid.jsx",
+   "decls": [
+    {
+     "name": "CustomCompactGrid",
+     "sha256": "0fb4cbfa77c117308b8ea92f14cb1291905ad5ac447d206c3ff180d70ba901ab",
+     "chars": 16315,
+     "lines": 208
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
