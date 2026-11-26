@@ -828,6 +828,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "ad07945266b9fc79460e223620dd1b0432f963c7",
+   "from": "src/App.jsx",
+   "to": "src/features/history/TableReportDiagram.jsx",
+   "decls": [
+    {
+     "name": "TableReportDiagram",
+     "sha256": "66eb0a8ad637c05d4a02d58389f0cca9e46041391ac288ce55b1d81be5c333aa",
+     "chars": 8761,
+     "lines": 158
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
