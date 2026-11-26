@@ -1118,6 +1118,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "daf8450df4f7a8e8f14e8da799dec734b2b90f12",
+   "from": "src/App.jsx",
+   "to": "src/features/workstd/WorkStandardsLibraryModal.jsx",
+   "decls": [
+    {
+     "name": "WorkStandardsLibraryModal",
+     "sha256": "b3daa30ee16411fc34b44f99e0c3ae928ca719ded7f4c9bc195e995470ccaa67",
+     "chars": 7090,
+     "lines": 119
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
