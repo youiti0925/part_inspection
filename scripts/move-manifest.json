@@ -1032,6 +1032,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "f608d16459896bebf8d2be548062799326945fb9",
+   "from": "src/App.jsx",
+   "to": "src/features/progress/DailyWorkerGantt.jsx",
+   "decls": [
+    {
+     "name": "DailyWorkerGantt",
+     "sha256": "ab250edd3840a34e172c9636f956547404ea27f800b9b068b547b4bd409a82c3",
+     "chars": 27369,
+     "lines": 448
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
