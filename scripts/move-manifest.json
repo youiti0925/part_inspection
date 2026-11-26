@@ -1182,6 +1182,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "0a5dbcf0558abe23c156a9b056c2366ac3935369",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/DataExportCenter.jsx",
+   "decls": [
+    {
+     "name": "EXPORT_SOURCES",
+     "sha256": "a00f6a02585601b1edad96bc44f5d344a17a27f7a13b197de656656554923ebe",
+     "chars": 1648,
+     "lines": 26
+    },
+    {
+     "name": "DataExportCenter",
+     "sha256": "21b69203e96e2cc66db23eed9337fdd3f75f9f90ce6b76759c42539a0775a663",
+     "chars": 18583,
+     "lines": 221
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
