@@ -1132,6 +1132,22 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "45cdc07bd3070c2bfffebb83bf4a951049d25507",
+   "from": "src/App.jsx",
+   "to": "src/ui/NoteImageView.jsx",
+   "decls": [
+    {
+     "name": "NoteImageView",
+     "sha256": "316428c55372c310798aa52ff35fade5ae1fefc17e669a38504c508b806e23fd",
+     "chars": 1197,
+     "lines": 25
+    }
+   ],
+   "droppedImports": [
+    "displaySrcOf(./domain/noteImages.js)"
+   ]
   }
  ]
 }
