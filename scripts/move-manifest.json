@@ -814,6 +814,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "61974dc56ec6bbd3c08984afca2184c8ed16ad9b",
+   "from": "src/App.jsx",
+   "to": "src/features/history/EditTimeModal.jsx",
+   "decls": [
+    {
+     "name": "EditTimeModal",
+     "sha256": "4e686ff0b09f48db688728ecfb2215d9b8147ffbc5e42a0a03f2c1341ae3ec39",
+     "chars": 12491,
+     "lines": 211
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
