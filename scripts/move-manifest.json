@@ -743,6 +743,35 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "277bed08d88cc59e0c204877fb3dbfc44dab8b95",
+   "from": "src/App.jsx",
+   "to": "src/platform/stepMasterIndex.js",
+   "decls": [
+    {
+     "name": "STEP_MASTER_INDEX",
+     "sha256": "09f051bcf99a89d98917656b7123113420caae72c9017d77d87dcdbb2d57f5fe",
+     "chars": 29,
+     "lines": 1
+    },
+    {
+     "name": "refreshStepMasterIndex",
+     "sha256": "83ce181fec202fd4ae847c3383756b63da84a3006ce199fa3f56b51636291ab5",
+     "chars": 147,
+     "lines": 1
+    },
+    {
+     "name": "isAutoStep",
+     "sha256": "4a09bd84b581b31bbed33d578f38f9a20c5770677b7695b35dd5ef7a3fffe6b1",
+     "chars": 71,
+     "lines": 1
+    }
+   ],
+   "droppedImports": [
+    "isAutoStepShared(./domain/workExecution.js)",
+    "buildStepMasterIndex(./domain/workExecution.js)"
+   ]
   }
  ]
 }

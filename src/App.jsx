@@ -194,7 +194,6 @@ import { MascotFx, MascotSettingsPanel } from './MascotFx.jsx'; // P156 ケン�
 //   liveSecOf: バッチ台は batchStartedAt 起点で表示 / rebuildBatchStartTimes: 開き直した時に起点を tasks から作り直す
 import { liveSecOf, rebuildBatchStartTimes, mergeRestoredBatchStartTimes } from './domain/batchLiveTime.js';
 // 🤖 自動工程の判定・開始ガードの唯一の正(製品検査 src/domain/workExecution.js と md5 一致の写し)
-import { isAutoStep as isAutoStepShared, buildStepMasterIndex } from './domain/workExecution.js';
 import { annualOccurrencesOf, laborSecOf, machineSecOf } from './domain/goal/occurrence.js';
 // 🚶 自動終了の後追い・掛け持ち案内(製品検査 src/domain/juggleGuide.js と md5 一致の写し)
 import { juggleCandidates, autoLimitSecOf, autoCatchUp } from './domain/juggleGuide.js';
@@ -609,6 +608,7 @@ import { GEMINI_PROXY_URL, callGeminiViaProxy } from './platform/geminiProxy.js'
 import { loadJSZip } from './platform/jszipLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { useLayout } from './platform/layoutShared.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { LotCardDisplayContext, WorkScheduleContext } from './platform/lotContexts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { STEP_MASTER_INDEX, refreshStepMasterIndex, isAutoStep } from './platform/stepMasterIndex.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -932,12 +932,6 @@ const STAMPS = [
 ];
 
 
-// 現行マスタ索引(案②): templates購読で更新する。module-levelの純関数からも参照できるようにするため
-//   Reactのstateではなくモジュール変数に置く(読み取り専用・判定のためだけに使う)。
-let STEP_MASTER_INDEX = null;
-const refreshStepMasterIndex = (templates) => { try { STEP_MASTER_INDEX = buildStepMasterIndex(templates); } catch { STEP_MASTER_INDEX = null; } };
-// アプリ全体はこの1関数だけを使う (索引は自動で効く)
-const isAutoStep = (step) => isAutoStepShared(step, STEP_MASTER_INDEX);
 
 // 🔁 修正(やり直し)を始めるとき「理由を記録せず開始」を押した、という合図。
 //   なぜ要るか:
