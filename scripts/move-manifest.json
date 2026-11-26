@@ -1920,6 +1920,20 @@
     "goalWeekKey(./features/analytics/goalCalc.js)",
     "goalEngineOf(./features/analytics/goalCalc.js)"
    ]
+  },
+  {
+   "base": "a0627519e3e6bf81a4fb1f17119500498d44721b",
+   "from": "src/App.jsx",
+   "to": "src/features/templates/MeasurementOverridesPanel.jsx",
+   "decls": [
+    {
+     "name": "MeasurementOverridesPanel",
+     "sha256": "9b89a8837e22a074dc888e003e83dc6dabc5b0d1bd1e91282005ce12c176ca4f",
+     "chars": 14785,
+     "lines": 228
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
