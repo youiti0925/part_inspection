@@ -332,6 +332,32 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "4e05551ef6555a1bd48da93afd64eae542185c2d",
+   "from": "src/App.jsx",
+   "to": "src/domain/pauseReasonColor.js",
+   "decls": [
+    {
+     "name": "PAUSE_REASON_COLOR_MAP",
+     "sha256": "b38b1f7883c9c926c08b27e1d94304f2cb1c5a5ec4e25cf3da4692097da348db",
+     "chars": 595,
+     "lines": 7
+    },
+    {
+     "name": "PAUSE_REASON_FALLBACK_COLOR",
+     "sha256": "3f5ce5303b3a0c679b6765f41416940f3148adc610221e8fe257ead02c5f386a",
+     "chars": 123,
+     "lines": 1
+    },
+    {
+     "name": "getPauseReasonColor",
+     "sha256": "8c528d52bfe2b5df394cc542c656afb21fdac95a323012d936defc84eeb0f674",
+     "chars": 106,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

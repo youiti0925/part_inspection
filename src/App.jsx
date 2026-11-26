@@ -594,6 +594,7 @@ import { modelGroupsOf } from './domain/modelGroups.js'; // 🚚 移動だけ(ge
 import { oaBlinkCls } from './domain/oaBlink.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { findObsPlan, stepObsPlan, findObsPlanModel } from './domain/obsPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { overflowPlan } from './domain/overflowPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { getPauseReasonColor } from './domain/pauseReasonColor.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -2224,16 +2225,6 @@ const templateSkipPatch = ({ model, templateId, steps, qty, lots, settings, at }
 
 
 
-// 停止理由カテゴリ → 色/絵文字 マッピング (4箇所で重複していたものを共通化)
-const PAUSE_REASON_COLOR_MAP = {
-  waiting_lot:      { bg: 'bg-amber-100',  border: 'border-amber-300',  text: 'text-amber-800',  emoji: '🟡' },
-  waiting_repair:   { bg: 'bg-orange-100', border: 'border-orange-300', text: 'text-orange-800', emoji: '🟠' },
-  paused:           { bg: 'bg-rose-100',   border: 'border-rose-300',   text: 'text-rose-800',   emoji: '🔴' },
-  waiting_parts:    { bg: 'bg-purple-100', border: 'border-purple-300', text: 'text-purple-800', emoji: '🟣' },
-  waiting_decision: { bg: 'bg-blue-100',   border: 'border-blue-300',   text: 'text-blue-800',   emoji: '🔵' },
-};
-const PAUSE_REASON_FALLBACK_COLOR = { bg: 'bg-slate-100', border: 'border-slate-300', text: 'text-slate-700', emoji: '⏸' };
-const getPauseReasonColor = (category) => PAUSE_REASON_COLOR_MAP[category] || PAUSE_REASON_FALLBACK_COLOR;
 
 // --- Measurement Utilities ---
 // 数式評価 (セキュリティ強化版)
