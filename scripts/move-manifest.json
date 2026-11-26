@@ -800,6 +800,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "020bcfc440d46ff5767e022e643c664537cd7e10",
+   "from": "src/App.jsx",
+   "to": "src/features/history/EditMeasurementModal.jsx",
+   "decls": [
+    {
+     "name": "EditMeasurementModal",
+     "sha256": "e322ce52465b193672d61050e37379c1553ab2f71e98dc94b40db45ee77f4ea0",
+     "chars": 9711,
+     "lines": 178
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
