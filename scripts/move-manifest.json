@@ -1,4 +1,25 @@
 {
  "_これは何": "移動の台本(gen-move-decls)が移した宣言と本文の sha256。verify-move-proof が元の版と突き合わせる。",
- "moves": []
+ "moves": [
+  {
+   "base": "719e1074a33ea0d131e399bf952e368ff6808c2c",
+   "from": "src/App.jsx",
+   "to": "src/platform/excelJsLoader.js",
+   "decls": [
+    {
+     "name": "_ExcelJS",
+     "sha256": "bb749c48d0b104013b5bb7d9637790332b72959a7b7870c8c0d6070b08a82d9e",
+     "chars": 20,
+     "lines": 1
+    },
+    {
+     "name": "loadExcelJS",
+     "sha256": "ea79fc580852e01018382f56470e1fa3f6f23bb22d4a1346876a746712074b44",
+     "chars": 160,
+     "lines": 6
+    }
+   ],
+   "droppedImports": []
+  }
+ ]
 }

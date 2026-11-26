@@ -583,6 +583,7 @@ import { WorkStandardsLibraryModal as WorkStandardsLibraryModalV, WorkStandardEd
 import { makeRoomApi } from './liveRooms.js';
 import { codeFromUrl } from './domain/liveSession.js';
 import { NOTICE_COL, noticeConfigOf } from './domain/appNotices.js';
+import { loadExcelJS } from './platform/excelJsLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -716,14 +717,6 @@ const uploadFileToStorage = async (base64DataUrl, pathHint = 'files', ext = 'bin
   }
 };
 
-// ExcelJS / JSZip は動的 import で初回バンドルから除外 (各 ~1MB / ~100KB)
-let _ExcelJS = null;
-const loadExcelJS = async () => {
-  if (_ExcelJS) return _ExcelJS;
-  const mod = await import('exceljs');
-  _ExcelJS = mod.default || mod;
-  return _ExcelJS;
-};
 let _JSZip = null;
 const loadJSZip = async () => {
   if (_JSZip) return _JSZip;
