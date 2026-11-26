@@ -1934,6 +1934,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "87ba18953d5e0a5300497c2e6a569be065190830",
+   "from": "src/App.jsx",
+   "to": "src/features/templates/TemplateListSection.jsx",
+   "decls": [
+    {
+     "name": "TemplateListSection",
+     "sha256": "49ac8c33483e41c9cd4300ca8eb4698057475ce47f010b6bcabef141c600e738",
+     "chars": 12965,
+     "lines": 207
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
