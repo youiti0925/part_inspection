@@ -598,6 +598,7 @@ import { getPauseReasonColor } from './domain/pauseReasonColor.js'; // 🚚 移�
 import { medianOf, statsOf, PDCA_STATUS_META, pdcaFmtSec, pdcaFmtDate, pdcaFmtDateTime, pdcaKpiDisplay } from './domain/pdcaFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { getQsTemplateEntries } from './domain/qsTemplateEntries.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { toDateShort, escapeHtml } from './domain/reportText.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { INITIAL_MAP_ZONES, DEFAULT_DEFECT_PROCESS_OPTIONS, DEFAULT_COMPLAINT_OPTIONS, DEFAULT_INDIRECT_CATEGORIES, DEFAULT_LOT_CARD_DISPLAY } from './domain/settingsDefaultOptions.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -944,20 +945,6 @@ const STAMPS = [
     { label: '確認', val: '確認' }, { label: 'ヨシ!', val: 'ヨシ!' }, { label: '危険', val: '危険' }, { label: 'OK', val: 'OK' }, { label: 'NG', val: 'NG' },
 ];
 
-const INITIAL_MAP_ZONES = [
-  // 上段
-  { id: 'zone_inter_1', name: '中間分割1', x: 2, y: 5, w: 22, h: 40, color: 'bg-blue-50/80 border-blue-300' },
-  { id: 'zone_inter_2', name: '中間分割2', x: 26, y: 5, w: 22, h: 40, color: 'bg-blue-50/80 border-blue-300' },
-  { id: 'zone_inter_v', name: '中間分割縦', x: 50, y: 5, w: 22, h: 40, color: 'bg-indigo-50/80 border-indigo-300' },
-  { id: 'zone_comp_v1', name: '完品分割縦1', x: 74, y: 5, w: 22, h: 40, color: 'bg-emerald-50/80 border-emerald-300' },
-  // 下段
-  { id: 'zone_assembly_1', name: '第一組立エリア', x: 2, y: 50, w: 22, h: 40, color: 'bg-amber-50/80 border-amber-300' },
-  { id: 'zone_assembly_3', name: '第三組立エリア', x: 26, y: 50, w: 22, h: 40, color: 'bg-orange-50/80 border-orange-300' },
-  { id: 'zone_comp_v2', name: '完品分割縦2', x: 50, y: 50, w: 22, h: 40, color: 'bg-emerald-50/80 border-emerald-300' },
-  { id: 'zone_comp_h', name: '完品分割横', x: 74, y: 50, w: 22, h: 40, color: 'bg-emerald-50/80 border-emerald-300' },
-  // 未該当エリア (不良品・残ロット待ちなどの一時置き場)
-  { id: 'zone_unassigned', name: '未該当エリア', x: 2, y: 92, w: 96, h: 7, color: 'bg-slate-100/80 border-slate-400', isUnassigned: true },
-];
 
 // 現行マスタ索引(案②): templates購読で更新する。module-levelの純関数からも参照できるようにするため
 //   Reactのstateではなくモジュール変数に置く(読み取り専用・判定のためだけに使う)。
@@ -977,9 +964,6 @@ const isAutoStep = (step) => isAutoStepShared(step, STEP_MASTER_INDEX);
 //     何を打ってもこの合図と絶対にぶつからないようにするため。
 const REWORK_REASON_OMITTED = Symbol('rework-reason-omitted');
 
-const DEFAULT_DEFECT_PROCESS_OPTIONS = ['前班', '設計', '調達', '機械'];
-const DEFAULT_COMPLAINT_OPTIONS = ['作業しづらい', '工具が不足', '手順が不明確', '品質に不安', 'その他'];
-const DEFAULT_INDIRECT_CATEGORIES = ['改善', '準備', '会議', '教育', '片付け', '5S', 'その他'];
 
 const ZONE_COLORS = [
   { name: 'ブルー', class: 'bg-blue-50/80 border-blue-300' },
@@ -2730,23 +2714,6 @@ const EMBED_MAP = typeof window !== 'undefined' && new URLSearchParams(window.lo
 // 📱 P165 撮影用(?live=合言葉): PCのQRを読んだスマホがここに来る。検査アプリ本体は描かず、何も購読しない(製品と同じ)。
 const LIVE_CODE = typeof window !== 'undefined' ? codeFromUrl(window.location.href) : '';
 
-// ロットカード表示項目のデフォルト (全てON)
-// settings.lotCardDisplay にユーザ設定を保存し、必要なら個別にOFFできる
-const DEFAULT_LOT_CARD_DISPLAY = {
-  orderNo: true,       // 指図番号
-  model: true,         // 品目コード
-  quantity: true,      // 台数
-  templateName: true,  // テンプレ名
-  entryTime: true,     // 入荷時刻
-  workerBadge: true,   // 担当者バッジ
-  elapsedTime: true,   // 経過/合計時間
-  progressPct: true,   // 進捗 %
-  nextStep: true,      // 次工程名
-  timeRange: true,     // 予測時間範囲 (開始〜ETA)
-  delayStatus: true,   // 遅延ラベル
-  progressBar: true,   // 下部の進捗バー
-  modelText: true,     // 品名(品目テキスト)。部品だけ。既定ON(清水さんの判断待ち Q6)
-};
 
 // アプリ全体で共有: 各 LotCard が個別に display を渡さなくても済む
 const LotCardDisplayContext = React.createContext(DEFAULT_LOT_CARD_DISPLAY);

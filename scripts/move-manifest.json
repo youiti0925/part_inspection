@@ -442,6 +442,44 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "a5ad6a1830decb304489f000337a466dadf0f351",
+   "from": "src/App.jsx",
+   "to": "src/domain/settingsDefaultOptions.js",
+   "decls": [
+    {
+     "name": "INITIAL_MAP_ZONES",
+     "sha256": "7e7976aba579b3e9cd0699313e8b8db3f92d3bab2c510078e048baca4b502d63",
+     "chars": 1118,
+     "lines": 14
+    },
+    {
+     "name": "DEFAULT_DEFECT_PROCESS_OPTIONS",
+     "sha256": "8228356823e5e68d07ea81cf43d07dbdc4885f1e591bd1413613979e3bd0465a",
+     "chars": 64,
+     "lines": 1
+    },
+    {
+     "name": "DEFAULT_COMPLAINT_OPTIONS",
+     "sha256": "bd74ec9e92a9185e8f1313852179347cbf0cffd11f3e3865a0e28d27517d72de",
+     "chars": 80,
+     "lines": 1
+    },
+    {
+     "name": "DEFAULT_INDIRECT_CATEGORIES",
+     "sha256": "e2549986678055baaae5a210a15d52e0e713668e23077715a0b4eda61c118dfa",
+     "chars": 81,
+     "lines": 1
+    },
+    {
+     "name": "DEFAULT_LOT_CARD_DISPLAY",
+     "sha256": "5666cc065bff3fbb9214442e343b0ee39a76700863bc6cc48590740c6c8bc15d",
+     "chars": 490,
+     "lines": 15
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
