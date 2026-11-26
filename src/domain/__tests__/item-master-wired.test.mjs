@@ -14,7 +14,9 @@ const app = codeOfPlus(APP);
 
 // 画面の本体だけを切り出す (後ろの別の部品を巻き込まないため)
 const panelStart = app.indexOf('const ItemMasterPanel = (');
-const panel = panelStart < 0 ? '' : app.slice(panelStart, app.indexOf('\nconst ModelGroupManager = (', panelStart));
+// 🚚 部品 段6: 直後の宣言 ModelGroupManager が移した先へ行ったので、終わりは「次の最上位の const/function」に(読む先だけ・期待は不変)
+const panelEndRel = panelStart < 0 ? -1 : app.slice(panelStart + 10).search(/\n(?:const|function) [A-Za-z_$]/);
+const panel = panelStart < 0 ? '' : app.slice(panelStart, panelStart + 10 + panelEndRel);
 
 // 画面の中で使っている class のまとめ(const BTN = '…')を、実際の中身へ広げてから見る。
 // ⚠ ここを広げずに文字で見ると、まとめの中身を空にしても緑のままになる

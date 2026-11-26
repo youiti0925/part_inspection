@@ -1018,6 +1018,20 @@
     "dueVizOf(./domain/dueViz.js)",
     "useLayout(./platform/layoutShared.js)"
    ]
+  },
+  {
+   "base": "abff0f18af7ede9038f854d02c45031c0f1d1130",
+   "from": "src/App.jsx",
+   "to": "src/features/modelgroup/ModelGroupManager.jsx",
+   "decls": [
+    {
+     "name": "ModelGroupManager",
+     "sha256": "5f98e50cffbe380f2b5ca35590178a906631ead0c7f49a3a117584c1d9c92fe4",
+     "chars": 6154,
+     "lines": 89
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
