@@ -1120,6 +1120,20 @@
    "droppedImports": [
     "displaySrcOf(./domain/noteImages.js)"
    ]
+  },
+  {
+   "base": "cb22d0f9b0f9cff78bb3f0c6ef92966a5335d36d",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AchievementRateView.jsx",
+   "decls": [
+    {
+     "name": "AchievementRateView",
+     "sha256": "ae4e5ac6c6e930c575da7c47b2221a962d62b0570a3bd279a42fa4359d6fef2d",
+     "chars": 15874,
+     "lines": 188
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
