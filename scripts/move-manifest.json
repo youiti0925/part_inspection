@@ -1068,6 +1068,26 @@
    "droppedImports": [
     "timeStrToMinutes(./domain/workHours.js)"
    ]
+  },
+  {
+   "base": "c0c4358d1b72ee42740cc401821c5107bfca802e",
+   "from": "src/App.jsx",
+   "to": "src/features/workorder/workOrderCalc.js",
+   "decls": [
+    {
+     "name": "analyzeWorkOrder",
+     "sha256": "0cb1d525d399832c1ca51e109fb25a8e0e8562a18e70de36083f9e68b6f61679",
+     "chars": 10695,
+     "lines": 238
+    },
+    {
+     "name": "analyzeLotsForReview",
+     "sha256": "ae5f4a8aee2bf28a3861bd657f9a300ed988a089fc6486d5e949e981f807b61b",
+     "chars": 3913,
+     "lines": 46
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
