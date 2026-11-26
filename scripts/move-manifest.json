@@ -1148,6 +1148,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "df79b7d5448fe7ff0d547377be3a4f49cf140c4a",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AIDeepAnalysisSection.jsx",
+   "decls": [
+    {
+     "name": "requestGeminiDeepAnalysis",
+     "sha256": "85e237e833aec3955318875b67447f4e1e1f77d2d8b39ad238c5855de5781b9a",
+     "chars": 1522,
+     "lines": 52
+    },
+    {
+     "name": "AIDeepAnalysisSection",
+     "sha256": "07a7e31ce9db6392dc0b964324c15e566349c7a86095bf7fcdc60a469fab87b5",
+     "chars": 5833,
+     "lines": 114
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
