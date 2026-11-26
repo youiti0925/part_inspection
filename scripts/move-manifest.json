@@ -2146,6 +2146,22 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "cf1c8ec9b9827903e2a18d82aeb7defda31d4a56",
+   "from": "src/App.jsx",
+   "to": "src/features/video/VideoToPhotosModal.jsx",
+   "decls": [
+    {
+     "name": "VideoToPhotosModal",
+     "sha256": "226821349ee4c5f0d1c2be28a0902390806a3e0004d964484eb04ea6658c1765",
+     "chars": 8537,
+     "lines": 134
+    }
+   ],
+   "droppedImports": [
+    "requestGeminiFramesDraft(./platform/geminiFramesDraft.js)"
+   ]
   }
  ]
 }
