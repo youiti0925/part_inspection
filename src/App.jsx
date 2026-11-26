@@ -607,6 +607,7 @@ import { calculateLotEstimatedTime } from './domain/lotEstimatedTime.js'; // �
 import { formatWorkElapsed, targetSecOfStep } from './domain/workElapsed.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { localYMD, csvCell } from './domain/ymdCsv.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { GEMINI_PROXY_URL, callGeminiViaProxy } from './platform/geminiProxy.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { loadJSZip } from './platform/jszipLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -669,13 +670,6 @@ const uploadFileToStorage = async (base64DataUrl, pathHint = 'files', ext = 'bin
   }
 };
 
-let _JSZip = null;
-const loadJSZip = async () => {
-  if (_JSZip) return _JSZip;
-  const mod = await import('jszip');
-  _JSZip = mod.default || mod;
-  return _JSZip;
-};
 
 // ===== ExcelJS が読めない xlsx (Google スプレッドシート由来など) のフォールバック (製品から移植) =====
 // 列参照 "B3" → { col:2, row:3 }

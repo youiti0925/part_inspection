@@ -653,6 +653,26 @@
     "isAppOffline(./offline/offlineBadge.js)",
     "offlineFeatureMessage(./offline/offlineBadge.js)"
    ]
+  },
+  {
+   "base": "f2a6178cd40d7d7ab5c14588cc67f6e4bf0c1789",
+   "from": "src/App.jsx",
+   "to": "src/platform/jszipLoader.js",
+   "decls": [
+    {
+     "name": "_JSZip",
+     "sha256": "00fb0bfa70dd77118e88d7bf225a92c8065481e665f2dc598d3ea48a881e2acc",
+     "chars": 18,
+     "lines": 1
+    },
+    {
+     "name": "loadJSZip",
+     "sha256": "c885082ab241aadb53a2bc2046d3ff0dced495b30c085b7f5b56c76d87b243c3",
+     "chars": 148,
+     "lines": 6
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
