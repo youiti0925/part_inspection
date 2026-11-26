@@ -1248,6 +1248,26 @@
     "filterQuality(./domain/qualitySources.js)",
     "sourceNote(./domain/qualitySources.js)"
    ]
+  },
+  {
+   "base": "5418a596ba4544c0b837df72560379fa687036d6",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ObservationPlanEditor.jsx",
+   "decls": [
+    {
+     "name": "ObsHelpModal",
+     "sha256": "a1d8e8a7feb3637a291ef96f831c51e19e96bab1c07de79d25134e8bc94aeb02",
+     "chars": 3498,
+     "lines": 43
+    },
+    {
+     "name": "ObservationPlanEditor",
+     "sha256": "ba24b7dae1c500031972410965aae282011238b2d53609b7cab935f27b9927a5",
+     "chars": 5950,
+     "lines": 72
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
