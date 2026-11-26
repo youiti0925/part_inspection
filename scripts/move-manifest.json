@@ -1328,6 +1328,55 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "118072382eced1606e8b80088ed14a8690e1a5cd",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/profitRanking.js",
+   "decls": [
+    {
+     "name": "profitRanking",
+     "sha256": "83dfe1b3b86d025a126815a41e580f601bae8c76577786c07bef9b6a6aa412fa",
+     "chars": 4874,
+     "lines": 76
+    },
+    {
+     "name": "crossStepRanking",
+     "sha256": "f595127f74df4c42f56c4e8854198b19199f34a7ce1a90a5c3fae2b9dbe19ac9",
+     "chars": 2632,
+     "lines": 39
+    },
+    {
+     "name": "improvementScoreboard",
+     "sha256": "53cebcb1f300ff4232c3e378c7f6dbbec9385951b5be7daaa3820046dbd485a8",
+     "chars": 2095,
+     "lines": 35
+    },
+    {
+     "name": "profitDetail",
+     "sha256": "622ea49bc31ad8dc3d66b09e549ef8115a292a16c8d0af5bc610f745e88541f5",
+     "chars": 1988,
+     "lines": 29
+    },
+    {
+     "name": "enumerateModelSteps",
+     "sha256": "4d520e5b689da0464ffc7833be408be617b2b94eecb4fb3acb16e7361f673bb4",
+     "chars": 480,
+     "lines": 12
+    },
+    {
+     "name": "enumerateModelTplSteps",
+     "sha256": "e8ddb8960fa13586a5a8bcdb6357d1d9c6d7dc16a37f84292c652ef8d5f0207c",
+     "chars": 544,
+     "lines": 13
+    }
+   ],
+   "droppedImports": [
+    "pdcaWindowDays(./domain/goal/verdictEngine.js)",
+    "annualOccurrencesOf(./domain/goal/occurrence.js)",
+    "laborSecOf(./domain/goal/occurrence.js)",
+    "machineSecOf(./domain/goal/occurrence.js)"
+   ]
   }
  ]
 }
