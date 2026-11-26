@@ -1870,6 +1870,56 @@
     "uploadString(firebase/storage)",
     "getDownloadURL(firebase/storage)"
    ]
+  },
+  {
+   "base": "c3434b841c0abb03f9750786845c0dfbc09d1a1c",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/weeklyBrief.js",
+   "decls": [
+    {
+     "name": "goalCardLastMs",
+     "sha256": "bfa3c186db587351ef343d9119f516f8ded773e04683b401373636d7af14b941",
+     "chars": 235,
+     "lines": 5
+    },
+    {
+     "name": "goalMethodHint",
+     "sha256": "6be83e5469c11a70eee977ed95ae0d492cad99e1f1c45045d7d5bee75890fbef",
+     "chars": 522,
+     "lines": 7
+    },
+    {
+     "name": "buildWeeklyBrief",
+     "sha256": "b24ff1c8d02314738453895ebb385ba33b8ecf72b5f75b2d6f9a4f89f98d74ae",
+     "chars": 11506,
+     "lines": 149
+    },
+    {
+     "name": "WEEKLY_BRIEF_PUSH_OF",
+     "sha256": "0b018ab37ec3a476bf1689decd7112691c5b2b81b8148085f5a88c658dc8f76d",
+     "chars": 216,
+     "lines": 4
+    },
+    {
+     "name": "generateWeeklyBrief",
+     "sha256": "e038c0b3a10b40b9ed0e9ddd07d52de527d8f0a6fbc8801489ce71b787c5b368",
+     "chars": 4283,
+     "lines": 67
+    }
+   ],
+   "droppedImports": [
+    "fetchAllPaged(./domain/goal/pager.js)",
+    "goalGapOf(./domain/goal/portfolioPlanner.js)",
+    "candidateOf(./domain/goal/portfolioPlanner.js)",
+    "planPortfolio(./domain/goal/portfolioPlanner.js)",
+    "sendPushViaWorker(./push.js)",
+    "fiscalYearOf(./features/analytics/goalCalc.js)",
+    "goalAppSummary(./features/analytics/goalCalc.js)",
+    "goalCardYen(./features/analytics/goalCalc.js)",
+    "goalBankOf(./features/analytics/goalCalc.js)",
+    "goalWeekKey(./features/analytics/goalCalc.js)",
+    "goalEngineOf(./features/analytics/goalCalc.js)"
+   ]
   }
  ]
 }
