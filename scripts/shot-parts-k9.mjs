@@ -157,6 +157,10 @@ await scene('マスタ設定_SAP進み_機械グループ', async ({ click, btn,
   if (!(await page.getByText('指図 2件').first().waitFor({ timeout: 15000 }).then(() => true, () => false))) return false;
   return click(page.getByText('機械グループ(こなせるか', { exact: false }).first());
 });
+// 11-27 段5 の前に足した3場面(完了履歴の成績表・時間の編集・測定の編集=features/history の4画面)。番号を変えないよう末尾に足す。種は変えない(完了ロット P9-0104 の行の札を押すだけ)
+for (const [nm, title] of [['成績表プレビュー', '成績表プレビュー'], ['作業時間の編集', '作業時間編集'], ['測定結果の編集', '測定結果編集']]) {
+  await scene('完了履歴_' + nm, async ({ page, click, btn }) => (await click(btn('検査リスト'))) && (await click(btn('完了履歴'))) && (await click(page.locator(`button[title='${title}']`))));
+}
 fs.writeFileSync(`${out}/result.json`, JSON.stringify(result, null, 1));
 console.log('場面', result.steps.length, '押せた', result.steps.filter((s) => s.clicked).length, 'error', result.errors.length, 'warn', result.warns.length, '止めた通信', result.blocked.length);
 { const ng = result.steps.filter((s) => !s.clicked).map((s) => s.name); if (ng.length) { console.log('❌ 押せなかった場面(撮れていない):', ng.join(' / ')); process.exitCode = 1; } }
