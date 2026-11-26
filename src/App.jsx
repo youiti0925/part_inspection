@@ -629,6 +629,7 @@ import { ManagerDashboard } from './features/analytics/ManagerDashboard.jsx'; //
 import { MonthlyReportView } from './features/analytics/MonthlyReportView.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { ObsHelpModal, ObservationPlanEditor } from './features/analytics/ObservationPlanEditor.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { PdcaVerdictBadge, PdcaMiniTrend, StripPlot } from './features/analytics/pdcaParts.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { stepBreakdown, obsElementStats, processRawSamples, makeImprovementCard } from './features/analytics/processAnalysisCalc.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1301,73 +1302,6 @@ const profitDetail = (lots, settings, { model, stepKey, startMs = 0, endMs = Inf
   return { srcLots, target, compares, titlePart };
 };
 
-// === 工程分析の土台: 品目コード(+テンプレ)別に、工程ごとの実績を集計してグラフ用に返す純関数 ===
-// 各工程の durations(生データ) + 中央値/平均/σ/CV/最小最大 + 作業者別 + 月別、を返す。Pareto は totalSec(時間の山)順。
-const stepBreakdown = (lots, { model, templateId, startMs = 0, endMs = Infinity, customTargetTimes = {}, modelGroups = [] } = {}) => {
-  const byStep = new Map();
-  (lots || []).forEach(l => {
-    if (l.status !== 'completed' && l.location !== 'completed') return;
-    if (model && l.model !== model) return;
-    if (templateId && l.templateId !== templateId) return;
-    const lotMs = toMsAny(l.completedAt) || toMsAny(l.updatedAt);
-    (l.steps || []).forEach((step, idx) => {
-      const sk = targetTimeStepKey(step);
-      const keys = step.lotOnce
-        ? lotOnceKeysOf(l.tasks || {}, step)
-        : Array.from({ length: l.quantity || 1 }, (_, i) => ((l.tasks || {})[`${step.id}-${i}`] !== undefined ? `${step.id}-${i}` : `${idx}-${i}`));
-      keys.forEach(k => {
-        const t = (l.tasks || {})[k]; if (!t) return;
-        if (t.status !== 'completed' && t.status !== 'ng') return;
-        if (t.samplingSkipped || t.trainee === true) return; // 🎓教育中の記録はものさしから外す(製品 isStatTask)
-        const d = t.duration || 0; if (d <= 0) return;
-        const ms = toMsAny(t.endTime) || lotMs; if (ms == null || ms < startMs || ms > endMs) return;
-        let e = byStep.get(sk);
-        if (!e) { e = { stepKey: sk, stepTitle: step.title, category: step.category || '', durations: [], workers: {}, monthly: {}, target: getEffectiveTargetTime(step, l.model, customTargetTimes, modelGroups) }; byStep.set(sk, e); }
-        e.durations.push(d);
-        const w = (t.workerName || '?'); (e.workers[w] = e.workers[w] || []).push(d);
-        const dt = new Date(ms); const ym = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`; (e.monthly[ym] = e.monthly[ym] || []).push(d);
-      });
-    });
-  });
-  const rows = [...byStep.values()].map(e => {
-    const ds = [...e.durations].sort((a, b) => a - b); const n = ds.length; const sum = ds.reduce((a, b) => a + b, 0); const mean = n ? sum / n : 0;
-    const variance = n ? ds.reduce((a, b) => a + (b - mean) ** 2, 0) / n : 0; const sigma = Math.sqrt(variance);
-    return { ...e, n, totalSec: sum, mean: Math.round(mean), median: medianOf(ds), sigma: Math.round(sigma), cv: mean > 0 ? Math.round(sigma / mean * 1000) / 1000 : 0, min: n ? ds[0] : 0, max: n ? ds[n - 1] : 0 };
-  }).sort((a, b) => b.totalSec - a.totalSec);
-  const grand = rows.reduce((s, r) => s + r.totalSec, 0) || 1;
-  let cum = 0; rows.forEach(r => { cum += r.totalSec; r.cumPct = Math.round(cum / grand * 100); r.sharePct = Math.round(r.totalSec / grand * 1000) / 10; });
-  return { rows, grandTotalSec: grand };
-};
-// 要素別の実績集計: 完了タスクの elementDurations を要素IDごとに集める→中央値/n
-const obsElementStats = (lots, { model, templateId, stepKey, plan }) => {
-  const byEl = {};
-  let observedUnits = 0; // 内訳(elementDurations)を持つ完了台の実数 = 「何台ぶんの観測か」
-  (lots || []).forEach(l => {
-    if (l.status !== 'completed' && l.location !== 'completed') return;
-    if (model && l.model !== model) return;
-    if (templateId && l.templateId !== templateId) return;
-    (l.steps || []).forEach((step, idx) => {
-      if (targetTimeStepKey(step) !== stepKey || step.lotOnce) return; // 段取り(回数ベース)は第1版対象外
-      for (let u = 0; u < (l.quantity || 1); u++) {
-        const t = (l.tasks || {})[`${step.id}-${u}`] || (l.tasks || {})[`${idx}-${u}`];
-        // 該当なし(skipped)/抜取スキップ/未完了の台は時間統計(stepBreakdown/measureWindow)と対称に除外。
-        // 完了→該当なし変換しても elementDurations が残るため、status を見ないと内訳に古い値が居座る。
-        if (!t || t.status !== 'completed' || !isStatTask(t) || !t.elementDurations) continue; // 抜取スキップ・教育中は除外(製品と同じ)
-        const entries = Object.entries(t.elementDurations).filter(([, sec]) => sec > 0);
-        if (!entries.length) continue;
-        observedUnits++; // この台は内訳ありの1観測
-        entries.forEach(([eid, sec]) => { (byEl[eid] = byEl[eid] || []).push(sec); });
-      }
-    });
-  });
-  const els = (plan?.elements || []).map(e => ({ id: e.id, label: e.label, durations: byEl[e.id] || [] }));
-  // プランに無い要素IDも拾う(過去の観測)
-  Object.keys(byEl).forEach(eid => { if (!els.some(e => e.id === eid)) els.push({ id: eid, label: '(削除された要素)', durations: byEl[eid] }); });
-  const rows = els.map(e => ({ id: e.id, label: e.label, n: e.durations.length, median: medianOf(e.durations), durations: e.durations }));
-  const total = rows.reduce((s, r) => s + r.median, 0) || 1;
-  rows.forEach(r => { r.sharePct = Math.round(r.median / total * 1000) / 10; });
-  return { rows: rows.sort((a, b) => b.median - a.median), totalMedian: total, observedUnits };
-};
 // ヒストグラム: durations を bins 個の階級に分ける
 const histogramOf = (durations, bins = 8) => {
   if (!durations || !durations.length) return { buckets: [], min: 0, max: 0, width: 0 };
@@ -18119,31 +18053,6 @@ const svgToPng = (svg, w, h) => new Promise((resolve) => {
   } catch { resolve(null); }
 });
 
-// 工程分析の生データを provenance つきで収集(修正モード用)= 選択工程の各実測値が「どの指図のどの台か」。
-const processRawSamples = (lots, { model, templateId, stepKey }) => {
-  const out = [];
-  (lots || []).forEach(l => {
-    if (l.status !== 'completed' && l.location !== 'completed') return;
-    if (model && l.model !== model) return;
-    if (templateId && l.templateId !== templateId) return;
-    (l.steps || []).forEach((step, idx) => {
-      if (targetTimeStepKey(step) !== stepKey) return;
-      // 段取り(lotOnce)は回数キー(-lot-k)、通常工程は台キー(id系優先, 旧式数値にフォールバック)。
-      // stepBreakdown と同じキー解決にして、段取り工程でも生データ修正できるようにする。
-      const keys = step.lotOnce
-        ? lotOnceKeysOf(l.tasks || {}, step)
-        : Array.from({ length: l.quantity || 1 }, (_, u) => ((l.tasks || {})[`${step.id}-${u}`] !== undefined ? `${step.id}-${u}` : `${idx}-${u}`));
-      keys.forEach((tk, ki) => {
-        const t = (l.tasks || {})[tk];
-        if (!t || (t.status !== 'completed' && t.status !== 'ng')) return;
-        const dur = t.duration || 0;
-        const u = step.lotOnce ? (parseInt((tk.match(/-lot-(\d+)$/) || [])[1]) || ki) : ki;
-        out.push({ lotId: l.id, taskKey: tk, workOrder: l.workOrderNumber || l.orderNumber || l.id, unitIdx: u, isLot: !!step.lotOnce, value: dur, manual: !!t.manualTime, completedAt: toMsAny(t.endTime) || toMsAny(l.completedAt) || toMsAny(l.updatedAt) || 0 });
-      });
-    });
-  });
-  return out.sort((a, b) => b.value - a.value);
-};
 
 // 生データ修正モーダル: 1台の実測値を 分:秒 で直す(目標で埋めるクイックも)。
 const RawFixModal = ({ sample, target, fmt, onSave, onClose }) => {
@@ -18173,22 +18082,6 @@ const RawFixModal = ({ sample, target, fmt, onSave, onClose }) => {
   );
 };
 
-// === 工程分析ビュー: 品目コード(+テンプレ)を選び、データをそのままグラフで見る土台 ===
-// ①工程別パレート(どこが一番時間か) ②選択工程のバラつきヒストグラム+CV ③月次推移 ④作業者比較 ⑤根拠(n/最小最大)
-// 工程分析→改善PDCA: 選択工程から改善カルテ(計画)を起票する純ヘルパー(ImprovementCardsPanel.createCard と同形)。
-const makeImprovementCard = (lots, { model, stepKey, stepTitle, category, source, customTargetTimes, modelGroups, currentUserName, nowMs }) => {
-  const startMs = nowMs - 90 * 86400000;
-  const baseStat = measureWindow(lots, { model, stepKey, customTargetTimes, modelGroups, startMs, endMs: nowMs });
-  const baseline = { ...baseStat, startMs, endMs: nowMs };
-  const id = generateId();
-  return {
-    id, createdAt: nowMs, createdBy: currentUserName || '?', status: 'plan',
-    model, stepKey, stepTitle: stepTitle || (stepKey.includes('_') ? stepKey.slice(stepKey.indexOf('_') + 1) : stepKey), category: category || '',
-    kpi: 'time', source: source || { kind: 'manual', label: '手動作成' }, baseline,
-    problem: source?.problem || '', hypothesis: '', action: '', owner: '', dueDate: '',
-    log: [{ ts: nowMs, by: currentUserName || '?', type: 'create', note: `カルテ作成 (由来: ${source?.label || '手動'})` }],
-  };
-};
 // === 🧹 中身の無い箱を「小さな絵」にする(2026-09-07) ===
 // 清水さん「文字ばっかりのところ沢山あるからそこもイラストとかグラフで置き換えて」。
 // 本番・1366×768 の実測では「この品目コードの完了データがまだありません。」だけで 152px、

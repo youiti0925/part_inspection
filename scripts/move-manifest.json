@@ -1296,6 +1296,38 @@
    "droppedImports": [
     "pdcaKpiValue(./domain/goal/verdictEngine.js)"
    ]
+  },
+  {
+   "base": "6b46f098a32fcefa601d2c5a85b5d0e72b181597",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/processAnalysisCalc.js",
+   "decls": [
+    {
+     "name": "stepBreakdown",
+     "sha256": "05bc2d2df5faeccb75f90150d23f8914b1f3d1cc62f599d2d8d482c9a337fb6b",
+     "chars": 2545,
+     "lines": 35
+    },
+    {
+     "name": "obsElementStats",
+     "sha256": "9a4a7b983c0215daadd9aa474eaf522069019a0758d58cabe19c9bdba29f883a",
+     "chars": 1846,
+     "lines": 29
+    },
+    {
+     "name": "processRawSamples",
+     "sha256": "9d0bfca8d5a84349e007e641a60a875ca907540f0256bb5494dde6fdbea2b03e",
+     "chars": 1354,
+     "lines": 24
+    },
+    {
+     "name": "makeImprovementCard",
+     "sha256": "298101d766387100bec3f3d681f4b8b411f1261e8a16cdb6ac04cd8e82108260",
+     "chars": 913,
+     "lines": 13
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
