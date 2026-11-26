@@ -904,6 +904,30 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "d0910af033a089e937b0d0acbb20884880e7f2a6",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/listParts.jsx",
+   "decls": [
+    {
+     "name": "ArrivalCell",
+     "sha256": "db072504a13f276b37f7a8ec4e2d5b3511c41d6c3a5fcb4bfacf992c5fdc0e5e",
+     "chars": 3478,
+     "lines": 45
+    },
+    {
+     "name": "NarrowFold",
+     "sha256": "96421b112b667f040acf43bd8f446995883157279d32910bfd7c6d08131b2370",
+     "chars": 420,
+     "lines": 9
+    }
+   ],
+   "droppedImports": [
+    "isSplitArrival(./domain/arrivalSplits.js)",
+    "splitsOf(./domain/arrivalSplits.js)",
+    "formatSplits(./domain/arrivalSplits.js)"
+   ]
   }
  ]
 }
