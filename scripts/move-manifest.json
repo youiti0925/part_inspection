@@ -1948,6 +1948,27 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "3335e35550a2256e03f504cdfb217cef8202e441",
+   "from": "src/App.jsx",
+   "to": "src/features/settings/ItemMasterPanel.jsx",
+   "decls": [
+    {
+     "name": "ItemMasterPanel",
+     "sha256": "370f511cc2fa5fd3f4dae0929e266e79ad93ba56362d2a370d249d685d999a4f",
+     "chars": 13463,
+     "lines": 262
+    }
+   ],
+   "droppedImports": [
+    "normalizeItemName(./domain/itemMaster.js)",
+    "itemMasterRows(./domain/itemMaster.js)",
+    "unregisteredItems(./domain/itemMaster.js)",
+    "itemNameConflicts(./domain/itemMaster.js)",
+    "withItem(./domain/itemMaster.js)",
+    "withoutItem(./domain/itemMaster.js)"
+   ]
   }
  ]
 }
