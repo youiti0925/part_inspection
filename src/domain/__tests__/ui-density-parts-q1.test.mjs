@@ -21,6 +21,7 @@
 //   Q5 移した文言が1つも消えていない・12px 未満の字を新しく足していない・26px 以上の字を作らない
 // ⚠ コメントは codeOf が落とすので、コメント化で緑にはできない。
 // ⚠ Q0 で **本物の App.jsx の控え** をわざと壊し、赤になる事を毎回走らせて確かめる(ソースには1バイトも書かない)。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -28,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 const count = (s, code) => code.split(s).length - 1;
 const bands = (name, code) => count(`<div data-band="${name}"`, code);

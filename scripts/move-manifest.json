@@ -996,6 +996,28 @@
    "droppedImports": [
     "arrivalWhenOf(./domain/contactBoard.js)"
    ]
+  },
+  {
+   "base": "7eed4330e9b20456074266b881d01d793d2d8a6a",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/InspectionListView.jsx",
+   "decls": [
+    {
+     "name": "InspectionListView",
+     "sha256": "7d921a1c8ebee6b1aa9d737ea041a150eb3f68a58654d724a0cbaab8650b89bf",
+     "chars": 51063,
+     "lines": 796
+    }
+   ],
+   "droppedImports": [
+    "isTemplateSkippedLot(./domain/templateSkip.js)",
+    "dueMsOfLot(./domain/dueDefense.js)",
+    "priorityFilterStyleOf(./domain/lotPriority.js)",
+    "arrivalFilterMatches(./domain/contactBoard.js)",
+    "arrivalForWhen(./domain/arrivalSplits.js)",
+    "dueVizOf(./domain/dueViz.js)",
+    "useLayout(./platform/layoutShared.js)"
+   ]
   }
  ]
 }
