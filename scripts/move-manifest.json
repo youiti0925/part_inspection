@@ -1268,6 +1268,34 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "05eec48925788ad09f95be82a568f697f44bbf8d",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/pdcaParts.jsx",
+   "decls": [
+    {
+     "name": "PdcaVerdictBadge",
+     "sha256": "ef6b574d8114e5c7f5f8bdaae96378c877257bdccc9569b3453eef30cce873d6",
+     "chars": 512,
+     "lines": 6
+    },
+    {
+     "name": "PdcaMiniTrend",
+     "sha256": "9b0a4622df3c9a107c31c976bd7ce87c2966ff2ab42c33994d40d82a6a72ba7e",
+     "chars": 2652,
+     "lines": 36
+    },
+    {
+     "name": "StripPlot",
+     "sha256": "31d82930249ca7943a3716614e185eaf75e9b1689695674d657952dd74887358",
+     "chars": 2897,
+     "lines": 40
+    }
+   ],
+   "droppedImports": [
+    "pdcaKpiValue(./domain/goal/verdictEngine.js)"
+   ]
   }
  ]
 }
