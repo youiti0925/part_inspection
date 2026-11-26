@@ -1106,20 +1106,6 @@
    ]
   },
   {
-   "base": "5813ceaa64a7724623947efce0e4ed8ea2fcd3fb",
-   "from": "src/App.jsx",
-   "to": "src/features/workstd/WorkStandardEditModal.jsx",
-   "decls": [
-    {
-     "name": "WorkStandardEditModal",
-     "sha256": "07806dffd62379f02a430abb9997d7f9f4ac7c3c0081d013a7198bf6b8bb0107",
-     "chars": 5617,
-     "lines": 110
-    }
-   ],
-   "droppedImports": []
-  },
-  {
    "base": "45cdc07bd3070c2bfffebb83bf4a951049d25507",
    "from": "src/App.jsx",
    "to": "src/ui/NoteImageView.jsx",
