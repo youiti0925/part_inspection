@@ -422,6 +422,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "5b1dff29ef60aab0602612a5d1ced702fe5f75a3",
+   "from": "src/App.jsx",
+   "to": "src/domain/reportText.js",
+   "decls": [
+    {
+     "name": "toDateShort",
+     "sha256": "904d5674694b2018c4a5e8c2a02cf31d09761f2bf7b605dd130360283cad7e49",
+     "chars": 147,
+     "lines": 5
+    },
+    {
+     "name": "escapeHtml",
+     "sha256": "e19146173fa6f408a9aadd7c2acb052dce99278177bb49305c1853622855b0aa",
+     "chars": 145,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

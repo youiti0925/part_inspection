@@ -597,6 +597,7 @@ import { overflowPlan } from './domain/overflowPlan.js'; // 🚚 移動だけ(ge
 import { getPauseReasonColor } from './domain/pauseReasonColor.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { medianOf, statsOf, PDCA_STATUS_META, pdcaFmtSec, pdcaFmtDate, pdcaFmtDateTime, pdcaKpiDisplay } from './domain/pdcaFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { getQsTemplateEntries } from './domain/qsTemplateEntries.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { toDateShort, escapeHtml } from './domain/reportText.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1054,11 +1055,6 @@ const toDatetimeLocal = (timestamp) => {
   const pad = (n) => n.toString().padStart(2, '0');
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
-const toDateShort = (timestamp) => {
-  if (!timestamp) return '-';
-  const d = new Date(timestamp);
-  return `${d.getMonth()+1}/${d.getDate()}`;
-};
 const formatDateSafe = (ts) => ts ? new Date(ts).toLocaleString() : '-';
 
 // === 画像 容量/画質 制御 ===
@@ -1136,8 +1132,6 @@ const lotHasTraineeWork = (lot) => Object.values(lot?.tasks || {}).some(t => t &
 // CSVセルのエスケープ。カンマ/引用符/改行を含む値(品名・指図名のユーザー入力や toLocaleString のカンマ)を
 // 正しく引用し、列ずれ・破損を防ぐ。RFC4180準拠(" は "" にエスケープ)。
 const csvCell = (v) => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-// P083: 印刷窓へ document.write する時の文字の逃がし(製品 App.jsx:1454 と同じ)
-const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // 儲けどころランキング: 品目コード×工程ごとに「年間台数 × 実績中央値 × 時給」で年間人件費・年間削減見込(円)を出す純関数。
 // reductionPerUnit = max(0, 実績中央値 − 目標)。年間台数は窓内標本を365日換算。低頻度(年lowFreq台未満)は flag。
