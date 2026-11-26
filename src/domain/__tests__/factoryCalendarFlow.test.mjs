@@ -19,6 +19,7 @@
 // ⚠ 時計を使わない。「今日」は必ず試験が ms で渡す。
 // ⚠ App.jsx は CRLF。当て込みが空振りしないよう、読んだ直後に \r を落とす。
 // ============================================================================
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -31,7 +32,7 @@ import { sliceConst, callsOf, jsxPropValues, isDeadExpr, gitignoreHits, buildFro
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = path.resolve(HERE, '..', '..', '..');
 const APP_JSX = path.join(APP_ROOT, 'src', 'App.jsx');
-const SRC = fs.readFileSync(APP_JSX, 'utf8').replace(/\r\n/g, '\n');
+const SRC = readAppPlus(APP_JSX).replace(/\r\n/g, '\n');
 
 const at = (y, m, d, h = 0, mi = 0) => new Date(y, m - 1, d, h, mi, 0, 0).getTime();
 

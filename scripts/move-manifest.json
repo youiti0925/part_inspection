@@ -480,6 +480,38 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "432cd11b14c0e3960f31cae99a4d144f1cbe7a5d",
+   "from": "src/App.jsx",
+   "to": "src/domain/workHours.js",
+   "decls": [
+    {
+     "name": "DEFAULT_WORK_SCHEDULE",
+     "sha256": "bd7942204f24a53cdc39408656c35a4fe76f8dd39234bc70615ee8e07960e728",
+     "chars": 526,
+     "lines": 15
+    },
+    {
+     "name": "timeStrToMinutes",
+     "sha256": "596706823c382b10e5b8e9845b3b3a644aac07bb5c720514f5a46fcdc8c8ab8c",
+     "chars": 191,
+     "lines": 6
+    },
+    {
+     "name": "overlapMinutes",
+     "sha256": "c28124f6aa438f3de24cf1396baecd845bf0cdb15684c7910babae3bf8935088",
+     "chars": 160,
+     "lines": 5
+    },
+    {
+     "name": "computeWorkHours",
+     "sha256": "615021c05c369a4af9f95499e5c8d1e72d021ebb5dc55f94e0a7f9cc429e9933",
+     "chars": 1355,
+     "lines": 31
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
