@@ -278,6 +278,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "2638cd53de0a2741a6d9fcc6bc6c2354dd69b9b6",
+   "from": "src/App.jsx",
+   "to": "src/domain/oaBlink.js",
+   "decls": [
+    {
+     "name": "oaBlinkCls",
+     "sha256": "f60df97a9e2d773027f5fc1cad2df1275ad843cc31e7ad52f86c8dc797709d7e",
+     "chars": 104,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

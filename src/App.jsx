@@ -591,6 +591,7 @@ import { computeLotProgress, formatHHMM, checkLotProcessing, isUnassignedLot } f
 import { collectCrossStepValues, calculateMeasurementResults } from './domain/measurementCalc.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { targetTimeStepKey, getEffectiveTargetTime, toMsAny, isStatTask, getCalibratedTargetTime, traineeTargetSecOf, measureWindow } from './domain/measureWindow.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { modelGroupsOf } from './domain/modelGroups.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { oaBlinkCls } from './domain/oaBlink.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -7735,7 +7736,6 @@ if (typeof document !== 'undefined' && !document.getElementById('oa-blink-style'
   s.textContent = '@keyframes oaBlink{0%,100%{opacity:1}50%{opacity:.25}} .oa-blink-slow{animation:oaBlink 1.6s ease-in-out infinite} .oa-blink-fast{animation:oaBlink .6s linear infinite} @keyframes oaRotate{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}} .oa-rotate{animation:oaRotate 1.6s linear infinite}';
   document.head.appendChild(s);
 }
-const oaBlinkCls = (mode) => mode === 'fast' ? 'oa-blink-fast' : mode === 'slow' ? 'oa-blink-slow' : '';
 
 // 目標時間警告の通知音 (Web Audio: 音声ファイル不要の短いビープ。音量控えめ)
 let _beepCtx = null;
