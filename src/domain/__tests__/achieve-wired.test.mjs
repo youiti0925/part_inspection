@@ -5,6 +5,7 @@
 //   ・行は達成率の画面と同じ係(achieveRowsOf)を使う(数える作業の決まりを2か所に書かない)
 //   ・中身が同じなら書かない(domain/achieveShelf.js の makeAchievePublisher)
 // ============================================================================
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const app = fs.readFileSync(path.join(ROOT, ...'src/App.jsx'.split('/')), 'utf8').replace(/\r\n/g, '\n');
+const app = readAppPlus(path.join(ROOT, ...'src/App.jsx'.split('/'))).replace(/\r\n/g, '\n');
 
 test('AW-parts-01 書く口は1つ(丸ごと置き換え・docId=parts)・読む口は無い', async () => {
   const saves = app.match(/DATA\(db\)\.save\(ACHIEVE_NS, ACHIEVE_COL, 'parts', doc, \{ merge: false \}\)/g) || [];

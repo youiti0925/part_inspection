@@ -23,6 +23,7 @@
 // ⚠ コメントは codeOf が落とすので、コメント化で緑にはできない。
 // ⚠ この見張り自身も試験する(PB0)。本物の App.jsx を **控えの上で** わざと壊し、
 //   ちゃんと赤になる事を毎回走らせて確かめる(ソースには1バイトも書かない)。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -30,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 const count = (s, code) => code.split(s).length - 1;
 // 目印は「入れ物に付いている物」だけを数える(人が書いた説明文の中の同じ字を数えない)。

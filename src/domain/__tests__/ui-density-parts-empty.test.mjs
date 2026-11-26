@@ -17,6 +17,7 @@
 //   ④ 所感の入れ物が また p-4 / rows=3 に戻っていない
 //   ⑤ 押す物 44px(2.75rem)以上・自分が足した所の文字は 12px 以上
 // ⚠ コメント化で緑にできないよう codeOf() でコメントを落としてから見る。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -24,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 // 範囲を先に切る(同名の物を拾わない為)。
 const sliceBetween = (from, to, why) => {

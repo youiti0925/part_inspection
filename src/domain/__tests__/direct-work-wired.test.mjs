@@ -1,5 +1,6 @@
 // 🔧 X8 直工(検査以外)を間接作業の窓から測る 配線の見張り(部品検査・2026-09-27)。
 //   純関数 directWork.js は product-pairs で製品と1バイト同じ事を見ている。ここは画面と集計が kind を見ているか。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -7,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 test('D1 窓に直工の分類が渡り、直工の時だけ kind を付けて始める', () => {
   assert.match(app, /directCategories=\{directCategoriesOf\(settings, 'parts'\)\}/);
