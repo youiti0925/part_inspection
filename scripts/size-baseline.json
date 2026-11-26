@@ -5,8 +5,8 @@
   "2026-11-26 size 部品の分割の骨組み(段2): 1101f11 の今の値で台帳を新しく作る(600行超 40 本・2万字超 73 本を凍結)"
  ],
  "summary": {
-  "count": 394,
-  "over600": 40,
+  "count": 395,
+  "over600": 41,
   "max": 37873
  },
  "bigChars": {
@@ -301,6 +301,10 @@
   "src/workers/operationsSimulation.worker.js": {
    "chars": 61414,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
+  },
+  "src/features/history/ReportPreview.jsx": {
+   "chars": 63762,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
   }
  },
  "files": {
@@ -697,6 +701,7 @@
   "src/workers/operationsSimulation.worker.js": 1383,
   "src/workscreen/DefectPhotoMarks.jsx": 50,
   "src/workscreen/JuggleGuide.jsx": 113,
-  "src/workscreen/SeqParts.jsx": 244
+  "src/workscreen/SeqParts.jsx": 244,
+  "src/features/history/ReportPreview.jsx": 963
  }
 }

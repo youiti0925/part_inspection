@@ -842,6 +842,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "1b0df07ee201bc10aafd01a63ad59decd695b195",
+   "from": "src/App.jsx",
+   "to": "src/features/history/ReportPreview.jsx",
+   "decls": [
+    {
+     "name": "ReportPreview",
+     "sha256": "5807512ce63e67d6fb3092a908e4290ba6ebd18c2249554fa5baf87582fa7208",
+     "chars": 63021,
+     "lines": 946
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
