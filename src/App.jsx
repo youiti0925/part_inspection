@@ -589,6 +589,7 @@ import { todayStartMsNow, dueVizOf } from './domain/dueViz.js'; // 🚚 移動�
 import { formatTime } from './domain/formatTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { generateId } from './domain/generateId.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { localYM } from './domain/localYM.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { LOT_ONCE_RE, lotOnceKeysOf, lotOnceCountOf } from './domain/lotOnce.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1148,15 +1149,6 @@ const getEffectiveTargetTime = (step, model, customTargetTimes, modelGroups = nu
   return fallback;
 };
 
-// === ロット1回(段取り)工程 ===
-// step.lotOnce === true の工程は「台数分」ではなく「実施回数分」のタスクを持つ (準備・片付け等)。
-// タスクキー: `${step.id}-lot-${k}` (k=0,1,2..)。5台ずつ持ち込み等で準備が複数回発生したら「＋もう1回」で回を追加。
-// 目標時間(step.targetTime/較正値)は「1回あたり」の意味になる。
-const LOT_ONCE_RE = /^(.+)-lot-(\d+)$/;
-const lotOnceKeysOf = (tasks, step) => Object.keys(tasks || {})
-  .filter(k => k.startsWith(`${step?.id}-lot-`))
-  .sort((a, b) => parseInt(a.slice(a.lastIndexOf('-') + 1)) - parseInt(b.slice(b.lastIndexOf('-') + 1)));
-const lotOnceCountOf = (tasks, step) => Math.max(1, lotOnceKeysOf(tasks, step).length); // 表示/分母用 (最低1回)
 
 // === 改善PDCA: 効果測定エンジン (純関数) ===
 // 指定の品目×工程×期間窓で、時間統計(平均/中央値/σ/CV/最小最大)・達成率・不具合件数を出す。

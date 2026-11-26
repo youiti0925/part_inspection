@@ -122,6 +122,32 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "3cef5836587b11095f3692f3ba0d1452589eb088",
+   "from": "src/App.jsx",
+   "to": "src/domain/lotOnce.js",
+   "decls": [
+    {
+     "name": "LOT_ONCE_RE",
+     "sha256": "01065d4377cd1f7e960ef7eeb6fa9a94b7811234fed40e49ca9258f3a95024af",
+     "chars": 39,
+     "lines": 1
+    },
+    {
+     "name": "lotOnceKeysOf",
+     "sha256": "dac44093c9af5e8b5c93e57f594b76eb7f556408723de66c65dfd33ddada98c0",
+     "chars": 218,
+     "lines": 3
+    },
+    {
+     "name": "lotOnceCountOf",
+     "sha256": "2f8bfe12c8bae419356321b686b180f7c84f8b099c20f6147ff5047f6337188a",
+     "chars": 87,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
