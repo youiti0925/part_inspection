@@ -219,7 +219,7 @@ import { guardLotTaskStart, REWORK_STEP, SEQUENTIAL_KEY } from './domain/lotStar
 //   🚨 登録が空なら 月〜金 = 今までと1ミリも同じ挙動。
 //   置き場所は検査アプリ共通の棚 contact-shared-v1/settings/config.factoryCalendar。
 //   この部品検査アプリは **読むだけ**(登録する画面は製品検査/最終検査にある)。
-import { dueMsOfLot, bucketOfDue } from './domain/dueDefense.js';
+import { dueMsOfLot } from './domain/dueDefense.js';
 import LotDuplicatesPanel from './LotDuplicatesPanel.jsx';
 import { isWorkdayYmd, makeIsWorkday } from './domain/factoryCalendar.js';
 import { planProgressImport, normalizeSheetMap, DEFAULT_SHEET_MAP, isShippedGrayFills, colToIndex, PS_REASON, PENDING_MAX_ROWS, pendingRowsFromPlan, mergePendingRows, normalizeSheetProfiles, guessProfile, profilesToSettings, sheetMapProblems } from './domain/progressSheet.js';
@@ -585,6 +585,7 @@ import { codeFromUrl } from './domain/liveSession.js';
 import { NOTICE_COL, noticeConfigOf } from './domain/appNotices.js';
 import { loadExcelJS } from './platform/excelJsLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { parseDueParts, dueMsOf } from './domain/dueParts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { todayStartMsNow, dueVizOf } from './domain/dueViz.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -614,18 +615,6 @@ const fmtDue = (raw, withDow = true) => {
   return `${p.y}/${p.m}/${p.d}${withDow ? `（${DOW_JP[dt.getDay()]}）` : ''}`;
 };
 
-// ── 納期の遠さ → 色(製品 App.jsx と同じ表)。数は作らない。bucketOfDue が返す5語を見た目へ写すだけ。
-//   部品には Glyph/Signal がまだ無いので、字と色と左端の縦レールだけ(P107 の vizKit が入ったら製品の形へ)。
-const todayStartMsNow = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
-const DUE_VIZ = {
-  overdue:  { tone: 'late',  level: 'danger',  rail: 'bg-rose-500',   text: 'text-rose-700', label: '納期を過ぎています' },
-  within7:  { tone: 'plain', level: 'ok',      rail: 'bg-sky-600',    text: 'text-blue-600', label: '納期まで7日以内' },
-  within30: { tone: 'quiet', level: 'ok',      rail: 'bg-slate-400',  text: 'text-blue-600', label: '納期まで30日以内' },
-  later:    { tone: 'quiet', level: 'ok',      rail: 'bg-slate-200',  text: 'text-blue-600', label: '納期はまだ先' },
-  noDue:    { tone: 'quiet', level: 'unknown', rail: 'bg-transparent border-l-2 border-dashed border-slate-400', text: 'text-slate-400', label: '納期が読めていません' },
-};
-// ⚠ 呼ぶ度に todayStartMsNow() を読む(domain に Date.now を入れない決まり通り、時刻は呼ぶ側が渡す)。
-const dueVizOf = (lot) => DUE_VIZ[bucketOfDue(dueMsOfLot(lot), todayStartMsNow())] || DUE_VIZ.noDue;
 const localYM = (d) => { const x = (d instanceof Date) ? d : new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`; };
 
 let _storageInstance = null;
