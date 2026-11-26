@@ -2027,6 +2027,35 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "25a8d4da178936da8db7a6a46cf4b4f32b38f63f",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/RealismBox.jsx",
+   "decls": [
+    {
+     "name": "RealismPicks",
+     "sha256": "400409f08d53a46f688b2b2c6ba0c59f189bee0b87aba02d60682520fc277746",
+     "chars": 753,
+     "lines": 21
+    },
+    {
+     "name": "RealismRow",
+     "sha256": "5d5a16933b42f44212ddc02c7b4e0a9cf9c5ab242c1fe03d030a6c3d15ce2cd6",
+     "chars": 853,
+     "lines": 15
+    },
+    {
+     "name": "RealismBox",
+     "sha256": "2fa4aecf8613da6e40c31b496bad621d07fa0b9476a3e0f09d4feb040eb1c927",
+     "chars": 14157,
+     "lines": 283
+    }
+   ],
+   "droppedImports": [
+    "normalizeCapInput(./opsim/realism.js)",
+    "normalizeLeadInput(./opsim/realism.js)"
+   ]
   }
  ]
 }
