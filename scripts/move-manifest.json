@@ -1046,6 +1046,28 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "ee030c54dd4306d7c6d2f497a3be69405eddb9c4",
+   "from": "src/App.jsx",
+   "to": "src/features/settings/WorkScheduleSettingsPanel.jsx",
+   "decls": [
+    {
+     "name": "formatHoursMinutes",
+     "sha256": "16fed6a34975773ee513153b943bf868154025597e01ee7088f61547aae55236",
+     "chars": 210,
+     "lines": 7
+    },
+    {
+     "name": "WorkScheduleSettingsPanel",
+     "sha256": "2a7b54dcf041c49b3f1e8754bfbc7d2e8d56a1b0952445193f5b232bee504293",
+     "chars": 10134,
+     "lines": 148
+    }
+   ],
+   "droppedImports": [
+    "timeStrToMinutes(./domain/workHours.js)"
+   ]
   }
  ]
 }
