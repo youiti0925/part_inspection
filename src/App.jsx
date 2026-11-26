@@ -595,6 +595,7 @@ import { oaBlinkCls } from './domain/oaBlink.js'; // 🚚 移動だけ(gen-move-
 import { findObsPlan, stepObsPlan, findObsPlanModel } from './domain/obsPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { overflowPlan } from './domain/overflowPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { getPauseReasonColor } from './domain/pauseReasonColor.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { medianOf, statsOf, PDCA_STATUS_META, pdcaFmtSec, pdcaFmtDate, pdcaFmtDateTime, pdcaKpiDisplay } from './domain/pdcaFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1295,15 +1296,6 @@ const improvementScoreboard = (lots, settings, { nowMs, topN = 12 } = {}) => {
     improvedCount: rows.filter(r => r.trend === 'faster').length,
     worsenedCount: rows.filter(r => r.trend === 'slower').length,
   };
-};
-const medianOf = (arr) => { if (!arr || !arr.length) return 0; const s = [...arr].sort((a, b) => a - b); const n = s.length; return n % 2 ? s[(n - 1) / 2] : Math.round((s[n / 2 - 1] + s[n / 2]) / 2); };
-// 五数要約(四分位は標本6未満ではnull=少数で不安定なため出さない。IE/Six Sigmaの定石)
-const statsOf = (values) => {
-  const ds = [...(values || [])].filter(v => v > 0).sort((a, b) => a - b); const n = ds.length;
-  if (!n) return { n: 0, min: 0, max: 0, median: 0, mean: 0, q1: null, q3: null };
-  const mean = ds.reduce((a, b) => a + b, 0) / n;
-  const q = (p) => { const idx = (n - 1) * p, lo = Math.floor(idx), hi = Math.ceil(idx); return lo === hi ? ds[lo] : Math.round(ds[lo] + (ds[hi] - ds[lo]) * (idx - lo)); };
-  return { n, min: ds[0], max: ds[n - 1], median: medianOf(ds), mean: Math.round(mean), q1: n >= 6 ? q(0.25) : null, q3: n >= 6 ? q(0.75) : null };
 };
 // 重点工程の詳細: 集計に使ったロット一覧(根拠データ=自分で確認できる) + 他品目コードの同工程との比較
 const profitDetail = (lots, settings, { model, stepKey, startMs = 0, endMs = Infinity }) => {
@@ -19202,30 +19194,7 @@ const AuditBackupPanel = ({ lots = [], templates = [], workers = [], settings = 
   );
 };
 
-// =============================================================================
-//  改善PDCA (改善カルテ) — 問題発見→計画→実施→自動 before/after 効果測定→定着/再計画/差戻し
-//  記録は消さずアーカイブに残し、エビデンス(統計・期間窓・対策内容・監査ログ)を詳細に保持する。
-// =============================================================================
-const PDCA_STATUS_META = {
-  plan: { label: '計画', col: '計画', color: 'bg-slate-100 text-slate-700 border-slate-300', dot: 'bg-slate-400' },
-  doing: { label: '実施中', col: '実施中', color: 'bg-blue-100 text-blue-700 border-blue-300', dot: 'bg-blue-500' },
-  measuring: { label: '効果測定中', col: '効果測定中', color: 'bg-amber-100 text-amber-700 border-amber-300', dot: 'bg-amber-500' },
-  effective: { label: '効果あり(定着)', col: '完了', color: 'bg-emerald-100 text-emerald-700 border-emerald-300', dot: 'bg-emerald-500' },
-  noeffect: { label: '効果なし', col: '完了', color: 'bg-slate-200 text-slate-600 border-slate-400', dot: 'bg-slate-500' },
-  worse: { label: '悪化', col: '完了', color: 'bg-rose-100 text-rose-700 border-rose-300', dot: 'bg-rose-500' },
-  rolledback: { label: '差し戻し', col: '完了', color: 'bg-purple-100 text-purple-700 border-purple-300', dot: 'bg-purple-500' },
-};
 const PDCA_COLS = ['計画', '実施中', '効果測定中', '完了'];
-const pdcaFmtSec = (s) => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-const pdcaFmtDate = (ts) => { if (!ts) return '—'; const d = new Date(ts); return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`; };
-const pdcaFmtDateTime = (ts) => { if (!ts) return '—'; const d = new Date(ts); return `${pdcaFmtDate(ts)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-const pdcaKpiDisplay = (stat, kpi) => {
-  const v = pdcaKpiValue(stat, kpi);
-  if (v == null) return '—';
-  if (kpi === 'achievement') return `${v}%`;
-  if (kpi === 'defectRate') return `${v}件`;
-  return pdcaFmtSec(v); // time / sigma は秒
-};
 const PdcaVerdictBadge = ({ v }) => {
   if (!v) return null;
   const m = { improved: ['▲ 改善', 'bg-emerald-500'], worse: ['▼ 悪化', 'bg-rose-500'], flat: ['— 横ばい', 'bg-slate-400'], insufficient: ['⏳ 測定中', 'bg-amber-400'] }[v.result] || ['—', 'bg-slate-400'];
