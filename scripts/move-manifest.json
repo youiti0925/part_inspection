@@ -2120,6 +2120,32 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "016bf62eadb39dc874a1ad23a23f8a4da3a2a1ee",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/SmallDialogs.jsx",
+   "decls": [
+    {
+     "name": "GearFocusBox",
+     "sha256": "0d3bebb5ece29b7db999791eef1562813ed35347d77609fc82ad6ece6b7aae7c",
+     "chars": 1079,
+     "lines": 32
+    },
+    {
+     "name": "LotListDialog",
+     "sha256": "22b9e01f59f097bb7f1d22cddba1f99885f0431e91d8da356921e40972d34eda",
+     "chars": 3162,
+     "lines": 73
+    },
+    {
+     "name": "EvidenceCard",
+     "sha256": "7fa4ace103d60fd6704ae968bfb87ba9e4ba71427b50808e50f92bade4c5d778",
+     "chars": 1126,
+     "lines": 26
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
