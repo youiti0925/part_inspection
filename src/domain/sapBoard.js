@@ -1,5 +1,5 @@
 // 🏭 SAP 工程の一覧(純粋関数・製品検査アプリの操業シミュレーション「納期の一覧+日付の軸」と同じ作り)
-// 目的: scheduleOrders の結果から、(1)品目(指図)ごとの行 (2)工程(作業区グループ)ごとの行 (3)工程そのものの行 (4)上の4枚 の数を作る。
+// 目的: 「裏方(画面なし) → sapBoard」 scheduleOrders の結果から、(1)品目(指図)ごとの行 (2)工程(作業区グループ)ごとの行 (3)工程そのものの行 (4)上の4枚 の数を作る。
 //       行の並べ方は 製品側と同じ dueListOrder.js(遅れの大きい順・終わる順 など)をそのまま使う。
 // 入力: scheduleOrders の orders(見込み日時入り)・queueTable の結果・origins・基準日・基準時刻
 // 出力: orderRows / stageRows / laneSummary / boardStats

@@ -1,5 +1,5 @@
 // 📥 SAP 工程表 xlsx を行の配列にする(端末の中だけ・送信なし・新しい依存なし=既存の jszip を使う)。
-// 目的: 「合成」シート(インライン文字列)を { A:'…', H:46402, … } の行にする。
+// 目的: 「裏方(画面なし) → sapXlsx」 「合成」シート(インライン文字列)を { A:'…', H:46402, … } の行にする。
 // 入力: ArrayBuffer/Uint8Array/Buffer(xlsx)  出力: Promise<{ rows: object[] }>  (1行目は見出しで除く)
 // 触る外の物: なし(ネットワーク・Firebase・保存に一切触れない)
 import JSZip from 'jszip';

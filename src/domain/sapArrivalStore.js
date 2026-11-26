@@ -1,5 +1,5 @@
 // 🔗 SAP の到着見込みの受け渡し(この端末の メモリの中だけ・保存しない・Firebase に触れない)
-// 目的: 設定画面の「SAP 工程の進み」(xlsx を読んだ側)と 操業シミュレーションの画面(ロットを持つ側)の間で、検査の到着見込みを渡す。
+// 目的: 「裏方(画面なし) → sapArrivalStore」 設定画面の「SAP 工程の進み」(xlsx を読んだ側)と 操業シミュレーションの画面(ロットを持つ側)の間で、検査の到着見込みを渡す。
 // 旗(既定 ON・feature:sapProgress='0' で OFF)が ON の時だけ 読む側が使う。xlsx を選ばなければ null のまま=今までと同じ。
 // 確かめ方: node --test src/domain/__tests__/sapArrival.test.mjs
 let state = null;            // { rows: sapRowsWithMs の結果, baseMs, label } | null

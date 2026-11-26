@@ -1,5 +1,5 @@
 // 🏭 SAP 工程の進み(純粋関数・部品検査に届く見込みと機械グループの負荷)
-// 目的: SAP の工程表(行)から、指図ごとの「今どの工程か」「機械工程が終わる日」「部品検査に届く見込み日」、
+// 目的: 「裏方(画面なし) → sapProgress」 SAP の工程表(行)から、指図ごとの「今どの工程か」「機械工程が終わる日」「部品検査に届く見込み日」、
 //       作業区(機械グループ)ごとの負荷を出す。
 // 入力: sapXlsx.js の rows(A指図 B活動 C作業区 D作業テキスト F数量 H/I実績開始/終了(Excelシリアル) J/L/N標準値(H) R/S最早開始/終了 U品目 V品目テキスト)
 // 出力: buildOrders(rows) → 指図の配列 / reachList / loadByWorkCenter / loadByGroup / itemSummary
