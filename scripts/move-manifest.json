@@ -2088,6 +2088,38 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "98f8e656b61a0cf71668e4d23a7f84d4554e118c",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/ResultStrips.jsx",
+   "decls": [
+    {
+     "name": "WhatIfDiffStrip",
+     "sha256": "87028df57dd649697efa7bef5e09ce3d12ac2c449ed4c411cefc8eb52da408a9",
+     "chars": 2356,
+     "lines": 46
+    },
+    {
+     "name": "DueConflictStrip",
+     "sha256": "6f44745d3247328391caa7d3e3fdc98499aa60bd3d3ff88f946227670e18acdb",
+     "chars": 797,
+     "lines": 13
+    },
+    {
+     "name": "StaleStrip",
+     "sha256": "1f141287e1b2930e3af22ca108925bb45814af7655b58f869b29a474b34dcecb",
+     "chars": 759,
+     "lines": 13
+    },
+    {
+     "name": "ResampleFoldStrip",
+     "sha256": "e23325cd8c52bffbde0f440ede7d55cbf4e2895712916a770b9ed7325093fc4a",
+     "chars": 3290,
+     "lines": 60
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
