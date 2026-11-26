@@ -1202,6 +1202,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "0880d896719abff1f62f401caf927f221b3b9eb2",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/LotTimeTable.jsx",
+   "decls": [
+    {
+     "name": "LotTimeTable",
+     "sha256": "671832d72bd918f245bc805c0275fba38dc13d5ce6c91411558b2beb48006ac9",
+     "chars": 10207,
+     "lines": 89
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
