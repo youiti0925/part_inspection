@@ -1230,6 +1230,24 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "b8ca160b1bf17916841a85d5274ea76c0cc27af9",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/MonthlyReportView.jsx",
+   "decls": [
+    {
+     "name": "MonthlyReportView",
+     "sha256": "8f876cc9cf0c68e541135fa1865eadac58c13df8d7820260c69cb2014824ae9c",
+     "chars": 66782,
+     "lines": 885
+    }
+   ],
+   "droppedImports": [
+    "collectQualityRows(./domain/qualitySources.js)",
+    "filterQuality(./domain/qualitySources.js)",
+    "sourceNote(./domain/qualitySources.js)"
+   ]
   }
  ]
 }
