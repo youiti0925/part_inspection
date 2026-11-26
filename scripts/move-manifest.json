@@ -108,6 +108,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "d392ebd07ab194f047b21bd4a36d7323ab44f0f1",
+   "from": "src/App.jsx",
+   "to": "src/domain/localYM.js",
+   "decls": [
+    {
+     "name": "localYM",
+     "sha256": "01e471778e28ba58d527bb54e1d2a262704f1bdf3ef89f2ad55a355c9ca419e6",
+     "chars": 147,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
