@@ -2056,6 +2056,38 @@
     "normalizeCapInput(./opsim/realism.js)",
     "normalizeLeadInput(./opsim/realism.js)"
    ]
+  },
+  {
+   "base": "23561f17cf18a61a6939297c017cace70a4efb68",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/AssumptionCard.jsx",
+   "decls": [
+    {
+     "name": "CardBox",
+     "sha256": "ebef2c687fa840b674f8a7e6faa19c607e42333b81a9bbd8da057224e08d12b8",
+     "chars": 890,
+     "lines": 16
+    },
+    {
+     "name": "PickerRow",
+     "sha256": "ccd195547a32277b62c12b5e574528fabb56e2c12763283ab1a148c0cf708e65",
+     "chars": 358,
+     "lines": 9
+    },
+    {
+     "name": "NoticeBar",
+     "sha256": "c95cb0cf906b9ca5ede1fc00c513598a06e58ef10291f4e79850ca4f5219d3a8",
+     "chars": 584,
+     "lines": 14
+    },
+    {
+     "name": "AssumptionCard",
+     "sha256": "eef159c65efada9fde5cc48269f294258dba998986fcee017e2944ffa7fcecc6",
+     "chars": 14967,
+     "lines": 325
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
