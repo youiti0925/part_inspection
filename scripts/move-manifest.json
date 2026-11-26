@@ -673,6 +673,56 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "1604f8e46dd5651b6c4a1beda2dedf6c69276dba",
+   "from": "src/App.jsx",
+   "to": "src/platform/layoutShared.js",
+   "decls": [
+    {
+     "name": "layoutSubscribers",
+     "sha256": "1ffd7c85995e41429c229d41b6e503b435b2e18da03361b4d450052617c189ef",
+     "chars": 36,
+     "lines": 1
+    },
+    {
+     "name": "layoutModeValue",
+     "sha256": "60e4c439e38d56ef86366738877c111b231681275dfa6cc4e4029ebab866504a",
+     "chars": 27,
+     "lines": 1
+    },
+    {
+     "name": "layoutModeNow",
+     "sha256": "ffa1a3d9f7b683382bb688f3ec729508c0317077428a5feea20d1bc7c753d06b",
+     "chars": 112,
+     "lines": 1
+    },
+    {
+     "name": "setLayoutModeGlobal",
+     "sha256": "ce313de0dbad8dfd6e479a4fc0eb1cf5c6acac055ca86f60f3d8e4877592e9b1",
+     "chars": 154,
+     "lines": 1
+    },
+    {
+     "name": "viewportNow",
+     "sha256": "296aadff7bb3459594e5ba6709f8986009bc1ed4b1e1906526ef43fecc8e6a32",
+     "chars": 149,
+     "lines": 3
+    },
+    {
+     "name": "useLayout",
+     "sha256": "c7cba2252e11c47176baa9f51a8710ea56f07ad198fdb8f8b729987a24c60ecf",
+     "chars": 1024,
+     "lines": 29
+    }
+   ],
+   "droppedImports": [
+    "layoutInfo(./domain/layoutMode.js)",
+    "nextLayoutMode(./domain/layoutMode.js)",
+    "readLayoutMode(./domain/layoutMode.js)",
+    "saveLayoutMode(./domain/layoutMode.js)",
+    "layoutModeLabel(./domain/layoutMode.js)"
+   ]
   }
  ]
 }

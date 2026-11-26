@@ -558,7 +558,6 @@ import { QsDaysPropagateModal } from './QsDaysPropagate.jsx';
 import { planQsDaysChange } from './domain/qsDaysPropagate.js'; // 🧾➡📋 P109
 import { Bar as VizBar, Dots as VizDots } from './opsim/vizKit.jsx'; // 📊 P107 台数の点・進捗の棒
 // 📱 P108 PC/スマホの切替1本(製品と同じ layoutMode.js)。layoutInfo() は { wide, narrow, short } を返す。short(スマホ横)は narrow の仲間
-import { layoutInfo, nextLayoutMode, readLayoutMode, saveLayoutMode, layoutModeLabel } from './domain/layoutMode.js';
 // 📨 P058/P070/P140/P142 ほか: 工程連絡(製品の連絡タブ・送るモーダル・到着予定・プッシュ・ポータル)を写した部品
 import { bindContactHelpers, RENRAKU_PORTAL, ContactPortal, ForegroundPushToast, ContactAlarm, InstallAppButton } from './contact/ContactKit.jsx';
 import { FactoryCalendarPanel } from './calendar/FactoryCalendarPanel.jsx';
@@ -608,6 +607,7 @@ import { formatWorkElapsed, targetSecOfStep } from './domain/workElapsed.js'; //
 import { localYMD, csvCell } from './domain/ymdCsv.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { GEMINI_PROXY_URL, callGeminiViaProxy } from './platform/geminiProxy.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { loadJSZip } from './platform/jszipLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { useLayout } from './platform/layoutShared.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -26226,14 +26226,6 @@ const OrderGroupCard = ({ group, workers, templates, arrivalByLot = {}, onOpen, 
   );
 };
 
-// 📱 P108 見せ方(PC/スマホ)の購読者。製品 App.jsx 1165-1170・1215-1244 の写し
-const layoutSubscribers = new Set();
-let layoutModeValue = null;                       // 最初に使われた時だけ localStorage を読む
-const layoutModeNow = () => (layoutModeValue === null ? (layoutModeValue = readLayoutMode()) : layoutModeValue);
-const setLayoutModeGlobal = (m) => { layoutModeValue = saveLayoutMode(m); layoutSubscribers.forEach(f => { try { f(); } catch { /* 1つ壊れても他は起こす */ } }); };
-const viewportNow = () => {
-  try { return { w: window.innerWidth || 1280, h: window.innerHeight || 800 }; } catch { return { w: 1280, h: 800 }; }
-};
 /**
  * いまの見せ方。戻り値 = layoutInfo() + 操作。
  *   wide   : 広い版(今までのPCの見た目)でよい
@@ -26241,35 +26233,6 @@ const viewportNow = () => {
  *   short  : 縦が足りない(スマホ横 844×390)
  *   cycle(): 自動 → PC → スマホ → 自動
  */
-const useLayout = () => {
-  const [, setTick] = useState(0);
-  const [vp, setVp] = useState(viewportNow);
-  useEffect(() => {
-    const bump = () => setTick(t => t + 1);
-    const onResize = () => setVp(viewportNow());
-    layoutSubscribers.add(bump);
-    window.addEventListener('resize', onResize);
-    window.addEventListener('orientationchange', onResize);
-    onResize();   // 初回描画と実寸がズレる端末(アドレスバーの伸縮)へ念のため
-    return () => {
-      layoutSubscribers.delete(bump);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('orientationchange', onResize);
-    };
-  }, []);
-  const mode = layoutModeNow();
-  const info = layoutInfo(mode, vp.w, vp.h);
-  return {
-    ...info,
-    vw: vp.w, vh: vp.h,
-    // 端末そのものが狭いか(人の指定を無視した素の判定)。
-    // ⚠手で「PC」を選んだせいで閉じ込められた人に、戻る道を出す為だけに使う。
-    deviceNarrow: !layoutInfo('auto', vp.w, vp.h).wide,
-    label: layoutModeLabel(mode, info.layout),
-    cycle: () => setLayoutModeGlobal(nextLayoutMode(layoutModeNow())),
-    setMode: setLayoutModeGlobal,
-  };
-};
 
 
 /**
