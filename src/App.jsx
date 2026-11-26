@@ -593,6 +593,7 @@ import { targetTimeStepKey, getEffectiveTargetTime, toMsAny, isStatTask, getCali
 import { modelGroupsOf } from './domain/modelGroups.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { oaBlinkCls } from './domain/oaBlink.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { findObsPlan, stepObsPlan, findObsPlanModel } from './domain/obsPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { overflowPlan } from './domain/overflowPlan.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -29389,26 +29390,6 @@ const DailyWorkerGantt = ({ lots, workers, workSchedule, factoryCalendar = null 
   );
 };
 
-// 通常勤務(実効直工キャパ)を超える負荷を、残業(のべ時間/人)と土曜出勤(日数)でこなす計画を算出する。
-//   reqH        = その期間に必要な直工時間(h)  (= 予定/実績 totalSec / 3600)
-//   headcount   = 在籍(有効)人数
-//   factor      = 間接込み係数 (実効キャパは名目を factor で割り引く)
-//   maxOtPerDay = 1人1日の最大残業時間(h)
-// 戻り値: over=超過しているか, excessH=超過した直工時間, otClockH=残業のべ実時間(間接込み係数を戻した実拘束時間),
-//        otPerPersonH=1人あたり残業時間, otMaxedClockH=残業を上限まで使ったときののべ実時間, satDays=必要土曜出勤日数
-const overflowPlan = (reqH, headcount, factor, hoursPerWeek, hoursPerDay, daysPerWeek, maxOtPerDay) => {
-  const f = Math.max(1, factor || 1);
-  const regularCapH = headcount * hoursPerWeek / f;
-  if (reqH <= regularCapH + 1e-6) return { over:false, excessH:0, otClockH:0, otPerPersonH:0, otMaxedClockH:0, satDays:0 };
-  const excessH = reqH - regularCapH;
-  const otDirectMaxWeek = headcount * (maxOtPerDay||0) * daysPerWeek / f;
-  const otDirectUsed = Math.min(excessH, otDirectMaxWeek);
-  const otClockH = otDirectUsed * f;
-  const remainingH = excessH - otDirectMaxWeek;
-  let satDays = 0;
-  if (remainingH > 1e-6) { const satCapPerDay = headcount * hoursPerDay / f; satDays = satCapPerDay>0 ? Math.ceil(remainingH / satCapPerDay) : 0; }
-  return { over:true, excessH, otClockH, otPerPersonH: headcount? otClockH/headcount : 0, otMaxedClockH: otDirectMaxWeek*f, satDays };
-};
 
 // === 作業者ロスター(日次の在席) — 統合管理アプリ「人」ビューの土台。capの作業者数を実在席で出す ===
 // settings.workerRoster[YYYY-MM-DD][作業者名] = 'off'(休み) | 'other'(他工場)。既定(エントリ無し)=出勤。
