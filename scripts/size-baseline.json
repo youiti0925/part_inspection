@@ -309,6 +309,10 @@
   "src/features/history/HistoryView.jsx": {
    "chars": 29921,
    "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/lots/DailySummaryModal.jsx": {
+   "chars": 22740,
+   "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
   }
  },
  "files": {

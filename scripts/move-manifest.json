@@ -890,6 +890,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "05c3179beee90e2727c786bbe9c6037aebc5c567",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/DailySummaryModal.jsx",
+   "decls": [
+    {
+     "name": "DailySummaryModal",
+     "sha256": "a62a943c52b1e7d9ae2b449453215672eb37a1d4e7587dd2891f15bf4af5363e",
+     "chars": 21866,
+     "lines": 312
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
