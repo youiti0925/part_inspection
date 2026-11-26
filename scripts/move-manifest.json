@@ -1216,6 +1216,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "7442461557d743f77447d0bd07572f9503677570",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ManagerDashboard.jsx",
+   "decls": [
+    {
+     "name": "ManagerDashboard",
+     "sha256": "5fb31243504c802c507ab357c53669298d78ddf175da417fdbe12e21eebbb198",
+     "chars": 8614,
+     "lines": 106
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
