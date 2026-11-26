@@ -254,6 +254,8 @@ const FS_API = { collection, doc, onSnapshot, setDoc, deleteDoc, getDocs, getDoc
 // ============================================================================
 /** 🧮 P-L2: 日が変わって作り直す直前の(前の日の)画面の帳面。締まった日の送り直しに「今までの数え方の値」として添える(比べる為・覚えるだけ)。 */
 let _oldPrevTally = null;
+/** 外(App)から前の日の帳面を覚えさせる口(外から _oldPrevTally を直に書かない=窓口の中だけが書く)。 */
+const rememberOldPrevTally = (t) => { _oldPrevTally = t; };
 /** 画面の帳面の day(枠が戻る日 = quotaDayKeyOf・UTC の日付)を、推定の帳面の key(米国西部の今日 = quotaWindowKey)へ直す。
  *  枠が戻るのは米国西部の0時 = UTC では同じ暦の日の 07:00/08:00 なので、枠が戻る日の1日前が米国西部の「その日」。 */
 const tallyDayToWindowKey = (day) => {
@@ -277,6 +279,10 @@ const EST = {
   offlineSince: null, lastBillAt: 0, subs: new Set(), onPrev: null, lastLog: null,
   tallyNow: null,   // 画面の帳面(readTallyRef)を覗く口。App が付ける(読むだけ)
 };
+/** 日が締まった時に呼ぶ先を置く・自分の物なら外す・画面の帳面を覗く口を置く(外から EST の中を直に書かない=窓口の中だけが EST を書く)。 */
+const estSetOnPrev = (fn) => { EST.onPrev = fn; };
+const estClearOnPrev = (fn) => { if (EST.onPrev === fn) EST.onPrev = null; };
+const estSetTallyNow = (fn) => { EST.tallyNow = fn; };
 const estStart = () => {
   if (EST.started) return;
   EST.started = true;
@@ -23202,7 +23208,7 @@ const INITIAL_READ_TALLY = (() => {
     const t = raw ? JSON.parse(raw) : null;
     if (t && t.day === day && typeof t.total === 'number') return t;
     // 🧮 P-L2: 前の日の帳面は画面では捨てる(今までどおり)。締まった日の送り直しに添える為だけに覚えておく。
-    if (t && typeof t.day === 'string' && typeof t.total === 'number') _oldPrevTally = t;
+    if (t && typeof t.day === 'string' && typeof t.total === 'number') rememberOldPrevTally(t);
   } catch { /* シークレットモード等で読めなくても本業は止めない */ }
   return emptyTally(day);
 })();
@@ -23297,7 +23303,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
      if (add <= 0 && !opts.attach) return;
      const dayNow = quotaDayKeyOf(Date.now());
      // 🧮 P-L2: 日が変わって作り直す直前の帳面を覚える(締まった日の送り直しに添える為だけ。画面の帳面の動きは同じ)
-     { const cur = readTallyRef.current; if (cur && cur.day !== dayNow && typeof cur.day === 'string') _oldPrevTally = cur; }
+     { const cur = readTallyRef.current; if (cur && cur.day !== dayNow && typeof cur.day === 'string') rememberOldPrevTally(cur); }
      readTallyRef.current = tallyAdd(readTallyRef.current, dayNow, col, add, { ...opts, at: opts.at ?? Date.now() });
      readTallyDirtyRef.current = true;
    }, []);
@@ -23358,7 +23364,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
     const schedulePrevUsage = (ms) => { if (prevTimer || dead) return; prevTimer = setTimeout(sendPrevUsage, ms); };
     // 開いたまま日が変わった時(帳面が締まった時)も送る。端末ごとに待ちをずらす。
     const onPrevClosed = () => schedulePrevUsage(30000 + Math.floor(Math.random() * 60000));
-    EST.onPrev = onPrevClosed;
+    estSetOnPrev(onPrevClosed);
     const timer = setTimeout(() => {
       if (dead) return;
       schedulePrevUsage(15000);   // 🧮 前に締まって まだ送れていない日があれば(写しの15秒後)
@@ -23390,11 +23396,11 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
     return () => {
       dead = true; clearTimeout(timer);
       if (prevTimer) { clearTimeout(prevTimer); prevTimer = null; }
-      if (EST.onPrev === onPrevClosed) EST.onPrev = null;
+      estClearOnPrev(onPrevClosed);
     };
   }, [user, db]);
   // 🧮 P-L2: 推定の帳面が日を締めた時に、同じ日の画面の帳面(今までの数え方)を覗けるようにする(読むだけ・画面は変えない)
-  useEffect(() => { EST.tallyNow = () => readTallyRef.current; return () => { EST.tallyNow = null; }; }, []);
+  useEffect(() => { estSetTallyNow(() => readTallyRef.current); return () => { estSetTallyNow(null); }; }, []);
 
   // 🚨 枠切れ(429)。**自動で何度も読みに行かない**(枠を更に食う)。人が押すまで止めたままにする。
    const [quotaBlock, setQuotaBlock] = useState(null); // { at, until, cols: string[] }
