@@ -550,6 +550,26 @@
    "droppedImports": [
     "parseDueParts(./domain/dueParts.js)"
    ]
+  },
+  {
+   "base": "8f9ef736d689a78e55fe501fa461eef8a51d917b",
+   "from": "src/App.jsx",
+   "to": "src/domain/groupOfModel.js",
+   "decls": [
+    {
+     "name": "groupOfModel",
+     "sha256": "f3a9fbe5980c09ece0e72140751984251482d453789869a1b71b1849d72a082f",
+     "chars": 138,
+     "lines": 1
+    },
+    {
+     "name": "sameGroupModels",
+     "sha256": "29d19e8af81a79da919bcfa69035c7f0ea5ba8a0310efd442b9a44ffb29be21c",
+     "chars": 158,
+     "lines": 4
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

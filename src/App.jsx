@@ -602,6 +602,7 @@ import { INITIAL_MAP_ZONES, DEFAULT_DEFECT_PROCESS_OPTIONS, DEFAULT_COMPLAINT_OP
 import { DEFAULT_WORK_SCHEDULE, timeStrToMinutes, computeWorkHours } from './domain/workHours.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { achieveRowsOf } from './domain/achieveRows.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { fmtDue } from './domain/dueFormat.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { sameGroupModels } from './domain/groupOfModel.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -3267,12 +3268,6 @@ const computeWorkerTimes = (lots, workerId, workerName = '') => {
 //     sampleLotCount, hasEnoughData
 //   }
 
-const groupOfModel = (model, settings) => modelGroupsOf(settings).find(g => Array.isArray(g?.models) && g.models.includes(model)) || null;
-// 同グループの全品目コード(自分含む)。未所属なら [model] のみ。
-const sameGroupModels = (model, settings) => {
-  const g = groupOfModel(model, settings);
-  return (g && g.models && g.models.length) ? g.models : [model];
-};
 
 const analyzeWorkOrder = (steps = [], completedLots = [], opts = {}) => {
   // 共通判定(workExecution.js・製品と同じ)。作業画面の開始の見張りと同じ物で数える(最適順・厳密モードと食い違わない)
