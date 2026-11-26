@@ -180,6 +180,34 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "cc805d960dd2f57fac1aae8243ff8d0d554df8ee",
+   "from": "src/App.jsx",
+   "to": "src/domain/measurementCalc.js",
+   "decls": [
+    {
+     "name": "calculateSingleResult",
+     "sha256": "1a624644817c8661233b56474ed01be364a27bad24d9e4110b4e9d9af8732438",
+     "chars": 2171,
+     "lines": 50
+    },
+    {
+     "name": "collectCrossStepValues",
+     "sha256": "45554fdedb026f3eb5b2fa0ce0dc7a64a3eac069e9b861ec1474ca93b2746e9c",
+     "chars": 1089,
+     "lines": 28
+    },
+    {
+     "name": "calculateMeasurementResults",
+     "sha256": "7c275d05e61706ccf09b0a7015c3e5a5fb02e451ff55cd0734099f034573ffec",
+     "chars": 1976,
+     "lines": 50
+    }
+   ],
+   "droppedImports": [
+    "groupKeyFor(./measurement-utils)"
+   ]
   }
  ]
 }
