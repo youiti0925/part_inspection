@@ -2162,6 +2162,20 @@
    "droppedImports": [
     "requestGeminiFramesDraft(./platform/geminiFramesDraft.js)"
    ]
+  },
+  {
+   "base": "c58318f08db07c7201319818b751ead7fe26148f",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AuditBackupPanel.jsx",
+   "decls": [
+    {
+     "name": "AuditBackupPanel",
+     "sha256": "6ab2d8b0ef2affc40670a2a66e777cde102d293a64d1575552ac5b6d3edf9d17",
+     "chars": 21537,
+     "lines": 285
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
