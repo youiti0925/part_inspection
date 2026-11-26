@@ -772,6 +772,20 @@
     "isAutoStepShared(./domain/workExecution.js)",
     "buildStepMasterIndex(./domain/workExecution.js)"
    ]
+  },
+  {
+   "base": "fcae34bfadf0c1272b5fc1c865335854f38399b0",
+   "from": "src/App.jsx",
+   "to": "src/platform/workerTrainee.js",
+   "decls": [
+    {
+     "name": "toggleWorkerTrainee",
+     "sha256": "f169932fd2ea0e05f05bdb380d92a8228f74d1c2749fcd7d56ce10f7c2ecc16b",
+     "chars": 775,
+     "lines": 13
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

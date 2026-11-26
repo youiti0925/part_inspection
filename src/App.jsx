@@ -609,6 +609,7 @@ import { loadJSZip } from './platform/jszipLoader.js'; // 🚚 移動だけ(gen-
 import { useLayout } from './platform/layoutShared.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { LotCardDisplayContext, WorkScheduleContext } from './platform/lotContexts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { STEP_MASTER_INDEX, refreshStepMasterIndex, isAutoStep } from './platform/stepMasterIndex.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { toggleWorkerTrainee } from './platform/workerTrainee.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -24573,24 +24574,6 @@ const TemplateListSection = ({ templates, lots = [], settings, setEditingTemplat
   );
 };
 
- // 🎓 教育中フラグの入切 (2026-08-08)。
- //   ⚠これは「人の判断」なので端末ローカルに置かない。workers doc(共有)に書くことで
- //     どの端末から見ても同じ札が出て、その人の記録が「ものさし」から外れる。
- //   ⚠卒業は trainee キーを消すのではなく **false を書く**。
- //     merge:true では「送らなかったキー」が残るため、消すやり方だと次の同期で教育中に戻る。
- const toggleWorkerTrainee = (w, { saveData, byName = '', onGraduated = null } = {}) => {
-   if (!w || !saveData) return;
-   const now = Date.now();
-   if (w.trainee === true) {
-     if (!window.confirm(`「${w.name}」さんを🎓教育中から卒業させます。\n\n・これから記録する作業時間は、みんなと同じ「ものさし」(標準時間・スキル比較・改善効果)に入ります。\n・今までの🎓が付いた記録はそのまま残ります(過去の集計は変わりません)。\n\nよろしいですか？`)) return;
-     saveData('workers', w.id, { trainee: false, graduatedAt: now, graduatedBy: byName || '' });
-     // 🏅卒業の瞬間だけサインオフ(横で見た先輩+ロットを1タップで残す)を開く。教育中にする側では呼ばない
-     if (onGraduated) onGraduated(w);
-   } else {
-     if (!window.confirm(`「${w.name}」さんを🎓教育中にします。\n\nこれから記録する作業時間は「ものさし」から外れます。\n(実際にかかった人件費・必要人数・月次レポートには今までどおり入ります)\n\nよろしいですか？`)) return;
-     saveData('workers', w.id, { trainee: true, traineeSince: now });
-   }
- };
 
 // ⚠⚠ 2026-08-05 クラッシュ修正: 「厳密モード 一元管理を開く」ボタンは
 //   TemplateListSection ではなく **この TemplatesView の中**にある(下の方の設定パネル群)。
