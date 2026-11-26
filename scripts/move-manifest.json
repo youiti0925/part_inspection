@@ -80,6 +80,20 @@
    "droppedImports": [
     "bucketOfDue(./domain/dueDefense.js)"
    ]
+  },
+  {
+   "base": "7a49872277c9f608de538b6cae9993457a4853c0",
+   "from": "src/App.jsx",
+   "to": "src/domain/formatTime.js",
+   "decls": [
+    {
+     "name": "formatTime",
+     "sha256": "190c1709285adb14d4f58cbd1b729f195fae29bfa990e7bde30d52ab36cdf59b",
+     "chars": 436,
+     "lines": 10
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

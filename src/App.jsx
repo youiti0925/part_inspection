@@ -586,6 +586,7 @@ import { NOTICE_COL, noticeConfigOf } from './domain/appNotices.js';
 import { loadExcelJS } from './platform/excelJsLoader.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { parseDueParts, dueMsOf } from './domain/dueParts.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { todayStartMsNow, dueVizOf } from './domain/dueViz.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { formatTime } from './domain/formatTime.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -1049,16 +1050,6 @@ const generateId = () => {
     }
   } catch {}
   return Math.random().toString(36).slice(2, 11) + Math.random().toString(36).slice(2, 5);
-};
-const formatTime = (sec) => {
-  // NaN/undefined/null/負数 を安全にハンドル (旧データ修復時の表示崩れ防止)
-  const n = Number(sec);
-  if (!Number.isFinite(n) || n < 0) return '0:00';
-  const h = Math.floor(n / 3600);
-  const m = Math.floor((n % 3600) / 60);
-  const s = Math.floor(n % 60);
-  if (h > 0) return `${h}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
-  return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
 };
 const toDatetimeLocal = (timestamp) => {
   const d = new Date(timestamp);
