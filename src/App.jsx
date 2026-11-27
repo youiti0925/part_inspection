@@ -397,6 +397,7 @@ import { AuditBackupPanel } from './features/analytics/AuditBackupPanel.jsx'; //
 import { xlsxRefToRC_pl, readXlsxGridWithJSZip_pl } from './platform/xlsxGrid.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { KpiDetailView } from './features/analytics/KpiDetailView.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { ProcessInsightsTab } from './features/analytics/ProcessInsightsTab.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { improvementCapOk } from './features/analytics/improvementCap.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -13488,20 +13489,6 @@ const PDCA_COLS = ['計画', '実施中', '効果測定中', '完了'];
 
 
 
-// 改善PDCA パネル: 重点工程→カルテ化、カンバンボード(計画/実施中/効果測定中/完了)、検索
-// 🚦 P148 進行中の改善カルテの上限(製品 GOAL_ENGINE_DEFAULTS.maxActive=3 と同じ既定)。
-//   既定: 部品では止めずに確かめるだけ(上限以上なら「それでも作るか」を聞く)。値は settings.improvementMaxActive(無ければ3)。
-const IMPROVEMENT_ACTIVE_STATUSES = ['plan', 'doing', 'measuring'];
-const improvementCapOk = (improvements, settings) => {
-  const active = (improvements || []).filter(c => c && IMPROVEMENT_ACTIVE_STATUSES.includes(c.status)).length;
-  const raw = Number(settings && settings.improvementMaxActive);
-  const maxActive = Number.isFinite(raw) && raw >= 1 ? Math.floor(raw) : 3;
-  if (active < maxActive) return true;
-  return window.confirm(`進行中のカルテが ${active}件 で上限(${maxActive}件)です。
-新しく始めるより、止まっているカルテを先に進めるか閉じるのがおすすめです。
-
-それでも新しいカルテを作りますか？`);
-};
 const ImprovementCardsPanel = ({ improvements = [], lots = [], settings = {}, saveData, deleteData, customTargetTimes = {}, modelGroups = [], currentUserName = '', templates = [] }) => {
   const [openId, setOpenId] = useState(null);
   const [detailRow, setDetailRow] = useState(null);

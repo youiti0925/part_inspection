@@ -2236,6 +2236,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "49075523041cdac8b1ea2648094de2a342a7cc94",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/improvementCap.js",
+   "decls": [
+    {
+     "name": "IMPROVEMENT_ACTIVE_STATUSES",
+     "sha256": "2503743e0b7736280dd6c3f634ac197adb80e90d3fb3fc56b1a1d50cc8eee356",
+     "chars": 67,
+     "lines": 1
+    },
+    {
+     "name": "improvementCapOk",
+     "sha256": "cf54fda5cba59c6263c2b3a0ba7310b2b95ae2e0a5d747ffb1a170fd3d86f2e1",
+     "chars": 475,
+     "lines": 10
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
