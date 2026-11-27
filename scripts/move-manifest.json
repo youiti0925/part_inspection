@@ -2256,6 +2256,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "92bc4433a2373b953d7a0fc0270eb09ff77db9fb",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/EmptyDataHint.jsx",
+   "decls": [
+    {
+     "name": "EmptyDataHint",
+     "sha256": "632ccc676d57a0f68f7d1fc657df8048451903849c3a76c4d94ce85f84c96199",
+     "chars": 1530,
+     "lines": 27
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
