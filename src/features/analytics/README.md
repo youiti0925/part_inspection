@@ -6,6 +6,4 @@
 - 読んでよい相手: `src/ui`・`src/platform`・`src/domain`・`src` 直下の部品・npm(react・lucide-react)。本体 App と他の機能フォルダは読まない(許す組は `scripts/verify-import-direction.mjs` の表だけ)
 - 確かめ方: `npm test`・`node scripts/verify-move-proof.mjs --only <ファイル>`・エミュレータの画面比べ(`docs/画面比べの台_部品.md`)
 - 移した段: 段7(17 コミット・51 宣言)・段8(weeklyBrief)。本文は gen-move-decls の移動だけ(1 文字も変えていない・証明は scripts/move-manifest.json と verify-move-proof)
-- **まだ App.jsx に残る物(止めた理由)**:
-  - `AnalysisView`(2,363 行・16.6 万字・1 宣言)と `AuditBackupPanel`(285 行・2.2 万字)=1 宣言で 2 万字を超える物を `scripts/size-baseline.json` の `bigChars` に足す必要がある。台帳へ足す操作は自動の安全装置に止められたので、清水さんの判断待ちで止めた(コードは変えていない)
-  - `ImprovementCardsPanel`(→`improvementCapOk`=部品だけの小さな判定)・`ProcessAnalysisView`(→`improvementCapOk`・`EmptyDataHint`)・`ProcessInsightsTab`(→`calculateStats`=製品は別の書き方で `domain/achieveStd.js` に居る=移動でなく書き直し)・`KpiDetailView`(→`readXlsxGridWithJSZip_pl`=製品は別名 `_pi` で App.jsx に残している)。どれも製品に同じ名前の置き場が無い=置き先を考え直さない決めで止めた
+- 段12(11-27・清水さん本人が「移す」と回答): `KpiDetailView.jsx`・`ProcessInsightsTab.jsx`(calculateStats・TargetTimeHistoryPanel を同居)・`analyticsBits.jsx`(improvementCapOk・EmptyDataHint=2画面が共有)・`ImprovementCardsPanel.jsx`(PDCA_COLS 同居)・`ProcessAnalysisView.jsx`(RawFixModal 同居)・`AnalysisView.jsx`(丸ごと・GOAL_KIT 同居)。分析の画面群はここに集めた。`AuditBackupPanel.jsx` も同じ。`AnalysisView.jsx` と `ProcessInsightsTab.jsx` などは 2 万字を超える=大きさの台帳 `bigChars` に載せる必要がある(本筋が更新)
