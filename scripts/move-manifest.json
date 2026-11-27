@@ -2210,6 +2210,32 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "1a3c7a9734613e3ec21430bd697595f756bbd84f",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ProcessInsightsTab.jsx",
+   "decls": [
+    {
+     "name": "calculateStats",
+     "sha256": "febc86452aac548da268efcc974c8f468ed6fd7c55e9ea3b70a33d1e6ee16ef3",
+     "chars": 1150,
+     "lines": 25
+    },
+    {
+     "name": "TargetTimeHistoryPanel",
+     "sha256": "a66fce37cd3eec5d913c9b703e9366ef585c55273bd2ffef10472dbb43323501",
+     "chars": 3427,
+     "lines": 39
+    },
+    {
+     "name": "ProcessInsightsTab",
+     "sha256": "92b59f88dc1bc2253dcd79c7c89ff8f27779bebedcf8a8b8016688f82dca00bc",
+     "chars": 51491,
+     "lines": 741
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
