@@ -2294,6 +2294,40 @@
     "improvementScoreboard(./features/analytics/profitRanking.js)",
     "enumerateModelSteps(./features/analytics/profitRanking.js)"
    ]
+  },
+  {
+   "base": "5aa38a5d5a0c46e2699757e3ae69e9bd01d3cacd",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ProcessAnalysisView.jsx",
+   "decls": [
+    {
+     "name": "RawFixModal",
+     "sha256": "0791b8b960af8dfef44ea42c519f0253f217c20c7efa34ba02baa4eb242aba0d",
+     "chars": 2120,
+     "lines": 26
+    },
+    {
+     "name": "ProcessAnalysisView",
+     "sha256": "eabcd1a5beae3d765cfc39296563fb6c23cc485855f26c90cbc3e1fb0baa634b",
+     "chars": 34421,
+     "lines": 379
+    }
+   ],
+   "droppedImports": [
+    "medianOf(./domain/pdcaFormat.js)",
+    "pdcaFmtDate(./domain/pdcaFormat.js)",
+    "stepBreakdown(./features/analytics/processAnalysisCalc.js)",
+    "obsElementStats(./features/analytics/processAnalysisCalc.js)",
+    "processRawSamples(./features/analytics/processAnalysisCalc.js)",
+    "makeImprovementCard(./features/analytics/processAnalysisCalc.js)",
+    "svgPareto(./features/analytics/svgCharts.js)",
+    "svgStrip(./features/analytics/svgCharts.js)",
+    "svgTrend(./features/analytics/svgCharts.js)",
+    "svgBars(./features/analytics/svgCharts.js)",
+    "svgElement(./features/analytics/svgCharts.js)",
+    "svgToPng(./features/analytics/svgCharts.js)",
+    "improvementCapOk(./features/analytics/improvementCap.js)"
+   ]
   }
  ]
 }
