@@ -1,18 +1,19 @@
 {
  "_これは何": "src の各ファイルの行数の台帳(増えたら赤)。下げる時だけ --update。上げる更新には --reason \"20字以上\" が要り、_履歴に残る。",
- "_更新日": "2026-11-26",
+ "_更新日": "2026-11-27",
  "_履歴": [
   "2026-11-26 size 部品の分割の骨組み(段2): 1101f11 の今の値で台帳を新しく作る(600行超 40 本・2万字超 73 本を凍結)",
-  "2026-11-26 size 11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる"
+  "2026-11-26 size 11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる",
+  "2026-11-27 size 11-27 清水さん本人の許可(大きい画面は割らず丸ごと移す): 分析画面 AnalysisView とその依存を features/analytics へ移した分"
  ],
  "summary": {
-  "count": 494,
-  "over600": 43,
-  "max": 27108
+  "count": 502,
+  "over600": 45,
+  "max": 22550
  },
  "bigChars": {
   "src/App.jsx": {
-   "chars": 1742004,
+   "chars": 1403482,
    "reason": "本体。分割(段4〜9)で減らす物・凍結"
   },
   "src/AppFeedback.jsx": {
@@ -227,6 +228,10 @@
    "chars": 21132,
    "reason": "分割前から在る大きい物・11-26 に凍結(割らない)"
   },
+  "src/features/analytics/AnalysisView.jsx": {
+   "chars": 170359,
+   "reason": "11-27 清水さん本人の許可(大きい画面は割らず丸ごと移す): 分析画面 AnalysisView とその依存を features/analytics へ移した分"
+  },
   "src/features/analytics/AuditBackupPanel.jsx": {
    "chars": 22603,
    "reason": "11-27 清水さん本人の許可: SAP の機能(並べ替え・残業持ち越し)で増えた分と、丸ごと移した AuditBackupPanel を台帳に載せる"
@@ -243,9 +248,25 @@
    "chars": 21184,
    "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
   },
+  "src/features/analytics/ImprovementCardsPanel.jsx": {
+   "chars": 50170,
+   "reason": "11-27 清水さん本人の許可(大きい画面は割らず丸ごと移す): 分析画面 AnalysisView とその依存を features/analytics へ移した分"
+  },
+  "src/features/analytics/KpiDetailView.jsx": {
+   "chars": 24859,
+   "reason": "11-27 清水さん本人の許可(大きい画面は割らず丸ごと移す): 分析画面 AnalysisView とその依存を features/analytics へ移した分"
+  },
   "src/features/analytics/MonthlyReportView.jsx": {
    "chars": 68776,
    "reason": "部品 段4〜7 の移動で App.jsx から出る1つの宣言(本文を変えない移動では割れない・割るのは別票)"
+  },
+  "src/features/analytics/ProcessAnalysisView.jsx": {
+   "chars": 38213,
+   "reason": "11-27 清水さん本人の許可(大きい画面は割らず丸ごと移す): 分析画面 AnalysisView とその依存を features/analytics へ移した分"
+  },
+  "src/features/analytics/ProcessInsightsTab.jsx": {
+   "chars": 57124,
+   "reason": "11-27 清水さん本人の許可(大きい画面は割らず丸ごと移す): 分析画面 AnalysisView とその依存を features/analytics へ移した分"
   },
   "src/features/history/HistoryView.jsx": {
    "chars": 29921,
@@ -353,7 +374,7 @@
   }
  },
  "files": {
-  "src/App.jsx": 27108,
+  "src/App.jsx": 22550,
   "src/AppFeedback.jsx": 369,
   "src/AppNotice.jsx": 485,
   "src/ArrivalCheck.jsx": 165,
@@ -674,17 +695,24 @@
   "src/features/analytics/AIDeepAnalysisSection.jsx": 186,
   "src/features/analytics/AchievementRateView.jsx": 206,
   "src/features/analytics/AdminLiveAlerts.jsx": 132,
+  "src/features/analytics/AnalysisView.jsx": 2416,
   "src/features/analytics/AuditBackupPanel.jsx": 302,
   "src/features/analytics/DataExportCenter.jsx": 269,
+  "src/features/analytics/EmptyDataHint.jsx": 44,
   "src/features/analytics/GrowthView.jsx": 383,
   "src/features/analytics/ImprovementCardModal.jsx": 267,
+  "src/features/analytics/ImprovementCardsPanel.jsx": 594,
+  "src/features/analytics/KpiDetailView.jsx": 305,
   "src/features/analytics/LotTimeTable.jsx": 107,
   "src/features/analytics/ManagerDashboard.jsx": 124,
   "src/features/analytics/MonthlyReportView.jsx": 915,
   "src/features/analytics/ObservationPlanEditor.jsx": 132,
+  "src/features/analytics/ProcessAnalysisView.jsx": 431,
+  "src/features/analytics/ProcessInsightsTab.jsx": 824,
   "src/features/analytics/ProfitDetailModal.jsx": 101,
   "src/features/analytics/analysisGroups.js": 46,
   "src/features/analytics/goalCalc.js": 154,
+  "src/features/analytics/improvementCap.js": 26,
   "src/features/analytics/pdcaParts.jsx": 100,
   "src/features/analytics/processAnalysisCalc.js": 126,
   "src/features/analytics/profitRanking.js": 241,
@@ -821,6 +849,7 @@
   "src/platform/stepMasterIndex.js": 20,
   "src/platform/storageUpload.js": 62,
   "src/platform/workerTrainee.js": 29,
+  "src/platform/xlsxGrid.js": 87,
   "src/polyfills.js": 48,
   "src/push.js": 103,
   "src/reloadGate.js": 41,
