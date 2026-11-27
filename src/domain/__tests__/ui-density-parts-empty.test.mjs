@@ -59,7 +59,7 @@ const FOLDED_SENTENCES = [
   ' (速い順)。期間は上部のフィルタで変更可能。',
 ];
 
-const hintDef = () => sliceBetween('const EmptyDataHint = ({ text }) => (', 'export { improvementCapOk, EmptyDataHint };', '空の案内の絵'); // 🚚 部品 段12: EmptyDataHint が analyticsBits.jsx へ移ったので終わりの目印はその末尾(読む先だけ)
+const hintDef = () => sliceBetween('const EmptyDataHint = ({ text }) => (', 'export { EmptyDataHint };', '空の案内の絵'); // 🚚 部品 段12: EmptyDataHint が EmptyDataHint.jsx へ移ったので終わりの目印はその末尾(読む先だけ)
 const metrics = () => sliceBetween('<details data-fold="worker-eval-metrics"', '</details>', '評価指標の定義');
 const shokan = () => sliceBetween('<div data-tight="shokan"', '</div>', '所感');
 
