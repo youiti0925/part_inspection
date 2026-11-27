@@ -2270,6 +2270,30 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "84081b74bb11bf78a4e07e48e35f45f87a64ff0e",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ImprovementCardsPanel.jsx",
+   "decls": [
+    {
+     "name": "PDCA_COLS",
+     "sha256": "aa5fff06ef922a3b84187c67577aaac4a132b563ff3b749df2f0befb2318b776",
+     "chars": 47,
+     "lines": 1
+    },
+    {
+     "name": "ImprovementCardsPanel",
+     "sha256": "b33642e82c82f13dc89534a66cfb5d86129db222b353e9e3f4a9630ebc5daaac",
+     "chars": 48743,
+     "lines": 569
+    }
+   ],
+   "droppedImports": [
+    "computeVerdict(./domain/goal/verdictEngine.js)",
+    "improvementScoreboard(./features/analytics/profitRanking.js)",
+    "enumerateModelSteps(./features/analytics/profitRanking.js)"
+   ]
   }
  ]
 }
