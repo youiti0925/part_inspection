@@ -2196,6 +2196,20 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "31f58a141908bb6fbe00b244405f6915b6e19c8b",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/KpiDetailView.jsx",
+   "decls": [
+    {
+     "name": "KpiDetailView",
+     "sha256": "5a82073c3d33f9760c53116d0d4dbf4e53722de0037f8a208f68db8b3dcac393",
+     "chars": 23837,
+     "lines": 286
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }
