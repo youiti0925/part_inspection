@@ -2328,6 +2328,38 @@
     "svgToPng(./features/analytics/svgCharts.js)",
     "improvementCapOk(./features/analytics/improvementCap.js)"
    ]
+  },
+  {
+   "base": "c1fbfe2b615e6193e7f2171fcbd435b2e7df5a77",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AnalysisView.jsx",
+   "decls": [
+    {
+     "name": "GOAL_KIT",
+     "sha256": "4251aeb8c328616bd14eb7238d65cf5ad59f4b05543e2f101d720b5a692d7a6c",
+     "chars": 153,
+     "lines": 1
+    },
+    {
+     "name": "AnalysisView",
+     "sha256": "19156b87c11893df4d091778fec2235781d58f9263990233710a548679034eb1",
+     "chars": 166642,
+     "lines": 2363
+    }
+   ],
+   "droppedImports": [
+    "intDeletePatch(./domain/interruptionLog.js)",
+    "taskTimeQualityOf(./domain/taskTimeQuality.js)",
+    "hasUsableInterval(./domain/taskTimeQuality.js)",
+    "localYM(./domain/localYM.js)",
+    "isStatTask(./domain/measureWindow.js)",
+    "measureWindow(./domain/measureWindow.js)",
+    "modelGroupsOf(./domain/modelGroups.js)",
+    "pdcaFmtSec(./domain/pdcaFormat.js)",
+    "profitRanking(./features/analytics/profitRanking.js)",
+    "crossStepRanking(./features/analytics/profitRanking.js)",
+    "enumerateModelTplSteps(./features/analytics/profitRanking.js)"
+   ]
   }
  ]
 }
