@@ -53,13 +53,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段12: 移した先の字も足して読む(読む先だけ・期待は不変)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..', '..');
 const APP = path.join(ROOT, 'src', 'App.jsx');
 const WATCHDOG = path.join(ROOT, 'scripts', 'verify-metrics-popup.mjs');
 
-const app = codeOf(APP);
+const app = codeOfPlus(APP);
 const watchdog = fs.existsSync(WATCHDOG) ? fs.readFileSync(WATCHDOG, 'utf8') : '';
 
 // 範囲を先に切る(同名の物を拾わない為)。
