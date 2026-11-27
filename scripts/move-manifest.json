@@ -2176,6 +2176,26 @@
     }
    ],
    "droppedImports": []
+  },
+  {
+   "base": "7d33ba8fc493dc46f8893ffdd4295cda913d15c6",
+   "from": "src/App.jsx",
+   "to": "src/platform/xlsxGrid.js",
+   "decls": [
+    {
+     "name": "xlsxRefToRC_pl",
+     "sha256": "273c197cd71e4df959317c56f0af442280eb656f7c0d9853087c65f9881314ef",
+     "chars": 228,
+     "lines": 7
+    },
+    {
+     "name": "readXlsxGridWithJSZip_pl",
+     "sha256": "4e48033b00b64ddee0bd7aa7c9e9b9df5d934d67c4115943ac13632e6ebaa098",
+     "chars": 3024,
+     "lines": 64
+    }
+   ],
+   "droppedImports": []
   }
  ]
 }

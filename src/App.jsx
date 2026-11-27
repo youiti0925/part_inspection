@@ -394,6 +394,7 @@ import { ItemMasterPanel } from './features/settings/ItemMasterPanel.jsx'; // �
 import { ShiftHandoverModal } from './features/progress/ShiftHandoverModal.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { VideoToPhotosModal } from './features/video/VideoToPhotosModal.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 import { AuditBackupPanel } from './features/analytics/AuditBackupPanel.jsx'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
+import { xlsxRefToRC_pl, readXlsxGridWithJSZip_pl } from './platform/xlsxGrid.js'; // 🚚 移動だけ(gen-move-decls・本文は1文字も変えていない・証明は verify-move-proof)
 
 // --- 一度だけ実行: 管理者未承認の厳密モード(localStorageの古い残骸)を全消去して既定OFFに戻す ---
 // 厳密モードは「厳密モード一元管理(settings.strictModeRules)」での承認のみを正とする方針。
@@ -411,80 +412,6 @@ try {
 
 
 
-// ===== ExcelJS が読めない xlsx (Google スプレッドシート由来など) のフォールバック (製品から移植) =====
-// 列参照 "B3" → { col:2, row:3 }
-const xlsxRefToRC_pl = (ref) => {
-  const m = /^([A-Z]+)(\d+)$/.exec(ref || '');
-  if (!m) return null;
-  let c = 0;
-  for (const ch of m[1]) c = c * 26 + (ch.charCodeAt(0) - 64);
-  return { col: c, row: parseInt(m[2], 10) };
-};
-// JSZip + DOMParser で xlsx を直接読み、指定シート(無ければ先頭)を「1始まり行×1始まり列」の文字列グリッドにする。
-const readXlsxGridWithJSZip_pl = async (buf, preferredSheetName) => {
-  const JSZip = await loadJSZip();
-  const zip = await JSZip.loadAsync(buf);
-  const readXml = async (p) => { const f = zip.file(p); return f ? await f.async('string') : null; };
-  const parser = new DOMParser();
-  const RELNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-  const shared = [];
-  const sstXml = await readXml('xl/sharedStrings.xml');
-  if (sstXml) {
-    const sdoc = parser.parseFromString(sstXml, 'application/xml');
-    sdoc.querySelectorAll('si').forEach(si => {
-      let text = '';
-      si.querySelectorAll('t').forEach(t => { text += t.textContent || ''; });
-      shared.push(text);
-    });
-  }
-  const wbXml = await readXml('xl/workbook.xml');
-  if (!wbXml) throw new Error('workbook.xml が見つかりません');
-  const wdoc = parser.parseFromString(wbXml, 'application/xml');
-  const relsXml = await readXml('xl/_rels/workbook.xml.rels');
-  const relMap = {};
-  if (relsXml) {
-    const rdoc = parser.parseFromString(relsXml, 'application/xml');
-    rdoc.querySelectorAll('Relationship').forEach(r => { relMap[r.getAttribute('Id')] = r.getAttribute('Target'); });
-  }
-  const sheetEls = [...wdoc.getElementsByTagName('sheet')];
-  const ridOf = (el) => el.getAttributeNS(RELNS, 'id') || el.getAttribute('r:id') || el.getAttribute('id');
-  let chosen = (preferredSheetName && sheetEls.find(s => s.getAttribute('name') === preferredSheetName)) || sheetEls[0];
-  let targetPath = 'xl/worksheets/sheet1.xml';
-  if (chosen) {
-    let tgt = relMap[ridOf(chosen)];
-    if (tgt) {
-      tgt = tgt.replace(/^\.\//, '');
-      targetPath = tgt.startsWith('/') ? tgt.slice(1) : (tgt.startsWith('xl/') ? tgt : 'xl/' + tgt);
-    }
-  }
-  let sheetXml = await readXml(targetPath);
-  if (!sheetXml) sheetXml = await readXml('xl/worksheets/sheet1.xml');
-  if (!sheetXml) throw new Error('シートXMLが見つかりません');
-  const doc = parser.parseFromString(sheetXml, 'application/xml');
-  const grid = [];
-  const rowEls = doc.getElementsByTagName('row');
-  for (let ri = 0; ri < rowEls.length; ri++) {
-    const rowEl = rowEls[ri];
-    const rNum = parseInt(rowEl.getAttribute('r'), 10) || (ri + 1);
-    const cells = [];
-    const cEls = rowEl.getElementsByTagName('c');
-    for (let ci = 0; ci < cEls.length; ci++) {
-      const cEl = cEls[ci];
-      const pos = xlsxRefToRC_pl(cEl.getAttribute('r'));
-      const colNum = pos ? pos.col : (ci + 1);
-      const type = cEl.getAttribute('t');
-      let val = '';
-      const vEl = cEl.getElementsByTagName('v')[0];
-      const isEl = cEl.getElementsByTagName('is')[0];
-      if (type === 's') { const idx = parseInt(vEl ? vEl.textContent : '', 10); val = (shared[idx] != null) ? shared[idx] : ''; }
-      else if (type === 'inlineStr' && isEl) { const ts = isEl.getElementsByTagName('t'); for (let k = 0; k < ts.length; k++) val += ts[k].textContent || ''; }
-      else { val = vEl ? (vEl.textContent || '') : ''; }
-      cells[colNum] = val;
-    }
-    grid[rNum] = cells;
-  }
-  return grid;
-};
 
 
 // 📊 進捗管理表の「2人目の読み手」(2026-09-10 清水さん報告: 本番で
