@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+// 目的: 「裏方(画面なし) → 社内版を社内サーバへ写す」 dist-onprem を社内サーバのフォルダへ、順番を守って写す道具。
+// 入力: --to <写し先のフォルダ>・--dry-run・dist-onprem の中身。
+// 出力: 写し先のファイル(index.html は最後・onprem-config.json は写さない)・外の字を数えた報告。
+// 呼ぶ人: 人(npm run deploy:onprem)。
+// 触る外の物: 指定した写し先のフォルダへの書き込みだけ。Firebase へは何も送らない。
+// 確かめ方: npm test(src/domain/__tests__/onpremSwitch.test.mjs の O09)。
 /**
  * deploy-onprem.mjs — 社内サーバ版を社内サーバのフォルダへ写す(2026-10-29・点検 G10)
  * ===========================================================================

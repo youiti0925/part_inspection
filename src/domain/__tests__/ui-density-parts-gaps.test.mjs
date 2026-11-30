@@ -26,6 +26,7 @@
 //   UG5 分析画面へ合流させた親タブが、区画の文字サイズで伸び縮みしない(打ち消しの規則が在る)
 // ⚠ コメントは codeOf が落とすので、コメント化で緑にはできない。
 // ⚠ UG0 で **本物の App.jsx の控え** をわざと壊し、赤になる事を毎回走らせて確かめる(ソースには1バイトも書かない)。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -33,7 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 // 目印の <div …> から、その中身(次の目印か終わりまで)を切り出す。範囲を先に切らないと同名の物を拾う。
 const from = (code, marker, len, why) => {

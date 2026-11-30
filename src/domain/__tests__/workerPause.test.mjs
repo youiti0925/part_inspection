@@ -19,6 +19,7 @@
 //   **実際の src/App.jsx を読んで** 判定します。作り物のスタブは食いません
 //   (2026-08-23「見張りが作り物を食っていて緑のまま本番だけ壊れていた」の再発防止)。
 // ============================================================================
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -36,7 +37,7 @@ import {
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APPJSX = path.resolve(HERE, '..', '..', 'App.jsx');
 const readApp = () => {
-  const t = fs.readFileSync(APPJSX, 'utf8');
+  const t = readAppPlus(APPJSX);
   assert.ok(t.length > 100000, '部品検査の App.jsx が読めていない。この見張りは実コードを読む前提です');
   return t;
 };

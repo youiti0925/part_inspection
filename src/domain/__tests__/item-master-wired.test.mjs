@@ -1,6 +1,7 @@
 // 🏷 品目名簿 (品目コード → 品名) の **配線** の見張り(部品検査・2026-09-21)。純関数の見張りは itemMaster.test.mjs。
 //   🚨 直す前は settings.itemMaster を読む所が3箇所あるのに **書く所が1つも無かった**。
 //      名簿が「在るのに永久に空」に戻らないよう、書く画面が在る事をここで固定する。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -9,11 +10,13 @@ import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', '..', 'App.jsx');
-const app = codeOf(APP);
+const app = codeOfPlus(APP);
 
 // 画面の本体だけを切り出す (後ろの別の部品を巻き込まないため)
 const panelStart = app.indexOf('const ItemMasterPanel = (');
-const panel = panelStart < 0 ? '' : app.slice(panelStart, app.indexOf('\nconst ModelGroupManager = (', panelStart));
+// 🚚 部品 段6: 直後の宣言 ModelGroupManager が移した先へ行ったので、終わりは「次の最上位の const/function」に(読む先だけ・期待は不変)
+const panelEndRel = panelStart < 0 ? -1 : app.slice(panelStart + 10).search(/\n(?:const|function) [A-Za-z_$]/);
+const panel = panelStart < 0 ? '' : app.slice(panelStart, panelStart + 10 + panelEndRel);
 
 // 画面の中で使っている class のまとめ(const BTN = '…')を、実際の中身へ広げてから見る。
 // ⚠ ここを広げずに文字で見ると、まとめの中身を空にしても緑のままになる

@@ -1,0 +1,2365 @@
+{
+ "_これは何": "移動の台本(gen-move-decls)が移した宣言と本文の sha256。verify-move-proof が元の版と突き合わせる。",
+ "moves": [
+  {
+   "base": "719e1074a33ea0d131e399bf952e368ff6808c2c",
+   "from": "src/App.jsx",
+   "to": "src/platform/excelJsLoader.js",
+   "decls": [
+    {
+     "name": "_ExcelJS",
+     "sha256": "bb749c48d0b104013b5bb7d9637790332b72959a7b7870c8c0d6070b08a82d9e",
+     "chars": 20,
+     "lines": 1
+    },
+    {
+     "name": "loadExcelJS",
+     "sha256": "ea79fc580852e01018382f56470e1fa3f6f23bb22d4a1346876a746712074b44",
+     "chars": 160,
+     "lines": 6
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "23c1db23b75f5962678f0a28c6fe9467c0bf550d",
+   "from": "src/App.jsx",
+   "to": "src/domain/dueParts.js",
+   "decls": [
+    {
+     "name": "isRealYmd",
+     "sha256": "0f3bf8a8cccaa557a11496bf322d9648b2e6c061fb08e862f8ed7a3e82e035df",
+     "chars": 168,
+     "lines": 4
+    },
+    {
+     "name": "parseDueParts",
+     "sha256": "c1358442536b9fd2fed2603bd9fa94bc957d281c5baf8490f2dc314cb5eafe07",
+     "chars": 1908,
+     "lines": 33
+    },
+    {
+     "name": "dueDateObj",
+     "sha256": "c03939373ab8f09729caff4db011eb1dacdb8d91e8a4e834acf5156d56c2ff21",
+     "chars": 109,
+     "lines": 1
+    },
+    {
+     "name": "dueMsOf",
+     "sha256": "295105716dd80e2000377374e4dec2f989a6a2272ffb3aa00c06ff21cb950b23",
+     "chars": 90,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "845d033cf0d6a3955f0f93c4504b14912bb155a0",
+   "from": "src/App.jsx",
+   "to": "src/domain/dueViz.js",
+   "decls": [
+    {
+     "name": "todayStartMsNow",
+     "sha256": "791df0146c40bd1cd42634f12ef8d308999187f9d9414fd963860de154dc51d9",
+     "chars": 100,
+     "lines": 1
+    },
+    {
+     "name": "DUE_VIZ",
+     "sha256": "6a12d793459db3f97b9e7eace04f314d26c4066db6a665eb2ca3ae0a27d77dea",
+     "chars": 636,
+     "lines": 7
+    },
+    {
+     "name": "dueVizOf",
+     "sha256": "7a2fdb7c51582b2f4d790b8b36e6d310605c90fc987d8ecb08a20d30bddf4f5a",
+     "chars": 100,
+     "lines": 1
+    }
+   ],
+   "droppedImports": [
+    "bucketOfDue(./domain/dueDefense.js)"
+   ]
+  },
+  {
+   "base": "7a49872277c9f608de538b6cae9993457a4853c0",
+   "from": "src/App.jsx",
+   "to": "src/domain/formatTime.js",
+   "decls": [
+    {
+     "name": "formatTime",
+     "sha256": "190c1709285adb14d4f58cbd1b729f195fae29bfa990e7bde30d52ab36cdf59b",
+     "chars": 436,
+     "lines": 10
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "31f79e93d940afcb08e1fe77c85b5cf4c2d3827b",
+   "from": "src/App.jsx",
+   "to": "src/domain/generateId.js",
+   "decls": [
+    {
+     "name": "generateId",
+     "sha256": "0ca3a811b57798a67e3629b06c8a72a14e17ce3be5c42b3049432165b36d4209",
+     "chars": 274,
+     "lines": 8
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "d392ebd07ab194f047b21bd4a36d7323ab44f0f1",
+   "from": "src/App.jsx",
+   "to": "src/domain/localYM.js",
+   "decls": [
+    {
+     "name": "localYM",
+     "sha256": "01e471778e28ba58d527bb54e1d2a262704f1bdf3ef89f2ad55a355c9ca419e6",
+     "chars": 147,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "3cef5836587b11095f3692f3ba0d1452589eb088",
+   "from": "src/App.jsx",
+   "to": "src/domain/lotOnce.js",
+   "decls": [
+    {
+     "name": "LOT_ONCE_RE",
+     "sha256": "01065d4377cd1f7e960ef7eeb6fa9a94b7811234fed40e49ca9258f3a95024af",
+     "chars": 39,
+     "lines": 1
+    },
+    {
+     "name": "lotOnceKeysOf",
+     "sha256": "dac44093c9af5e8b5c93e57f594b76eb7f556408723de66c65dfd33ddada98c0",
+     "chars": 218,
+     "lines": 3
+    },
+    {
+     "name": "lotOnceCountOf",
+     "sha256": "2f8bfe12c8bae419356321b686b180f7c84f8b099c20f6147ff5047f6337188a",
+     "chars": 87,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "57918d1083a90108215aa308bfff4b92d20bdf30",
+   "from": "src/App.jsx",
+   "to": "src/domain/lotProgress.js",
+   "decls": [
+    {
+     "name": "computeLotProgress",
+     "sha256": "4e5a24dc7e6f7f1e8527e19ac2c59ca4be87896d23fa91916df8f764fe149e9b",
+     "chars": 3114,
+     "lines": 76
+    },
+    {
+     "name": "formatHHMM",
+     "sha256": "f62d43e22c664c6531d4fee911495cee70a5b3954467d71d6fee87a15159ef91",
+     "chars": 178,
+     "lines": 5
+    },
+    {
+     "name": "checkLotProcessing",
+     "sha256": "9ec7205f0e81e7775d3349d9ebd85fdeb2aff3f2b3be1151583810a60ba09543",
+     "chars": 261,
+     "lines": 9
+    },
+    {
+     "name": "isUnassignedLot",
+     "sha256": "88da7ae56ca937ad233666d320ece5bc89cd587460e92e46de20e7f543af5177",
+     "chars": 412,
+     "lines": 11
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "cc805d960dd2f57fac1aae8243ff8d0d554df8ee",
+   "from": "src/App.jsx",
+   "to": "src/domain/measurementCalc.js",
+   "decls": [
+    {
+     "name": "calculateSingleResult",
+     "sha256": "1a624644817c8661233b56474ed01be364a27bad24d9e4110b4e9d9af8732438",
+     "chars": 2171,
+     "lines": 50
+    },
+    {
+     "name": "collectCrossStepValues",
+     "sha256": "45554fdedb026f3eb5b2fa0ce0dc7a64a3eac069e9b861ec1474ca93b2746e9c",
+     "chars": 1089,
+     "lines": 28
+    },
+    {
+     "name": "calculateMeasurementResults",
+     "sha256": "7c275d05e61706ccf09b0a7015c3e5a5fb02e451ff55cd0734099f034573ffec",
+     "chars": 1976,
+     "lines": 50
+    }
+   ],
+   "droppedImports": [
+    "groupKeyFor(./measurement-utils)"
+   ]
+  },
+  {
+   "base": "27b5e9b4812e5b3aa1239170936ca4dcc4969f38",
+   "from": "src/App.jsx",
+   "to": "src/domain/measureWindow.js",
+   "decls": [
+    {
+     "name": "targetTimeStepKey",
+     "sha256": "e18c3d3067126a1e349c3dd56367468d276c19ee126587b251e2391545554108",
+     "chars": 83,
+     "lines": 1
+    },
+    {
+     "name": "getEffectiveTargetTime",
+     "sha256": "323c66509db9077147d2953195677231a15204c0f98e49e3cdee259bd4b64a8b",
+     "chars": 771,
+     "lines": 18
+    },
+    {
+     "name": "toMsAny",
+     "sha256": "2ed804e59618d5b2983e7a7d10f814441141443fa7a8e258dbd93ebf71aa18e0",
+     "chars": 260,
+     "lines": 7
+    },
+    {
+     "name": "isStatTask",
+     "sha256": "a033aaf6632740e84f6a196c9c0f8bab72f019f9d91cf3336c24151970e28319",
+     "chars": 74,
+     "lines": 1
+    },
+    {
+     "name": "getCalibratedTargetTime",
+     "sha256": "71a550341b2de7dfcbd49142f0e40ea462b1e1f6e47925ce56703faba13813bd",
+     "chars": 630,
+     "lines": 15
+    },
+    {
+     "name": "traineeTargetSecOf",
+     "sha256": "da00d875fe937ab4522903e61573786a362c7f2d27aef160cf2e7c6be7acf566",
+     "chars": 204,
+     "lines": 4
+    },
+    {
+     "name": "statTaskFilterOf",
+     "sha256": "ef27e8f9642842d61a310bd93e6dfbef36e59e51b61b7a76ddfaa8f3f03524fa",
+     "chars": 242,
+     "lines": 5
+    },
+    {
+     "name": "measureWindow",
+     "sha256": "7252600141b8683b35db986751aa9f9257fc8b31f42553e154516afdc0d59939",
+     "chars": 3942,
+     "lines": 70
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "415170f01f7b6d7df1fec761f89a92d1b18651f8",
+   "from": "src/App.jsx",
+   "to": "src/domain/modelGroups.js",
+   "decls": [
+    {
+     "name": "modelGroupsOf",
+     "sha256": "2fce942c7d149d239fb618970e02f9a9dee41498eb97db356a7d11fff2162f32",
+     "chars": 114,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "2638cd53de0a2741a6d9fcc6bc6c2354dd69b9b6",
+   "from": "src/App.jsx",
+   "to": "src/domain/oaBlink.js",
+   "decls": [
+    {
+     "name": "oaBlinkCls",
+     "sha256": "f60df97a9e2d773027f5fc1cad2df1275ad843cc31e7ad52f86c8dc797709d7e",
+     "chars": 104,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "f7c73e039fde94e46cc0c26891fd1fd4e9b6de01",
+   "from": "src/App.jsx",
+   "to": "src/domain/obsPlan.js",
+   "decls": [
+    {
+     "name": "findObsPlan",
+     "sha256": "720a0e07481c34327fd9cd0e0c9b9a84150793f0b578b68eec5f3e3ac7d7e0a5",
+     "chars": 351,
+     "lines": 5
+    },
+    {
+     "name": "stepObsPlan",
+     "sha256": "c09589ce49463924cbcf75cfe8ce90b7ae6e679b3364acaded714733a77d2f88",
+     "chars": 435,
+     "lines": 7
+    },
+    {
+     "name": "findObsPlanModel",
+     "sha256": "6604c5954ba808344895094d3fbf18a8d8fe59971ae6aa7380929b7176925baf",
+     "chars": 302,
+     "lines": 4
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "0e76949f39aeb0279a03b78fb6c62ea4bf44b446",
+   "from": "src/App.jsx",
+   "to": "src/domain/overflowPlan.js",
+   "decls": [
+    {
+     "name": "overflowPlan",
+     "sha256": "c74ff23c7b65c7e26242de6de98a944fe390fbb1c7661b5eb929ea6bb237d8a4",
+     "chars": 879,
+     "lines": 13
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "4e05551ef6555a1bd48da93afd64eae542185c2d",
+   "from": "src/App.jsx",
+   "to": "src/domain/pauseReasonColor.js",
+   "decls": [
+    {
+     "name": "PAUSE_REASON_COLOR_MAP",
+     "sha256": "b38b1f7883c9c926c08b27e1d94304f2cb1c5a5ec4e25cf3da4692097da348db",
+     "chars": 595,
+     "lines": 7
+    },
+    {
+     "name": "PAUSE_REASON_FALLBACK_COLOR",
+     "sha256": "3f5ce5303b3a0c679b6765f41416940f3148adc610221e8fe257ead02c5f386a",
+     "chars": 123,
+     "lines": 1
+    },
+    {
+     "name": "getPauseReasonColor",
+     "sha256": "8c528d52bfe2b5df394cc542c656afb21fdac95a323012d936defc84eeb0f674",
+     "chars": 106,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "1a56c0d3063f58ad8e700abf0fe3cf198c5dc87c",
+   "from": "src/App.jsx",
+   "to": "src/domain/pdcaFormat.js",
+   "decls": [
+    {
+     "name": "medianOf",
+     "sha256": "ee49314e677db54b19379163ef1f9097c78016c8c76a544b05a18a2bd2cd137c",
+     "chars": 202,
+     "lines": 1
+    },
+    {
+     "name": "statsOf",
+     "sha256": "c5fd32ace2d9807f9c69a157f39361afbf08a6938c78853382daa5425cfaa561",
+     "chars": 582,
+     "lines": 7
+    },
+    {
+     "name": "PDCA_STATUS_META",
+     "sha256": "34765278d48ba95dc9485e4ec377279ad7e33251ca7d4716c82e65766f526379",
+     "chars": 857,
+     "lines": 9
+    },
+    {
+     "name": "pdcaFmtSec",
+     "sha256": "e032a9bf84764d37de149765fdd6b7077383d562b2e41190a9136edc4845eb8c",
+     "chars": 121,
+     "lines": 1
+    },
+    {
+     "name": "pdcaFmtDate",
+     "sha256": "28a72d443d1ec7f5e4526f54ee57df397cf4db3e799fc8e5ab350ce918b82601",
+     "chars": 191,
+     "lines": 1
+    },
+    {
+     "name": "pdcaFmtDateTime",
+     "sha256": "56118294c0bdd3f6f95c446ffe564def05c4be37cdd4e2bcac1d3980a261311a",
+     "chars": 194,
+     "lines": 1
+    },
+    {
+     "name": "pdcaKpiDisplay",
+     "sha256": "ba7580a001c8b5ba8092637b7986461e6bf174cbd0365d99d51dfa7083c899f3",
+     "chars": 240,
+     "lines": 7
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "e8741fa5657a64f359c0a68a6aeb5879057abfc0",
+   "from": "src/App.jsx",
+   "to": "src/domain/qsTemplateEntries.js",
+   "decls": [
+    {
+     "name": "getQsTemplateEntries",
+     "sha256": "65ba7280c91af2ba9b3446f68d9d99982f3fc1cef169e1804127b4ec341ab3a2",
+     "chars": 872,
+     "lines": 23
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "5b1dff29ef60aab0602612a5d1ced702fe5f75a3",
+   "from": "src/App.jsx",
+   "to": "src/domain/reportText.js",
+   "decls": [
+    {
+     "name": "toDateShort",
+     "sha256": "904d5674694b2018c4a5e8c2a02cf31d09761f2bf7b605dd130360283cad7e49",
+     "chars": 147,
+     "lines": 5
+    },
+    {
+     "name": "escapeHtml",
+     "sha256": "e19146173fa6f408a9aadd7c2acb052dce99278177bb49305c1853622855b0aa",
+     "chars": 145,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "a5ad6a1830decb304489f000337a466dadf0f351",
+   "from": "src/App.jsx",
+   "to": "src/domain/settingsDefaultOptions.js",
+   "decls": [
+    {
+     "name": "INITIAL_MAP_ZONES",
+     "sha256": "7e7976aba579b3e9cd0699313e8b8db3f92d3bab2c510078e048baca4b502d63",
+     "chars": 1118,
+     "lines": 14
+    },
+    {
+     "name": "DEFAULT_DEFECT_PROCESS_OPTIONS",
+     "sha256": "8228356823e5e68d07ea81cf43d07dbdc4885f1e591bd1413613979e3bd0465a",
+     "chars": 64,
+     "lines": 1
+    },
+    {
+     "name": "DEFAULT_COMPLAINT_OPTIONS",
+     "sha256": "bd74ec9e92a9185e8f1313852179347cbf0cffd11f3e3865a0e28d27517d72de",
+     "chars": 80,
+     "lines": 1
+    },
+    {
+     "name": "DEFAULT_INDIRECT_CATEGORIES",
+     "sha256": "e2549986678055baaae5a210a15d52e0e713668e23077715a0b4eda61c118dfa",
+     "chars": 81,
+     "lines": 1
+    },
+    {
+     "name": "DEFAULT_LOT_CARD_DISPLAY",
+     "sha256": "5666cc065bff3fbb9214442e343b0ee39a76700863bc6cc48590740c6c8bc15d",
+     "chars": 490,
+     "lines": 15
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "432cd11b14c0e3960f31cae99a4d144f1cbe7a5d",
+   "from": "src/App.jsx",
+   "to": "src/domain/workHours.js",
+   "decls": [
+    {
+     "name": "DEFAULT_WORK_SCHEDULE",
+     "sha256": "bd7942204f24a53cdc39408656c35a4fe76f8dd39234bc70615ee8e07960e728",
+     "chars": 526,
+     "lines": 15
+    },
+    {
+     "name": "timeStrToMinutes",
+     "sha256": "596706823c382b10e5b8e9845b3b3a644aac07bb5c720514f5a46fcdc8c8ab8c",
+     "chars": 191,
+     "lines": 6
+    },
+    {
+     "name": "overlapMinutes",
+     "sha256": "c28124f6aa438f3de24cf1396baecd845bf0cdb15684c7910babae3bf8935088",
+     "chars": 160,
+     "lines": 5
+    },
+    {
+     "name": "computeWorkHours",
+     "sha256": "615021c05c369a4af9f95499e5c8d1e72d021ebb5dc55f94e0a7f9cc429e9933",
+     "chars": 1355,
+     "lines": 31
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "f1cd636f88f0e704845cfdf3da75ab8adcc081bd",
+   "from": "src/App.jsx",
+   "to": "src/domain/achieveRows.js",
+   "decls": [
+    {
+     "name": "achieveRowsOf",
+     "sha256": "69cf2e84ca359781c296c09c770ca565e5028c02cfb929e8fb723dbef0581abc",
+     "chars": 2054,
+     "lines": 36
+    }
+   ],
+   "droppedImports": [
+    "getCalibratedTargetTime(./domain/measureWindow.js)"
+   ]
+  },
+  {
+   "base": "c44f01707da472b35e3e07909cdf956609b9ef90",
+   "from": "src/App.jsx",
+   "to": "src/domain/dueFormat.js",
+   "decls": [
+    {
+     "name": "DOW_JP",
+     "sha256": "96a7eb50e039cf6115e421c8c74159097f1995620e111658f08e3aa2c2c0e0b4",
+     "chars": 51,
+     "lines": 1
+    },
+    {
+     "name": "fmtDue",
+     "sha256": "b4207a67c35e3e2ff3197fc563a1e4d363f8a5b3763d4a27149d6b0eeec34bda",
+     "chars": 244,
+     "lines": 6
+    }
+   ],
+   "droppedImports": [
+    "parseDueParts(./domain/dueParts.js)"
+   ]
+  },
+  {
+   "base": "8f9ef736d689a78e55fe501fa461eef8a51d917b",
+   "from": "src/App.jsx",
+   "to": "src/domain/groupOfModel.js",
+   "decls": [
+    {
+     "name": "groupOfModel",
+     "sha256": "f3a9fbe5980c09ece0e72140751984251482d453789869a1b71b1849d72a082f",
+     "chars": 138,
+     "lines": 1
+    },
+    {
+     "name": "sameGroupModels",
+     "sha256": "29d19e8af81a79da919bcfa69035c7f0ea5ba8a0310efd442b9a44ffb29be21c",
+     "chars": 158,
+     "lines": 4
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "15f8bcf66be8ee250b20824695f39aa518cc3b24",
+   "from": "src/App.jsx",
+   "to": "src/domain/lotEstimatedTime.js",
+   "decls": [
+    {
+     "name": "calculateLotEstimatedTime",
+     "sha256": "d3fee69fc9a8263ea1795c34fbb476add14716b53d30297ce8e99a931d51ce46",
+     "chars": 508,
+     "lines": 10
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "75718f99cc4a6933412d8dcd74f44f291a359001",
+   "from": "src/App.jsx",
+   "to": "src/domain/workElapsed.js",
+   "decls": [
+    {
+     "name": "computeElapsedWorkSeconds",
+     "sha256": "0a2cc0df4bc1e2149c17f97ed9fff6727bf28ff2c5da855078181e9b4b3a51fe",
+     "chars": 2539,
+     "lines": 51
+    },
+    {
+     "name": "formatWorkElapsed",
+     "sha256": "0e05fe30937147630cdc15d29a690ecf4fa05357a491e1f0a613ca83661fe25e",
+     "chars": 319,
+     "lines": 9
+    },
+    {
+     "name": "targetSecOfStep",
+     "sha256": "a83cfce3beef7761468907be7e6dd172bab8c137e8f592ef95fe585089443391",
+     "chars": 96,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "63c0020bd19dcd58ea469db4e5c0c1dcc523b28a",
+   "from": "src/App.jsx",
+   "to": "src/domain/ymdCsv.js",
+   "decls": [
+    {
+     "name": "localYMD",
+     "sha256": "4943230f434a5e67f1e46247a60e956b0a7e8ac679b3d072bcf8b277b516818e",
+     "chars": 187,
+     "lines": 1
+    },
+    {
+     "name": "csvCell",
+     "sha256": "fa47b2b8e31a9f3c00df302b388c4058e645872e3e57f8e33b9f9dc18617397b",
+     "chars": 116,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "70c4cefa72fa41e46da961d20f720bac3a54b796",
+   "from": "src/App.jsx",
+   "to": "src/platform/geminiProxy.js",
+   "decls": [
+    {
+     "name": "GEMINI_PROXY_URL",
+     "sha256": "30d8410aab998510456d3dcdb9da471204a4857945dc1e979352bb694ddea502",
+     "chars": 97,
+     "lines": 1
+    },
+    {
+     "name": "callGeminiViaProxy",
+     "sha256": "c0e330554fd43b4f1f30241e4adf20901cd8de158a7a0824a3eb9d443dfdc538",
+     "chars": 701,
+     "lines": 16
+    }
+   ],
+   "droppedImports": [
+    "isAppOffline(./offline/offlineBadge.js)",
+    "offlineFeatureMessage(./offline/offlineBadge.js)"
+   ]
+  },
+  {
+   "base": "f2a6178cd40d7d7ab5c14588cc67f6e4bf0c1789",
+   "from": "src/App.jsx",
+   "to": "src/platform/jszipLoader.js",
+   "decls": [
+    {
+     "name": "_JSZip",
+     "sha256": "00fb0bfa70dd77118e88d7bf225a92c8065481e665f2dc598d3ea48a881e2acc",
+     "chars": 18,
+     "lines": 1
+    },
+    {
+     "name": "loadJSZip",
+     "sha256": "c885082ab241aadb53a2bc2046d3ff0dced495b30c085b7f5b56c76d87b243c3",
+     "chars": 148,
+     "lines": 6
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "1604f8e46dd5651b6c4a1beda2dedf6c69276dba",
+   "from": "src/App.jsx",
+   "to": "src/platform/layoutShared.js",
+   "decls": [
+    {
+     "name": "layoutSubscribers",
+     "sha256": "1ffd7c85995e41429c229d41b6e503b435b2e18da03361b4d450052617c189ef",
+     "chars": 36,
+     "lines": 1
+    },
+    {
+     "name": "layoutModeValue",
+     "sha256": "60e4c439e38d56ef86366738877c111b231681275dfa6cc4e4029ebab866504a",
+     "chars": 27,
+     "lines": 1
+    },
+    {
+     "name": "layoutModeNow",
+     "sha256": "ffa1a3d9f7b683382bb688f3ec729508c0317077428a5feea20d1bc7c753d06b",
+     "chars": 112,
+     "lines": 1
+    },
+    {
+     "name": "setLayoutModeGlobal",
+     "sha256": "ce313de0dbad8dfd6e479a4fc0eb1cf5c6acac055ca86f60f3d8e4877592e9b1",
+     "chars": 154,
+     "lines": 1
+    },
+    {
+     "name": "viewportNow",
+     "sha256": "296aadff7bb3459594e5ba6709f8986009bc1ed4b1e1906526ef43fecc8e6a32",
+     "chars": 149,
+     "lines": 3
+    },
+    {
+     "name": "useLayout",
+     "sha256": "c7cba2252e11c47176baa9f51a8710ea56f07ad198fdb8f8b729987a24c60ecf",
+     "chars": 1024,
+     "lines": 29
+    }
+   ],
+   "droppedImports": [
+    "layoutInfo(./domain/layoutMode.js)",
+    "nextLayoutMode(./domain/layoutMode.js)",
+    "readLayoutMode(./domain/layoutMode.js)",
+    "saveLayoutMode(./domain/layoutMode.js)",
+    "layoutModeLabel(./domain/layoutMode.js)"
+   ]
+  },
+  {
+   "base": "116e275c04f513a426ccf13208ff71819371c0df",
+   "from": "src/App.jsx",
+   "to": "src/platform/lotContexts.js",
+   "decls": [
+    {
+     "name": "LotCardDisplayContext",
+     "sha256": "790dcbbdb449e7c2e94f9bc52512891e4104a4fa5433eb41cf59839eef524ff3",
+     "chars": 76,
+     "lines": 1
+    },
+    {
+     "name": "WorkScheduleContext",
+     "sha256": "65bb15649a8342c4610d2523fac2c1c219808af47205b4444448709689c6bf1a",
+     "chars": 71,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "277bed08d88cc59e0c204877fb3dbfc44dab8b95",
+   "from": "src/App.jsx",
+   "to": "src/platform/stepMasterIndex.js",
+   "decls": [
+    {
+     "name": "STEP_MASTER_INDEX",
+     "sha256": "09f051bcf99a89d98917656b7123113420caae72c9017d77d87dcdbb2d57f5fe",
+     "chars": 29,
+     "lines": 1
+    },
+    {
+     "name": "refreshStepMasterIndex",
+     "sha256": "83ce181fec202fd4ae847c3383756b63da84a3006ce199fa3f56b51636291ab5",
+     "chars": 147,
+     "lines": 1
+    },
+    {
+     "name": "isAutoStep",
+     "sha256": "4a09bd84b581b31bbed33d578f38f9a20c5770677b7695b35dd5ef7a3fffe6b1",
+     "chars": 71,
+     "lines": 1
+    }
+   ],
+   "droppedImports": [
+    "isAutoStepShared(./domain/workExecution.js)",
+    "buildStepMasterIndex(./domain/workExecution.js)"
+   ]
+  },
+  {
+   "base": "fcae34bfadf0c1272b5fc1c865335854f38399b0",
+   "from": "src/App.jsx",
+   "to": "src/platform/workerTrainee.js",
+   "decls": [
+    {
+     "name": "toggleWorkerTrainee",
+     "sha256": "f169932fd2ea0e05f05bdb380d92a8228f74d1c2749fcd7d56ce10f7c2ecc16b",
+     "chars": 775,
+     "lines": 13
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "0b3d06e91f8f571a24ea4864623f702b8b9fb5f9",
+   "from": "src/App.jsx",
+   "to": "src/platform/geminiFramesDraft.js",
+   "decls": [
+    {
+     "name": "requestGeminiFramesDraft",
+     "sha256": "faf14c036ac88d46bc10cd6bb7c187ee2bb8dd9b4ac7e8a0673dcff32202e553",
+     "chars": 1113,
+     "lines": 20
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "020bcfc440d46ff5767e022e643c664537cd7e10",
+   "from": "src/App.jsx",
+   "to": "src/features/history/EditMeasurementModal.jsx",
+   "decls": [
+    {
+     "name": "EditMeasurementModal",
+     "sha256": "e322ce52465b193672d61050e37379c1553ab2f71e98dc94b40db45ee77f4ea0",
+     "chars": 9711,
+     "lines": 178
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "61974dc56ec6bbd3c08984afca2184c8ed16ad9b",
+   "from": "src/App.jsx",
+   "to": "src/features/history/EditTimeModal.jsx",
+   "decls": [
+    {
+     "name": "EditTimeModal",
+     "sha256": "4e686ff0b09f48db688728ecfb2215d9b8147ffbc5e42a0a03f2c1341ae3ec39",
+     "chars": 12491,
+     "lines": 211
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "ad07945266b9fc79460e223620dd1b0432f963c7",
+   "from": "src/App.jsx",
+   "to": "src/features/history/TableReportDiagram.jsx",
+   "decls": [
+    {
+     "name": "TableReportDiagram",
+     "sha256": "66eb0a8ad637c05d4a02d58389f0cca9e46041391ac288ce55b1d81be5c333aa",
+     "chars": 8761,
+     "lines": 158
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "1b0df07ee201bc10aafd01a63ad59decd695b195",
+   "from": "src/App.jsx",
+   "to": "src/features/history/ReportPreview.jsx",
+   "decls": [
+    {
+     "name": "ReportPreview",
+     "sha256": "5807512ce63e67d6fb3092a908e4290ba6ebd18c2249554fa5baf87582fa7208",
+     "chars": 63021,
+     "lines": 946
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "65585d049fd83e3b7a04675134dea4cd0f963da5",
+   "from": "src/App.jsx",
+   "to": "src/ui/CustomCompactGrid.jsx",
+   "decls": [
+    {
+     "name": "CustomCompactGrid",
+     "sha256": "0fb4cbfa77c117308b8ea92f14cb1291905ad5ac447d206c3ff180d70ba901ab",
+     "chars": 16315,
+     "lines": 208
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "f4459beba43d74cf6f0b7fec468a6e14a7e10a86",
+   "from": "src/App.jsx",
+   "to": "src/features/history/HistoryView.jsx",
+   "decls": [
+    {
+     "name": "lotHasTraineeWork",
+     "sha256": "b991ffca2a61aedfedd3c5b43fa308ee37349a9040d73b378760002aa76913d8",
+     "chars": 102,
+     "lines": 1
+    },
+    {
+     "name": "HistoryView",
+     "sha256": "9dbffc675f2435c61fe6acc78779b1044dfd9fe319411e6f1efab5c618fe146c",
+     "chars": 28346,
+     "lines": 338
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "05c3179beee90e2727c786bbe9c6037aebc5c567",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/DailySummaryModal.jsx",
+   "decls": [
+    {
+     "name": "DailySummaryModal",
+     "sha256": "a62a943c52b1e7d9ae2b449453215672eb37a1d4e7587dd2891f15bf4af5363e",
+     "chars": 21866,
+     "lines": 312
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "d0910af033a089e937b0d0acbb20884880e7f2a6",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/listParts.jsx",
+   "decls": [
+    {
+     "name": "ArrivalCell",
+     "sha256": "db072504a13f276b37f7a8ec4e2d5b3511c41d6c3a5fcb4bfacf992c5fdc0e5e",
+     "chars": 3478,
+     "lines": 45
+    },
+    {
+     "name": "NarrowFold",
+     "sha256": "96421b112b667f040acf43bd8f446995883157279d32910bfd7c6d08131b2370",
+     "chars": 420,
+     "lines": 9
+    }
+   ],
+   "droppedImports": [
+    "isSplitArrival(./domain/arrivalSplits.js)",
+    "splitsOf(./domain/arrivalSplits.js)",
+    "formatSplits(./domain/arrivalSplits.js)"
+   ]
+  },
+  {
+   "base": "e28c6b8f2b8c2c0cdabd8cf941ca26b40428cad4",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/LotAssignmentModal.jsx",
+   "decls": [
+    {
+     "name": "LotAssignmentModal",
+     "sha256": "0519bc3c808a1a85e04113d75c55620ac20cc7b0a3805f559b9c278b8cc41e3d",
+     "chars": 9388,
+     "lines": 158
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "af02e90d510cfa9935e309ec4d331178e455f7cf",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/lotBadges.jsx",
+   "decls": [
+    {
+     "name": "WorkerBadge",
+     "sha256": "1f41c5f5a61ad1ac0b02c19e642fcbc7a946fc88aac523f364ce254fe0094dca",
+     "chars": 449,
+     "lines": 9
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "30fc849a8e83cf4589f413ac609a7d5e42313fa6",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/OrderGroupCard.jsx",
+   "decls": [
+    {
+     "name": "lotStateForGroup",
+     "sha256": "cab319904c53573759353eff227c74138f757a6fe25c390b7ed9fa0db01f0a77",
+     "chars": 1243,
+     "lines": 20
+    },
+    {
+     "name": "GROUP_STATE_CLS",
+     "sha256": "2bae53b334299f31f305c67d09aac0344e116b36f8f5033ee4ab8d930cbd9558",
+     "chars": 387,
+     "lines": 8
+    },
+    {
+     "name": "fmtMd",
+     "sha256": "4ff927336bfdf6c0180cb069c08ae8e49a8c7a51e8f97db22e9177edc070891f",
+     "chars": 136,
+     "lines": 1
+    },
+    {
+     "name": "fmtMdHm",
+     "sha256": "5457147e2d3d81b89540e71a6860dbcfea6e0594588276cf04f25741009e8a01",
+     "chars": 222,
+     "lines": 1
+    },
+    {
+     "name": "OrderGroupCard",
+     "sha256": "e3b4aa18ad836364d94f7660ec2dc2b82b1e90052c6e354af0449be66adea187",
+     "chars": 4802,
+     "lines": 53
+    }
+   ],
+   "droppedImports": [
+    "arrivalWhenOf(./domain/contactBoard.js)"
+   ]
+  },
+  {
+   "base": "7eed4330e9b20456074266b881d01d793d2d8a6a",
+   "from": "src/App.jsx",
+   "to": "src/features/lots/InspectionListView.jsx",
+   "decls": [
+    {
+     "name": "InspectionListView",
+     "sha256": "7d921a1c8ebee6b1aa9d737ea041a150eb3f68a58654d724a0cbaab8650b89bf",
+     "chars": 51063,
+     "lines": 796
+    }
+   ],
+   "droppedImports": [
+    "isTemplateSkippedLot(./domain/templateSkip.js)",
+    "dueMsOfLot(./domain/dueDefense.js)",
+    "priorityFilterStyleOf(./domain/lotPriority.js)",
+    "arrivalFilterMatches(./domain/contactBoard.js)",
+    "arrivalForWhen(./domain/arrivalSplits.js)",
+    "dueVizOf(./domain/dueViz.js)",
+    "useLayout(./platform/layoutShared.js)"
+   ]
+  },
+  {
+   "base": "abff0f18af7ede9038f854d02c45031c0f1d1130",
+   "from": "src/App.jsx",
+   "to": "src/features/modelgroup/ModelGroupManager.jsx",
+   "decls": [
+    {
+     "name": "ModelGroupManager",
+     "sha256": "5f98e50cffbe380f2b5ca35590178a906631ead0c7f49a3a117584c1d9c92fe4",
+     "chars": 6154,
+     "lines": 89
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "f608d16459896bebf8d2be548062799326945fb9",
+   "from": "src/App.jsx",
+   "to": "src/features/progress/DailyWorkerGantt.jsx",
+   "decls": [
+    {
+     "name": "DailyWorkerGantt",
+     "sha256": "ab250edd3840a34e172c9636f956547404ea27f800b9b068b547b4bd409a82c3",
+     "chars": 27369,
+     "lines": 448
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "ee030c54dd4306d7c6d2f497a3be69405eddb9c4",
+   "from": "src/App.jsx",
+   "to": "src/features/settings/WorkScheduleSettingsPanel.jsx",
+   "decls": [
+    {
+     "name": "formatHoursMinutes",
+     "sha256": "16fed6a34975773ee513153b943bf868154025597e01ee7088f61547aae55236",
+     "chars": 210,
+     "lines": 7
+    },
+    {
+     "name": "WorkScheduleSettingsPanel",
+     "sha256": "2a7b54dcf041c49b3f1e8754bfbc7d2e8d56a1b0952445193f5b232bee504293",
+     "chars": 10134,
+     "lines": 148
+    }
+   ],
+   "droppedImports": [
+    "timeStrToMinutes(./domain/workHours.js)"
+   ]
+  },
+  {
+   "base": "c0c4358d1b72ee42740cc401821c5107bfca802e",
+   "from": "src/App.jsx",
+   "to": "src/features/workorder/workOrderCalc.js",
+   "decls": [
+    {
+     "name": "analyzeWorkOrder",
+     "sha256": "0cb1d525d399832c1ca51e109fb25a8e0e8562a18e70de36083f9e68b6f61679",
+     "chars": 10695,
+     "lines": 238
+    },
+    {
+     "name": "analyzeLotsForReview",
+     "sha256": "ae5f4a8aee2bf28a3861bd657f9a300ed988a089fc6486d5e949e981f807b61b",
+     "chars": 3913,
+     "lines": 46
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "965841595b19183ed22cbdc7167aa327334134a4",
+   "from": "src/App.jsx",
+   "to": "src/features/workorder/WorkOrderReviewModal.jsx",
+   "decls": [
+    {
+     "name": "WorkOrderReviewModal",
+     "sha256": "7c410ef21cf7ec7d483ba47962f3a8798b5204b20bff21f640f78596e524cc59",
+     "chars": 10702,
+     "lines": 139
+    }
+   ],
+   "droppedImports": [
+    "analyzeLotsForReview(./features/workorder/workOrderCalc.js)"
+   ]
+  },
+  {
+   "base": "45cdc07bd3070c2bfffebb83bf4a951049d25507",
+   "from": "src/App.jsx",
+   "to": "src/ui/NoteImageView.jsx",
+   "decls": [
+    {
+     "name": "NoteImageView",
+     "sha256": "316428c55372c310798aa52ff35fade5ae1fefc17e669a38504c508b806e23fd",
+     "chars": 1197,
+     "lines": 25
+    }
+   ],
+   "droppedImports": [
+    "displaySrcOf(./domain/noteImages.js)"
+   ]
+  },
+  {
+   "base": "cb22d0f9b0f9cff78bb3f0c6ef92966a5335d36d",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AchievementRateView.jsx",
+   "decls": [
+    {
+     "name": "AchievementRateView",
+     "sha256": "ae4e5ac6c6e930c575da7c47b2221a962d62b0570a3bd279a42fa4359d6fef2d",
+     "chars": 15874,
+     "lines": 188
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "1b1ec7b04ef69709c08ff1ef7ca05fd4297a4b0d",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AdminLiveAlerts.jsx",
+   "decls": [
+    {
+     "name": "AdminLiveAlerts",
+     "sha256": "0e357729c3a9e01531da2032bc676d13335059f7cc25d928a4b39ccb805f2a31",
+     "chars": 8373,
+     "lines": 112
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "df79b7d5448fe7ff0d547377be3a4f49cf140c4a",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AIDeepAnalysisSection.jsx",
+   "decls": [
+    {
+     "name": "requestGeminiDeepAnalysis",
+     "sha256": "85e237e833aec3955318875b67447f4e1e1f77d2d8b39ad238c5855de5781b9a",
+     "chars": 1522,
+     "lines": 52
+    },
+    {
+     "name": "AIDeepAnalysisSection",
+     "sha256": "07a7e31ce9db6392dc0b964324c15e566349c7a86095bf7fcdc60a469fab87b5",
+     "chars": 5833,
+     "lines": 114
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "7f508aa812cbbf67a84704e817f8773060521fb0",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/analysisGroups.js",
+   "decls": [
+    {
+     "name": "ANALYSIS_GROUPS",
+     "sha256": "00dfa46049d47ce4e24fd7b1bb96020ab585fb36a1972aab6c7ddec19c96ae99",
+     "chars": 1596,
+     "lines": 33
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "0a5dbcf0558abe23c156a9b056c2366ac3935369",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/DataExportCenter.jsx",
+   "decls": [
+    {
+     "name": "EXPORT_SOURCES",
+     "sha256": "a00f6a02585601b1edad96bc44f5d344a17a27f7a13b197de656656554923ebe",
+     "chars": 1648,
+     "lines": 26
+    },
+    {
+     "name": "DataExportCenter",
+     "sha256": "21b69203e96e2cc66db23eed9337fdd3f75f9f90ce6b76759c42539a0775a663",
+     "chars": 18583,
+     "lines": 221
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "0880d896719abff1f62f401caf927f221b3b9eb2",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/LotTimeTable.jsx",
+   "decls": [
+    {
+     "name": "LotTimeTable",
+     "sha256": "671832d72bd918f245bc805c0275fba38dc13d5ce6c91411558b2beb48006ac9",
+     "chars": 10207,
+     "lines": 89
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "7442461557d743f77447d0bd07572f9503677570",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ManagerDashboard.jsx",
+   "decls": [
+    {
+     "name": "ManagerDashboard",
+     "sha256": "5fb31243504c802c507ab357c53669298d78ddf175da417fdbe12e21eebbb198",
+     "chars": 8614,
+     "lines": 106
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "b8ca160b1bf17916841a85d5274ea76c0cc27af9",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/MonthlyReportView.jsx",
+   "decls": [
+    {
+     "name": "MonthlyReportView",
+     "sha256": "8f876cc9cf0c68e541135fa1865eadac58c13df8d7820260c69cb2014824ae9c",
+     "chars": 66782,
+     "lines": 885
+    }
+   ],
+   "droppedImports": [
+    "collectQualityRows(./domain/qualitySources.js)",
+    "filterQuality(./domain/qualitySources.js)",
+    "sourceNote(./domain/qualitySources.js)"
+   ]
+  },
+  {
+   "base": "5418a596ba4544c0b837df72560379fa687036d6",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ObservationPlanEditor.jsx",
+   "decls": [
+    {
+     "name": "ObsHelpModal",
+     "sha256": "a1d8e8a7feb3637a291ef96f831c51e19e96bab1c07de79d25134e8bc94aeb02",
+     "chars": 3498,
+     "lines": 43
+    },
+    {
+     "name": "ObservationPlanEditor",
+     "sha256": "ba24b7dae1c500031972410965aae282011238b2d53609b7cab935f27b9927a5",
+     "chars": 5950,
+     "lines": 72
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "05eec48925788ad09f95be82a568f697f44bbf8d",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/pdcaParts.jsx",
+   "decls": [
+    {
+     "name": "PdcaVerdictBadge",
+     "sha256": "ef6b574d8114e5c7f5f8bdaae96378c877257bdccc9569b3453eef30cce873d6",
+     "chars": 512,
+     "lines": 6
+    },
+    {
+     "name": "PdcaMiniTrend",
+     "sha256": "9b0a4622df3c9a107c31c976bd7ce87c2966ff2ab42c33994d40d82a6a72ba7e",
+     "chars": 2652,
+     "lines": 36
+    },
+    {
+     "name": "StripPlot",
+     "sha256": "31d82930249ca7943a3716614e185eaf75e9b1689695674d657952dd74887358",
+     "chars": 2897,
+     "lines": 40
+    }
+   ],
+   "droppedImports": [
+    "pdcaKpiValue(./domain/goal/verdictEngine.js)"
+   ]
+  },
+  {
+   "base": "6b46f098a32fcefa601d2c5a85b5d0e72b181597",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/processAnalysisCalc.js",
+   "decls": [
+    {
+     "name": "stepBreakdown",
+     "sha256": "05bc2d2df5faeccb75f90150d23f8914b1f3d1cc62f599d2d8d482c9a337fb6b",
+     "chars": 2545,
+     "lines": 35
+    },
+    {
+     "name": "obsElementStats",
+     "sha256": "9a4a7b983c0215daadd9aa474eaf522069019a0758d58cabe19c9bdba29f883a",
+     "chars": 1846,
+     "lines": 29
+    },
+    {
+     "name": "processRawSamples",
+     "sha256": "9d0bfca8d5a84349e007e641a60a875ca907540f0256bb5494dde6fdbea2b03e",
+     "chars": 1354,
+     "lines": 24
+    },
+    {
+     "name": "makeImprovementCard",
+     "sha256": "298101d766387100bec3f3d681f4b8b411f1261e8a16cdb6ac04cd8e82108260",
+     "chars": 913,
+     "lines": 13
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "118072382eced1606e8b80088ed14a8690e1a5cd",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/profitRanking.js",
+   "decls": [
+    {
+     "name": "profitRanking",
+     "sha256": "83dfe1b3b86d025a126815a41e580f601bae8c76577786c07bef9b6a6aa412fa",
+     "chars": 4874,
+     "lines": 76
+    },
+    {
+     "name": "crossStepRanking",
+     "sha256": "f595127f74df4c42f56c4e8854198b19199f34a7ce1a90a5c3fae2b9dbe19ac9",
+     "chars": 2632,
+     "lines": 39
+    },
+    {
+     "name": "improvementScoreboard",
+     "sha256": "53cebcb1f300ff4232c3e378c7f6dbbec9385951b5be7daaa3820046dbd485a8",
+     "chars": 2095,
+     "lines": 35
+    },
+    {
+     "name": "profitDetail",
+     "sha256": "622ea49bc31ad8dc3d66b09e549ef8115a292a16c8d0af5bc610f745e88541f5",
+     "chars": 1988,
+     "lines": 29
+    },
+    {
+     "name": "enumerateModelSteps",
+     "sha256": "4d520e5b689da0464ffc7833be408be617b2b94eecb4fb3acb16e7361f673bb4",
+     "chars": 480,
+     "lines": 12
+    },
+    {
+     "name": "enumerateModelTplSteps",
+     "sha256": "e8ddb8960fa13586a5a8bcdb6357d1d9c6d7dc16a37f84292c652ef8d5f0207c",
+     "chars": 544,
+     "lines": 13
+    }
+   ],
+   "droppedImports": [
+    "pdcaWindowDays(./domain/goal/verdictEngine.js)",
+    "annualOccurrencesOf(./domain/goal/occurrence.js)",
+    "laborSecOf(./domain/goal/occurrence.js)",
+    "machineSecOf(./domain/goal/occurrence.js)"
+   ]
+  },
+  {
+   "base": "64a317762f1aac9ed7c06483eb3885bb6c025a3a",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/svgCharts.js",
+   "decls": [
+    {
+     "name": "svgEsc",
+     "sha256": "d203024178daa1cf82028bc4d1e12fb402312a76951c691a1b14f0133152db38",
+     "chars": 110,
+     "lines": 1
+    },
+    {
+     "name": "SVG_FONT",
+     "sha256": "52bf8b4f1ed55ad7038355afc1e2e476a9d6c8a26c4d17764531e8a4496d0b18",
+     "chars": 85,
+     "lines": 1
+    },
+    {
+     "name": "svgWrap",
+     "sha256": "fb07fccf6a1174da2c00e6370b94d42ac01af36caeb0607b69057114fe50aa3e",
+     "chars": 216,
+     "lines": 1
+    },
+    {
+     "name": "svgPareto",
+     "sha256": "3deda3dc250b7e9963468f2d3e3cf30be0caae3b2deed113797b993db0d837ff",
+     "chars": 2993,
+     "lines": 33
+    },
+    {
+     "name": "svgStrip",
+     "sha256": "9e44a6e994a2b92d9b38e2cc16b55877547459ac88cd4e67e7574e78c4e2145c",
+     "chars": 2345,
+     "lines": 20
+    },
+    {
+     "name": "svgTrend",
+     "sha256": "9341c26c390296f8ee6c7692410219b3643979bec7c08af98f4935cc3f411822",
+     "chars": 1931,
+     "lines": 17
+    },
+    {
+     "name": "svgBars",
+     "sha256": "c4ac8cf0447f0dcd74c89a99723697ac1b5ee9c2e0dd1f4c42b3c471c8364595",
+     "chars": 1317,
+     "lines": 15
+    },
+    {
+     "name": "svgElement",
+     "sha256": "c9273c14e03d688a7d6c227bfc02088274bad2a502fe2387de0a061527fac7fa",
+     "chars": 1467,
+     "lines": 20
+    },
+    {
+     "name": "svgToPng",
+     "sha256": "4f1d7d011eaa9fa2b2f3e11f38cb1151d7a445317c39cc2c1e40c73a33cb3cb7",
+     "chars": 901,
+     "lines": 21
+    }
+   ],
+   "droppedImports": [
+    "statsOf(./domain/pdcaFormat.js)"
+   ]
+  },
+  {
+   "base": "e98c1ff9aba529d33f49891e4fd1e5caa09bdfe9",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/goalCalc.js",
+   "decls": [
+    {
+     "name": "GOAL_SHARED_NS",
+     "sha256": "a6d19c4369bdbca641839f42c3dd9e8e0b07011f424b82f51358d518a0747e36",
+     "chars": 40,
+     "lines": 1
+    },
+    {
+     "name": "GOAL_DEFAULT_YEAR",
+     "sha256": "cdfbbc840fba61368edc59bd5c62a2b8c798baa4f6015b54ce0cb796ca44a0a4",
+     "chars": 93,
+     "lines": 1
+    },
+    {
+     "name": "fiscalYearOf",
+     "sha256": "09630a0d872058b0f93eabdb0716c779e11241806a647ef9d4717487900409dc",
+     "chars": 604,
+     "lines": 12
+    },
+    {
+     "name": "dataStartMsOf",
+     "sha256": "b3c1c78893054d65b8ed48721e03b9bffda77cba0e99481ae54b17319a75b33e",
+     "chars": 541,
+     "lines": 14
+    },
+    {
+     "name": "goalMeasureWindow",
+     "sha256": "35980eb1e06f9107eb5396b7530b3312df2d34aef4313df72d078e09763ed3f7",
+     "chars": 311,
+     "lines": 6
+    },
+    {
+     "name": "goalAppSummary",
+     "sha256": "96903bbdaf6bcb2b410454f86ce7cd19ed88810017e657e8da05bc463a2a1596",
+     "chars": 594,
+     "lines": 7
+    },
+    {
+     "name": "goalCardYen",
+     "sha256": "2733463bf607e120720080eab2ce82d057fcb3e756529c0dcc4e296b57948dfa",
+     "chars": 1297,
+     "lines": 19
+    },
+    {
+     "name": "goalBankOf",
+     "sha256": "7e1bdc1c285b56bf134c1a1602674179fd60e2951be4faa86d249d22e4c3b8f2",
+     "chars": 2206,
+     "lines": 34
+    },
+    {
+     "name": "goalWeekKey",
+     "sha256": "a47654316310b104844ebc3b86c94fd86ae879bec2a9569ef0ce84569c72fc7d",
+     "chars": 304,
+     "lines": 6
+    },
+    {
+     "name": "GOAL_ENGINE_DEFAULTS",
+     "sha256": "2487c5ac97f3d25c68901f2acc52eb9571047dedc4c560efe23e2857bbef2bc6",
+     "chars": 728,
+     "lines": 14
+    },
+    {
+     "name": "goalEngineOf",
+     "sha256": "0fa8ee6b6dfab615147e9faa6b66fc7f0b056cfca4592efe053c352271598167",
+     "chars": 104,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "bb773d4758f2f142666a093959c869771b9204a4",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/GrowthView.jsx",
+   "decls": [
+    {
+     "name": "GROWTH_SORTS",
+     "sha256": "987cc0ec4b94f0320f3fd8f39b637a3658cea6c37a217b422aef578debbf1a17",
+     "chars": 194,
+     "lines": 7
+    },
+    {
+     "name": "GrowthTierBadge",
+     "sha256": "197ad1bbd46a9b765cca68dbdf8ff39f1a1eef4d440c6b7282655a0c8ffd26ba",
+     "chars": 810,
+     "lines": 12
+    },
+    {
+     "name": "GrowthBaselineBadge",
+     "sha256": "eaf85f4a7930f7f721eb51b402d9993e081da6c61e7750507a543f83c2ce9703",
+     "chars": 704,
+     "lines": 14
+    },
+    {
+     "name": "GrowthView",
+     "sha256": "a2ffcd0857f1b556332513c638a983befe74567d6815930ca5026c545f7c88b3",
+     "chars": 20468,
+     "lines": 303
+    }
+   ],
+   "droppedImports": [
+    "normalizeTrainingConfig(./domain/traineeProgress.js)",
+    "collectTraineeCells(./domain/traineeProgress.js)",
+    "buildTraineeReport(./domain/traineeProgress.js)",
+    "traineeTargetSecOf(./domain/measureWindow.js)"
+   ]
+  },
+  {
+   "base": "f3dfcad0f85f933cd550cd6ba2d71e1bff0d3077",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ImprovementCardModal.jsx",
+   "decls": [
+    {
+     "name": "ImprovementCardModal",
+     "sha256": "24b75099886d7acfaa9ee74d216ca1a181bc9f68af27b1f2422f965f95bbbee5",
+     "chars": 20136,
+     "lines": 248
+    }
+   ],
+   "droppedImports": [
+    "qualityGuardOf(./domain/goal/effectiveGate.js)",
+    "canCloseEffective(./domain/goal/effectiveGate.js)",
+    "sustainCheckDue(./domain/goal/effectiveGate.js)",
+    "sustainVerdict(./domain/goal/effectiveGate.js)",
+    "cardStageOf(./domain/goal/effectiveGate.js)",
+    "pdcaFmtDateTime(./domain/pdcaFormat.js)",
+    "pdcaKpiDisplay(./domain/pdcaFormat.js)"
+   ]
+  },
+  {
+   "base": "5db764b7f5178f9f07e01692ec27a02b47492b10",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ProfitDetailModal.jsx",
+   "decls": [
+    {
+     "name": "ProfitDetailModal",
+     "sha256": "5fe4bc545887ff39def60b73dca22c4305bba9bb06a58256f2adcc554698c253",
+     "chars": 8482,
+     "lines": 85
+    }
+   ],
+   "droppedImports": [
+    "profitDetail(./features/analytics/profitRanking.js)"
+   ]
+  },
+  {
+   "base": "9a97d0ecac752e1dd52d4b1ef6f3289e632e7da5",
+   "from": "src/App.jsx",
+   "to": "src/platform/dataWindow.js",
+   "decls": [
+    {
+     "name": "FS_API",
+     "sha256": "4367592f2cdbbdd75749911281a4f07b734b4252a28a3a13d32af6fc90c03759",
+     "chars": 245,
+     "lines": 1
+    },
+    {
+     "name": "_oldPrevTally",
+     "sha256": "a255be460936561edaca84143782ce0353d2458b6626fd8f35697d8339915962",
+     "chars": 25,
+     "lines": 1
+    },
+    {
+     "name": "rememberOldPrevTally",
+     "sha256": "0484b96764c1ac4e66773d1008854ecadbb5b0afa5b26f010e5b1669011f8b0d",
+     "chars": 59,
+     "lines": 1
+    },
+    {
+     "name": "tallyDayToWindowKey",
+     "sha256": "965479df59c2ccfb61bce7047f0dcef0bb14ff82938e92359a751b58df5e48ec",
+     "chars": 212,
+     "lines": 6
+    },
+    {
+     "name": "oldTallyFor",
+     "sha256": "eca5610fafa45f330d8fe5791cf687935d4036f6b83d99fc8a5dc80d80efa0f7",
+     "chars": 282,
+     "lines": 7
+    },
+    {
+     "name": "EST",
+     "sha256": "1615ce19ffeb16c4b1e848ce9039b6f65384e23f6ffbb809bb0b3602439fd066",
+     "chars": 288,
+     "lines": 6
+    },
+    {
+     "name": "estSetOnPrev",
+     "sha256": "5b68c66f92b517e9688f436c321fec73b594974910dc62886677e4213ac5db7d",
+     "chars": 50,
+     "lines": 1
+    },
+    {
+     "name": "estClearOnPrev",
+     "sha256": "1c9cab46af369881dac71b9c5bba630a33081ade2df40256d8482dd1c2a791c3",
+     "chars": 77,
+     "lines": 1
+    },
+    {
+     "name": "estSetTallyNow",
+     "sha256": "a9f75213e34c4fcebec421bc9ad5598259f9720688657d4a637008d21e996e15",
+     "chars": 54,
+     "lines": 1
+    },
+    {
+     "name": "estStart",
+     "sha256": "1da0937c8bfc9dd95cdc935d1190954c66488a41b9f21520c3ad7886f8889702",
+     "chars": 577,
+     "lines": 14
+    },
+    {
+     "name": "estFlushNow",
+     "sha256": "4c27ad4441c9d8fb1b53c89d98fdb411649273e23c586201c8ef6ab3d50bbbaf",
+     "chars": 966,
+     "lines": 21
+    },
+    {
+     "name": "estFlushSoon",
+     "sha256": "8d5e9e57db22736d5844b0d1eaa1fdadf351f47191e57f5318bbc1f581d9bd82",
+     "chars": 131,
+     "lines": 4
+    },
+    {
+     "name": "estBillAll",
+     "sha256": "35e5f2b8e367f2c654348289fe90dd3b0de00e0b10eae9232fa50ec4ad03ecaa",
+     "chars": 469,
+     "lines": 10
+    },
+    {
+     "name": "estAlive",
+     "sha256": "f61704fcee268fd1a7bf553d10d2511ef849f41ee42236c972b705a94414e411",
+     "chars": 137,
+     "lines": 4
+    },
+    {
+     "name": "estTick",
+     "sha256": "4588102048139a4745e0e1b372f4b7682e0bb4224f35b99dabaeba617167ed00",
+     "chars": 245,
+     "lines": 8
+    },
+    {
+     "name": "estRead",
+     "sha256": "d0d2e8d61c533d347d5b3ed2dd265118c42887d1648539a9263031d85a527e78",
+     "chars": 159,
+     "lines": 3
+    },
+    {
+     "name": "estNoteOpen",
+     "sha256": "eb580eeaff5c2fbd78348333e2db7102abcc64282d2aeffb1be571721a355f58",
+     "chars": 147,
+     "lines": 3
+    },
+    {
+     "name": "estCountRest",
+     "sha256": "110ee7d0634c707d9dfa5b46b69464b1dd8d77870bc245b88d4a3c2d9bb18c1e",
+     "chars": 74,
+     "lines": 1
+    },
+    {
+     "name": "estSubStart",
+     "sha256": "5fa80e9345aad09967bcccabac5e4c7a7059da02b36a35c1760f5b9d3d44f45b",
+     "chars": 388,
+     "lines": 11
+    },
+    {
+     "name": "estSubEnd",
+     "sha256": "65d3b00df45c42550782a0e2b2409d99c8cd958d41568fa12dba1cc930ef7e6b",
+     "chars": 91,
+     "lines": 1
+    },
+    {
+     "name": "estOnSnapshot",
+     "sha256": "5e2f6489e1362394305a7099e04d9d5ee634a633cb423102f7954df39f436447",
+     "chars": 1496,
+     "lines": 35
+    },
+    {
+     "name": "_estPath",
+     "sha256": "492aa6c9b269fe1da855c84a49971a988abaa18c62b7b1bb1d314e60bac2dba2",
+     "chars": 31,
+     "lines": 1
+    },
+    {
+     "name": "tagEstPath",
+     "sha256": "fc18a0b352c8bdcd83902848ce6a18e7d194edc919304e18b3c5daf52baf7e41",
+     "chars": 130,
+     "lines": 1
+    },
+    {
+     "name": "estPathOf",
+     "sha256": "f471bc7a29550e91e45c6740a324657861969d70682d9a0560a394fcc5fa6f27",
+     "chars": 96,
+     "lines": 1
+    },
+    {
+     "name": "estMeter",
+     "sha256": "8517ac72e195eec9e35cbf927101e53ef0167b7e4d80341ee0da0e1a15d6d763",
+     "chars": 3092,
+     "lines": 57
+    },
+    {
+     "name": "FS_EST",
+     "sha256": "6ab369f3b5f16fd294d4f378e9ea8d9bebe5d6c3ba6435903ee7e59ae4cc773b",
+     "chars": 32,
+     "lines": 1
+    },
+    {
+     "name": "_routeProviders",
+     "sha256": "eaa7f5188e9bc6a2bac56c22bc634aef017ef5a649828052a62d198f4db23e74",
+     "chars": 40,
+     "lines": 1
+    },
+    {
+     "name": "_routePbConfig",
+     "sha256": "52b415c2b68a03df916afadeefbd5cfcf1eb3fa233e669db9d9129b5092dc7fb",
+     "chars": 26,
+     "lines": 1
+    },
+    {
+     "name": "applyDataRoute",
+     "sha256": "71fb0b5c08469f7e38ad36fbfc5088868b9f0b89b4cac98bc49330613ad6e079",
+     "chars": 811,
+     "lines": 14
+    },
+    {
+     "name": "DATA_ROUTE_KEY",
+     "sha256": "2de287ad1c34846be55b94bd307bfd0a84843adac71eb4aeb219ec80d9704c57",
+     "chars": 39,
+     "lines": 1
+    },
+    {
+     "name": "_routeInit",
+     "sha256": "f0a21519546fdcc2f4193e465a7a286166d01bcac52ce4801466b9fd6bb87fd4",
+     "chars": 23,
+     "lines": 1
+    },
+    {
+     "name": "ensureDataRoute",
+     "sha256": "3d5ac9bab9108b16f8c606c6760c6e826d88ba818da309169aeccd1db3ff71b8",
+     "chars": 289,
+     "lines": 8
+    },
+    {
+     "name": "DATA",
+     "sha256": "3ca8cad16ae5c612513448aadc7956a85a9121a1559a51e72fe8fb07c0c7c47d",
+     "chars": 109,
+     "lines": 1
+    },
+    {
+     "name": "APP_DATA_ID",
+     "sha256": "7a60470e438d261cff3d70d42c04d19b63276a7812ba0ee5e9e1b0622baebf3f",
+     "chars": 42,
+     "lines": 1
+    }
+   ],
+   "droppedImports": [
+    "collection(firebase/firestore)",
+    "doc(firebase/firestore)",
+    "setDoc(firebase/firestore)",
+    "deleteDoc(firebase/firestore)",
+    "onSnapshot(firebase/firestore)",
+    "serverTimestamp(firebase/firestore)",
+    "query(firebase/firestore)",
+    "orderBy(firebase/firestore)",
+    "limit(firebase/firestore)",
+    "where(firebase/firestore)",
+    "getDocs(firebase/firestore)",
+    "getDocsFromServer(firebase/firestore)",
+    "getDocsFromCache(firebase/firestore)",
+    "getDoc(firebase/firestore)",
+    "getDocFromServer(firebase/firestore)",
+    "getCountFromServer(firebase/firestore)",
+    "updateDoc(firebase/firestore)",
+    "deleteField(firebase/firestore)",
+    "runTransaction(firebase/firestore)",
+    "providerFor(./data/provider.js)",
+    "providersFromSettings(./data/routes.js)",
+    "pathColName(./domain/readEstimate.js)",
+    "emptyEstDelta(./domain/readEstimate.js)",
+    "estDeltaAdd(./domain/readEstimate.js)",
+    "estDeltaEmpty(./domain/readEstimate.js)",
+    "mergeEstDelta(./domain/readEstimate.js)",
+    "pushPrevLog(./domain/readEstimate.js)",
+    "listenerEstimate(./domain/readEstimate.js)",
+    "oneShotEstimate(./domain/readEstimate.js)",
+    "isLongGap(./domain/readEstimate.js)"
+   ]
+  },
+  {
+   "base": "9774a90d6f4f377e527b2a1098caad1f11f37461",
+   "from": "src/App.jsx",
+   "to": "src/platform/storageUpload.js",
+   "decls": [
+    {
+     "name": "_storageInstance",
+     "sha256": "b967ac445a421317e994badf909dd770ca002f9acaa3b9827878ae0493862a67",
+     "chars": 28,
+     "lines": 1
+    },
+    {
+     "name": "getStorageInstance",
+     "sha256": "1acd477df748acbaca8de534bd200d8d7819668c48c87477b3804f07a5c32439",
+     "chars": 222,
+     "lines": 9
+    },
+    {
+     "name": "uploadImageToStorage",
+     "sha256": "2834fe41af90499cab2bbce83929b6bfbdb5d1e28e6c7921e70f668fb7b79ff0",
+     "chars": 863,
+     "lines": 19
+    },
+    {
+     "name": "uploadFileToStorage",
+     "sha256": "7333ed8e41e20ca65be822b235367a973b257df247b8cfb602ed8a2cdfaa155c",
+     "chars": 672,
+     "lines": 15
+    }
+   ],
+   "droppedImports": [
+    "getStorage(firebase/storage)",
+    "storageRef(firebase/storage)",
+    "uploadString(firebase/storage)",
+    "getDownloadURL(firebase/storage)"
+   ]
+  },
+  {
+   "base": "c3434b841c0abb03f9750786845c0dfbc09d1a1c",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/weeklyBrief.js",
+   "decls": [
+    {
+     "name": "goalCardLastMs",
+     "sha256": "bfa3c186db587351ef343d9119f516f8ded773e04683b401373636d7af14b941",
+     "chars": 235,
+     "lines": 5
+    },
+    {
+     "name": "goalMethodHint",
+     "sha256": "6be83e5469c11a70eee977ed95ae0d492cad99e1f1c45045d7d5bee75890fbef",
+     "chars": 522,
+     "lines": 7
+    },
+    {
+     "name": "buildWeeklyBrief",
+     "sha256": "b24ff1c8d02314738453895ebb385ba33b8ecf72b5f75b2d6f9a4f89f98d74ae",
+     "chars": 11506,
+     "lines": 149
+    },
+    {
+     "name": "WEEKLY_BRIEF_PUSH_OF",
+     "sha256": "0b018ab37ec3a476bf1689decd7112691c5b2b81b8148085f5a88c658dc8f76d",
+     "chars": 216,
+     "lines": 4
+    },
+    {
+     "name": "generateWeeklyBrief",
+     "sha256": "e038c0b3a10b40b9ed0e9ddd07d52de527d8f0a6fbc8801489ce71b787c5b368",
+     "chars": 4283,
+     "lines": 67
+    }
+   ],
+   "droppedImports": [
+    "fetchAllPaged(./domain/goal/pager.js)",
+    "goalGapOf(./domain/goal/portfolioPlanner.js)",
+    "candidateOf(./domain/goal/portfolioPlanner.js)",
+    "planPortfolio(./domain/goal/portfolioPlanner.js)",
+    "sendPushViaWorker(./push.js)",
+    "fiscalYearOf(./features/analytics/goalCalc.js)",
+    "goalAppSummary(./features/analytics/goalCalc.js)",
+    "goalCardYen(./features/analytics/goalCalc.js)",
+    "goalBankOf(./features/analytics/goalCalc.js)",
+    "goalWeekKey(./features/analytics/goalCalc.js)",
+    "goalEngineOf(./features/analytics/goalCalc.js)"
+   ]
+  },
+  {
+   "base": "a0627519e3e6bf81a4fb1f17119500498d44721b",
+   "from": "src/App.jsx",
+   "to": "src/features/templates/MeasurementOverridesPanel.jsx",
+   "decls": [
+    {
+     "name": "MeasurementOverridesPanel",
+     "sha256": "9b89a8837e22a074dc888e003e83dc6dabc5b0d1bd1e91282005ce12c176ca4f",
+     "chars": 14785,
+     "lines": 228
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "87ba18953d5e0a5300497c2e6a569be065190830",
+   "from": "src/App.jsx",
+   "to": "src/features/templates/TemplateListSection.jsx",
+   "decls": [
+    {
+     "name": "TemplateListSection",
+     "sha256": "49ac8c33483e41c9cd4300ca8eb4698057475ce47f010b6bcabef141c600e738",
+     "chars": 12965,
+     "lines": 207
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "3335e35550a2256e03f504cdfb217cef8202e441",
+   "from": "src/App.jsx",
+   "to": "src/features/settings/ItemMasterPanel.jsx",
+   "decls": [
+    {
+     "name": "ItemMasterPanel",
+     "sha256": "370f511cc2fa5fd3f4dae0929e266e79ad93ba56362d2a370d249d685d999a4f",
+     "chars": 13463,
+     "lines": 262
+    }
+   ],
+   "droppedImports": [
+    "normalizeItemName(./domain/itemMaster.js)",
+    "itemMasterRows(./domain/itemMaster.js)",
+    "unregisteredItems(./domain/itemMaster.js)",
+    "itemNameConflicts(./domain/itemMaster.js)",
+    "withItem(./domain/itemMaster.js)",
+    "withoutItem(./domain/itemMaster.js)"
+   ]
+  },
+  {
+   "base": "5abd90e06e8c476b51d8ae77f713258791f48338",
+   "from": "src/App.jsx",
+   "to": "src/features/progress/ShiftHandoverModal.jsx",
+   "decls": [
+    {
+     "name": "ShiftHandoverModal",
+     "sha256": "9bb96170f53de463025c0e56f3b7b41e3a386579e15c4e5b13baa57b7a78f094",
+     "chars": 8280,
+     "lines": 166
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "b6bc112ef6a23c2a687a14f910c7572daf5a1405",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/panelBits.js",
+   "decls": [
+    {
+     "name": "ABSENCE_DAY_CHOICES",
+     "sha256": "8dcf980456d08d8f2bdc611574e3832759751ddeadd25bee8405a104d36cc824",
+     "chars": 50,
+     "lines": 1
+    },
+    {
+     "name": "OVERTIME_EXTRA_CHOICES",
+     "sha256": "ba924c4d908329d311d59eaf83400bc76324813a84cfe727fae603de5bd5222b",
+     "chars": 236,
+     "lines": 5
+    },
+    {
+     "name": "isNum",
+     "sha256": "048d3a266ad145a8e59de733e2e8eb4584edfcebd941d3bb51b41cba259be1dc",
+     "chars": 65,
+     "lines": 1
+    },
+    {
+     "name": "pad2",
+     "sha256": "ba0ef2e2657c8c38102c7ea1f36c5d5fc1edd7fd64e0f7e8990003fccdac07da",
+     "chars": 47,
+     "lines": 1
+    },
+    {
+     "name": "SELECT_CLASS",
+     "sha256": "cd3623a9e81e91cf7fc905187e26cafad20ca908e3ab92fd7f98954633d62d81",
+     "chars": 149,
+     "lines": 1
+    },
+    {
+     "name": "REALISM_TAP",
+     "sha256": "664c5db0721dc3d094a676db4b298df4ca5296b362543e9daa6920c29806856d",
+     "chars": 56,
+     "lines": 1
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "25a8d4da178936da8db7a6a46cf4b4f32b38f63f",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/RealismBox.jsx",
+   "decls": [
+    {
+     "name": "RealismPicks",
+     "sha256": "400409f08d53a46f688b2b2c6ba0c59f189bee0b87aba02d60682520fc277746",
+     "chars": 753,
+     "lines": 21
+    },
+    {
+     "name": "RealismRow",
+     "sha256": "5d5a16933b42f44212ddc02c7b4e0a9cf9c5ab242c1fe03d030a6c3d15ce2cd6",
+     "chars": 853,
+     "lines": 15
+    },
+    {
+     "name": "RealismBox",
+     "sha256": "2fa4aecf8613da6e40c31b496bad621d07fa0b9476a3e0f09d4feb040eb1c927",
+     "chars": 14157,
+     "lines": 283
+    }
+   ],
+   "droppedImports": [
+    "normalizeCapInput(./opsim/realism.js)",
+    "normalizeLeadInput(./opsim/realism.js)"
+   ]
+  },
+  {
+   "base": "23561f17cf18a61a6939297c017cace70a4efb68",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/AssumptionCard.jsx",
+   "decls": [
+    {
+     "name": "CardBox",
+     "sha256": "ebef2c687fa840b674f8a7e6faa19c607e42333b81a9bbd8da057224e08d12b8",
+     "chars": 890,
+     "lines": 16
+    },
+    {
+     "name": "PickerRow",
+     "sha256": "ccd195547a32277b62c12b5e574528fabb56e2c12763283ab1a148c0cf708e65",
+     "chars": 358,
+     "lines": 9
+    },
+    {
+     "name": "NoticeBar",
+     "sha256": "c95cb0cf906b9ca5ede1fc00c513598a06e58ef10291f4e79850ca4f5219d3a8",
+     "chars": 584,
+     "lines": 14
+    },
+    {
+     "name": "AssumptionCard",
+     "sha256": "eef159c65efada9fde5cc48269f294258dba998986fcee017e2944ffa7fcecc6",
+     "chars": 14967,
+     "lines": 325
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "98f8e656b61a0cf71668e4d23a7f84d4554e118c",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/ResultStrips.jsx",
+   "decls": [
+    {
+     "name": "WhatIfDiffStrip",
+     "sha256": "87028df57dd649697efa7bef5e09ce3d12ac2c449ed4c411cefc8eb52da408a9",
+     "chars": 2356,
+     "lines": 46
+    },
+    {
+     "name": "DueConflictStrip",
+     "sha256": "6f44745d3247328391caa7d3e3fdc98499aa60bd3d3ff88f946227670e18acdb",
+     "chars": 797,
+     "lines": 13
+    },
+    {
+     "name": "StaleStrip",
+     "sha256": "1f141287e1b2930e3af22ca108925bb45814af7655b58f869b29a474b34dcecb",
+     "chars": 759,
+     "lines": 13
+    },
+    {
+     "name": "ResampleFoldStrip",
+     "sha256": "e23325cd8c52bffbde0f440ede7d55cbf4e2895712916a770b9ed7325093fc4a",
+     "chars": 3290,
+     "lines": 60
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "016bf62eadb39dc874a1ad23a23f8a4da3a2a1ee",
+   "from": "src/OperationsSimulationPanel.jsx",
+   "to": "src/opsim/panel/SmallDialogs.jsx",
+   "decls": [
+    {
+     "name": "GearFocusBox",
+     "sha256": "0d3bebb5ece29b7db999791eef1562813ed35347d77609fc82ad6ece6b7aae7c",
+     "chars": 1079,
+     "lines": 32
+    },
+    {
+     "name": "LotListDialog",
+     "sha256": "22b9e01f59f097bb7f1d22cddba1f99885f0431e91d8da356921e40972d34eda",
+     "chars": 3162,
+     "lines": 73
+    },
+    {
+     "name": "EvidenceCard",
+     "sha256": "7fa4ace103d60fd6704ae968bfb87ba9e4ba71427b50808e50f92bade4c5d778",
+     "chars": 1126,
+     "lines": 26
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "cf1c8ec9b9827903e2a18d82aeb7defda31d4a56",
+   "from": "src/App.jsx",
+   "to": "src/features/video/VideoToPhotosModal.jsx",
+   "decls": [
+    {
+     "name": "VideoToPhotosModal",
+     "sha256": "226821349ee4c5f0d1c2be28a0902390806a3e0004d964484eb04ea6658c1765",
+     "chars": 8537,
+     "lines": 134
+    }
+   ],
+   "droppedImports": [
+    "requestGeminiFramesDraft(./platform/geminiFramesDraft.js)"
+   ]
+  },
+  {
+   "base": "c58318f08db07c7201319818b751ead7fe26148f",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AuditBackupPanel.jsx",
+   "decls": [
+    {
+     "name": "AuditBackupPanel",
+     "sha256": "6ab2d8b0ef2affc40670a2a66e777cde102d293a64d1575552ac5b6d3edf9d17",
+     "chars": 21537,
+     "lines": 285
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "7d33ba8fc493dc46f8893ffdd4295cda913d15c6",
+   "from": "src/App.jsx",
+   "to": "src/platform/xlsxGrid.js",
+   "decls": [
+    {
+     "name": "xlsxRefToRC_pl",
+     "sha256": "273c197cd71e4df959317c56f0af442280eb656f7c0d9853087c65f9881314ef",
+     "chars": 228,
+     "lines": 7
+    },
+    {
+     "name": "readXlsxGridWithJSZip_pl",
+     "sha256": "4e48033b00b64ddee0bd7aa7c9e9b9df5d934d67c4115943ac13632e6ebaa098",
+     "chars": 3024,
+     "lines": 64
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "31f58a141908bb6fbe00b244405f6915b6e19c8b",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/KpiDetailView.jsx",
+   "decls": [
+    {
+     "name": "KpiDetailView",
+     "sha256": "5a82073c3d33f9760c53116d0d4dbf4e53722de0037f8a208f68db8b3dcac393",
+     "chars": 23837,
+     "lines": 286
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "1a3c7a9734613e3ec21430bd697595f756bbd84f",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ProcessInsightsTab.jsx",
+   "decls": [
+    {
+     "name": "calculateStats",
+     "sha256": "febc86452aac548da268efcc974c8f468ed6fd7c55e9ea3b70a33d1e6ee16ef3",
+     "chars": 1150,
+     "lines": 25
+    },
+    {
+     "name": "TargetTimeHistoryPanel",
+     "sha256": "a66fce37cd3eec5d913c9b703e9366ef585c55273bd2ffef10472dbb43323501",
+     "chars": 3427,
+     "lines": 39
+    },
+    {
+     "name": "ProcessInsightsTab",
+     "sha256": "92b59f88dc1bc2253dcd79c7c89ff8f27779bebedcf8a8b8016688f82dca00bc",
+     "chars": 51491,
+     "lines": 741
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "49075523041cdac8b1ea2648094de2a342a7cc94",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/improvementCap.js",
+   "decls": [
+    {
+     "name": "IMPROVEMENT_ACTIVE_STATUSES",
+     "sha256": "2503743e0b7736280dd6c3f634ac197adb80e90d3fb3fc56b1a1d50cc8eee356",
+     "chars": 67,
+     "lines": 1
+    },
+    {
+     "name": "improvementCapOk",
+     "sha256": "cf54fda5cba59c6263c2b3a0ba7310b2b95ae2e0a5d747ffb1a170fd3d86f2e1",
+     "chars": 475,
+     "lines": 10
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "92bc4433a2373b953d7a0fc0270eb09ff77db9fb",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/EmptyDataHint.jsx",
+   "decls": [
+    {
+     "name": "EmptyDataHint",
+     "sha256": "632ccc676d57a0f68f7d1fc657df8048451903849c3a76c4d94ce85f84c96199",
+     "chars": 1530,
+     "lines": 27
+    }
+   ],
+   "droppedImports": []
+  },
+  {
+   "base": "84081b74bb11bf78a4e07e48e35f45f87a64ff0e",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ImprovementCardsPanel.jsx",
+   "decls": [
+    {
+     "name": "PDCA_COLS",
+     "sha256": "aa5fff06ef922a3b84187c67577aaac4a132b563ff3b749df2f0befb2318b776",
+     "chars": 47,
+     "lines": 1
+    },
+    {
+     "name": "ImprovementCardsPanel",
+     "sha256": "b33642e82c82f13dc89534a66cfb5d86129db222b353e9e3f4a9630ebc5daaac",
+     "chars": 48743,
+     "lines": 569
+    }
+   ],
+   "droppedImports": [
+    "computeVerdict(./domain/goal/verdictEngine.js)",
+    "improvementScoreboard(./features/analytics/profitRanking.js)",
+    "enumerateModelSteps(./features/analytics/profitRanking.js)"
+   ]
+  },
+  {
+   "base": "5aa38a5d5a0c46e2699757e3ae69e9bd01d3cacd",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/ProcessAnalysisView.jsx",
+   "decls": [
+    {
+     "name": "RawFixModal",
+     "sha256": "0791b8b960af8dfef44ea42c519f0253f217c20c7efa34ba02baa4eb242aba0d",
+     "chars": 2120,
+     "lines": 26
+    },
+    {
+     "name": "ProcessAnalysisView",
+     "sha256": "eabcd1a5beae3d765cfc39296563fb6c23cc485855f26c90cbc3e1fb0baa634b",
+     "chars": 34421,
+     "lines": 379
+    }
+   ],
+   "droppedImports": [
+    "medianOf(./domain/pdcaFormat.js)",
+    "pdcaFmtDate(./domain/pdcaFormat.js)",
+    "stepBreakdown(./features/analytics/processAnalysisCalc.js)",
+    "obsElementStats(./features/analytics/processAnalysisCalc.js)",
+    "processRawSamples(./features/analytics/processAnalysisCalc.js)",
+    "makeImprovementCard(./features/analytics/processAnalysisCalc.js)",
+    "svgPareto(./features/analytics/svgCharts.js)",
+    "svgStrip(./features/analytics/svgCharts.js)",
+    "svgTrend(./features/analytics/svgCharts.js)",
+    "svgBars(./features/analytics/svgCharts.js)",
+    "svgElement(./features/analytics/svgCharts.js)",
+    "svgToPng(./features/analytics/svgCharts.js)",
+    "improvementCapOk(./features/analytics/improvementCap.js)"
+   ]
+  },
+  {
+   "base": "c1fbfe2b615e6193e7f2171fcbd435b2e7df5a77",
+   "from": "src/App.jsx",
+   "to": "src/features/analytics/AnalysisView.jsx",
+   "decls": [
+    {
+     "name": "GOAL_KIT",
+     "sha256": "4251aeb8c328616bd14eb7238d65cf5ad59f4b05543e2f101d720b5a692d7a6c",
+     "chars": 153,
+     "lines": 1
+    },
+    {
+     "name": "AnalysisView",
+     "sha256": "19156b87c11893df4d091778fec2235781d58f9263990233710a548679034eb1",
+     "chars": 166642,
+     "lines": 2363
+    }
+   ],
+   "droppedImports": [
+    "intDeletePatch(./domain/interruptionLog.js)",
+    "taskTimeQualityOf(./domain/taskTimeQuality.js)",
+    "hasUsableInterval(./domain/taskTimeQuality.js)",
+    "localYM(./domain/localYM.js)",
+    "isStatTask(./domain/measureWindow.js)",
+    "measureWindow(./domain/measureWindow.js)",
+    "modelGroupsOf(./domain/modelGroups.js)",
+    "pdcaFmtSec(./domain/pdcaFormat.js)",
+    "profitRanking(./features/analytics/profitRanking.js)",
+    "crossStepRanking(./features/analytics/profitRanking.js)",
+    "enumerateModelTplSteps(./features/analytics/profitRanking.js)"
+   ]
+  }
+ ]
+}

@@ -1,10 +1,12 @@
 // 🏭 SAP 工程の進み(純粋関数・部品検査に届く見込みと機械グループの負荷)
-// 目的: SAP の工程表(行)から、指図ごとの「今どの工程か」「機械工程が終わる日」「部品検査に届く見込み日」、
+// 目的: 「裏方(画面なし) → sapProgress」 SAP の工程表(行)から、指図ごとの「今どの工程か」「機械工程が終わる日」「部品検査に届く見込み日」、
 //       作業区(機械グループ)ごとの負荷を出す。
 // 入力: sapXlsx.js の rows(A指図 B活動 C作業区 D作業テキスト F数量 H/I実績開始/終了(Excelシリアル) J/L/N標準値(H) R/S最早開始/終了 U品目 V品目テキスト)
 // 出力: buildOrders(rows) → 指図の配列 / reachList / loadByWorkCenter / loadByGroup / itemSummary
 // 触る外の物: なし(Firebase・ネットワーク・保存に触れない)
 // 確かめ方: node --test src/domain/__tests__/sapProgress.test.mjs
+
+import { classifyOp } from './sapSort.js';
 
 export const DAY_MS = 86400000;
 /** Excel シリアル → 'YYYY-MM-DD'(空・不正は null) */
@@ -14,37 +16,12 @@ export function serialToIso(n) {
 }
 export function isoToDayNo(iso) { return Math.floor(Date.parse(iso + 'T00:00:00Z') / DAY_MS); }
 
-// 作業区コード → 名前(作業テキストが空の行の保険)
-const CODE_FALLBACK = [
-    [2381, 2389, '平面研削'], [2371, 2379, '円筒研削'], [2390, 2396, '歯切り'], [2320, 2329, 'フライス'], [2330, 2336, '仕様変更'],
-    [2351, 2359, '横M/C'], [2361, 2369, '門M/C'], [2341, 2349, '立旋盤'], [2313, 2319, '旋盤'],
-    [2509, 2509, '三次元検査'], [2519, 2519, '受入検査'],
-];
-// 工程名のキーワード(先に当たった物を採用)
-const NAME_RULES = [
-    ['平面研削', '平面研削'], ['円筒研削', '円筒研削'], ['歯切り', '歯切り'],
-    ['ﾌﾗｲｽ', 'フライス'], ['フライス', 'フライス'], ['門M/C', '門M/C'], ['横M/C', '横M/C'],
-    ['立旋盤', '立旋盤'], ['旋盤', '旋盤'],
-];
-
 /** 作業テキスト・作業区 → { name, kind } kind: machine / inspect / wash / misc
- *  🚨 グループは 作業区コードの範囲で先に決める(作業テキストの揺れに引きずられない: 実データで 15 作業区が 2 つ以上の名前に入っていた)。
- *  検査は 作業区 2509(三次元検査)・2519(受入検査)で決める(作業テキストに「検査」とあっても 他の作業区は検査にしない: 検査前洗浄・長期保管本体検査) */
-export function readWorkName(text, code) {
-    const raw = String(text || '').replace(/：/g, ':').replace(/\s+/g, ' ').trim();
-    const t = raw.replace(/^\d{4}[:\s]+/, '');   // 先頭の「2385:」を外す
-    const c = Number(code);
-    if (c === 2509) return { name: '三次元検査', kind: 'inspect' };
-    if (c === 2519) return { name: '受入検査', kind: 'inspect' };
-    if (/洗浄/.test(t)) return { name: '面取り洗浄', kind: 'wash' };
-    const head = t.split(':')[0];
-    const isChange = /^仕様変更/.test(head);
-    if (!isChange && (/^付帯作業/.test(head) || /一時置き|応援|現合/.test(t))) return { name: t.includes('一時置き') ? '付帯作業(一時置き)' : '付帯作業', kind: 'misc' };
-    const f = CODE_FALLBACK.find(([a, b]) => c >= a && c <= b);
-    if (f) return { name: f[2], kind: 'machine' };
-    if (isChange) { const m = NAME_RULES.find(([k]) => t.includes(k)); return { name: m ? m[1] : '仕様変更', kind: 'machine' }; }
-    for (const [k, n] of NAME_RULES) if (head.includes(k) || t.includes(k)) return { name: n, kind: 'machine' };
-    return { name: '付帯作業', kind: 'misc' };
+ *  分類の表は 登録 sap-sort/1(src/domain/sap_sort.default.json)に1つだけ(11-25 に CODE_FALLBACK・NAME_RULES から集約)。当てる順と理由は sapSort.js の classifyOp。
+ *  🚨 グループは 作業区コードの範囲で先に決める(作業テキストの揺れに引きずられない) */
+export function readWorkName(text, code, reg) {
+    const { name, kind } = classifyOp(text, code, reg);
+    return { name, kind };
 }
 
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);

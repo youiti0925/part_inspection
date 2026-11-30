@@ -1,3 +1,9 @@
+// 目的: 「連絡 → 社内版の通知」 社内版のプッシュ通知(相対の Service Worker・通知だけの Firebase・方式 pushMode の切替)。
+// 入力: onprem-config.json の pushFirebase・pushMode・連絡の設定(VAPID 鍵と中継の住所)。
+// 出力: setOnpremPush・registerOnpremSw・setOnpremPushMode・enablePush・sendPush・pushReady ほか。
+// 呼ぶ人: src/App.jsx・src/contact/ContactKit.jsx・src/features/analytics/weeklyBrief.js。
+// 触る外の物: Service Worker の登録・Firebase Messaging(通知だけ)・通知の中継。
+// 確かめ方: npm test(src/domain/__tests__/onpremPushSwitch.test.mjs)。
 // ============================================================================
 // 社内サーバ版(オンプレ)のプッシュ通知 — 2026-10-30(清水さんの決定 D4: 社内版でも通知を使う)
 // ----------------------------------------------------------------------------

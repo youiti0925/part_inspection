@@ -39,8 +39,9 @@ const APP_OF = Object.fromEntries(Object.entries(BASES).map(([k, v]) => [v, k]))
 const MAIN = ['src/App.firebase.jsx', 'src/App.jsx'].find((p) => { try { statSync(join(ROOT, p)); return true; } catch { return false; } });
 const HAS_PRODUCT_OPS = (() => { try { statSync(join(ROOT, 'src', 'data', 'productOps.js')); return true; } catch { return false; } })();
 const fsKeysOfApp = () => {
-  const src = readFileSync(join(ROOT, MAIN), 'utf8');
-  const m = /^const FS_API = \{([^}]*)\};/m.exec(src);
+  // 🚚 2026-11-30 部品は分割で FS_API が src/platform/dataWindow.js へ移った(App.jsx に無ければそこを見る・製品の社内版と同じ直し)
+  let m = null;
+  for (const c of [MAIN, 'src/platform/dataWindow.js']) { try { m = /^const FS_API = \{([^}]*)\};/m.exec(readFileSync(join(ROOT, c), 'utf8')); } catch { m = null; } if (m) break; }
   if (!m) return null;
   return m[1].split(',').map((x) => x.trim().split(':')[0].trim()).filter(Boolean);
 };

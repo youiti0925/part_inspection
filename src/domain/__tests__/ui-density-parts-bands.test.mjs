@@ -23,6 +23,7 @@
 // ⚠ コメントは codeOf が落とすので、コメント化で緑にはできない。
 // ⚠ この見張り自身も試験する(PB0)。本物の App.jsx を **控えの上で** わざと壊し、
 //   ちゃんと赤になる事を毎回走らせて確かめる(ソースには1バイトも書かない)。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -30,7 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 const count = (s, code) => code.split(s).length - 1;
 // 目印は「入れ物に付いている物」だけを数える(人が書いた説明文の中の同じ字を数えない)。
@@ -258,6 +259,7 @@ const TITLES = {
 //                  ②値を変える(目印の名前を変える) ③元の形へ戻す(専用の帯を作り直す)
 //   🚨 ソースには1バイトも書かない。控え(文字列)の上だけで壊す。
 // ---------------------------------------------------------------------------
+// 🚚 部品 段12: 移した先の字が App.jsx の後ろに付くので、壊し方は同じ目印を全部壊す(replaceAll・読む先だけ・期待は不変)
 export const BREAKS_FOR_PROOF = [
   ['PB1', '③ 見出しだけの帯を作り直す', (s) => {
     const i = s.indexOf('border-2 border-indigo-200 rounded-xl overflow-hidden mb-4');
@@ -265,38 +267,38 @@ export const BREAKS_FOR_PROOF = [
     return `${s.slice(0, j)}\n<div className="px-3 py-2 bg-indigo-600 text-white text-sm font-black">改善スコアボード — 今月のうごき（先月と比べて）</div>${s.slice(j)}`;
   }],
   ['PB2', '① 「手動でカルテ:」の札の行を消す(コメント化と同じ形)', (s) =>
-    s.replace('<span className="text-xs font-bold text-slate-500">手動でカルテ:</span>', '')],
+    s.replaceAll('<span className="text-xs font-bold text-slate-500">手動でカルテ:</span>', '')],
   ['PB6', '① 「手動でカルテ:」の札の行を消す', (s) =>
-    s.replace('<span className="text-xs font-bold text-slate-500">手動でカルテ:</span>', '')],
+    s.replaceAll('<span className="text-xs font-bold text-slate-500">手動でカルテ:</span>', '')],
   ['PB2', '② 検索の行の目印の名前を変える(合体先が分からなくなる)', (s) =>
-    s.replace('<div data-band="pdca-search"', '<div data-band="pdca-search-2"')],
+    s.replaceAll('<div data-band="pdca-search"', '<div data-band="pdca-search-2"')],
   ['PB2', '③ 「手動でカルテ」を専用の帯へ戻す', (s) =>
-    s.replace('<div className="flex items-center gap-2 flex-wrap">\n            <span className="text-xs font-bold text-slate-500">手動でカルテ:</span>',
+    s.replaceAll('<div className="flex items-center gap-2 flex-wrap">\n            <span className="text-xs font-bold text-slate-500">手動でカルテ:</span>',
       '<div className="flex items-center gap-2 flex-wrap bg-white border rounded-xl p-2">\n            <span className="text-xs font-bold text-slate-500">手動でカルテ:</span>')],
   ['PB3', '① 読み方(品目別)の文を消す', (s) =>
-    s.replace('1年でその工程に合計どれだけ時間がかかっているかの大きい順です。', '')],
+    s.replaceAll('1年でその工程に合計どれだけ時間がかかっているかの大きい順です。', '')],
   ['PB3', '② ？ の当たり判定の指定を消す(24px の札だけになる)', (s) =>
-    s.replace('after:top-[-11px] after:bottom-[-11px] after:left-[-11px] after:right-[-11px]', '')],
+    s.replaceAll('after:top-[-11px] after:bottom-[-11px] after:left-[-11px] after:right-[-11px]', '')],
   ['PB3', '② ？ の当たり判定を 前後 10px(=42px) へ 2px だけ小さくする', (s) =>
-    s.replace('after:top-[-11px] after:bottom-[-11px] after:left-[-11px] after:right-[-11px]',
+    s.replaceAll('after:top-[-11px] after:bottom-[-11px] after:left-[-11px] after:right-[-11px]',
       'after:top-[-10px] after:bottom-[-10px] after:left-[-10px] after:right-[-10px]')],
   ['PB3', '② 見出しの行の余白を py-2 へ戻す(？ の当たりの上 3px が箱に切られる)', (s) =>
-    s.replace('<div className="px-3 py-2.5 bg-emerald-50', '<div className="px-3 py-2 bg-emerald-50')],
+    s.replaceAll('<div className="px-3 py-2.5 bg-emerald-50', '<div className="px-3 py-2 bg-emerald-50')],
   ['PB7', '② 検索の行に 11px の字を新しく足す(決まり7 の 12px 割れ)', (s) =>
-    s.replace('className="mt-2 flex items-center gap-x-3 gap-y-2 flex-wrap"',
+    s.replaceAll('className="mt-2 flex items-center gap-x-3 gap-y-2 flex-wrap"',
       'className="mt-2 text-[11px] flex items-center gap-x-3 gap-y-2 flex-wrap"')],
   ['PB4', '③ 「品目コード / 集計」を専用の箱へ戻す', (s) =>
-    s.replace('<div data-band="optimize-filter" className="flex flex-wrap items-center gap-2">',
+    s.replaceAll('<div data-band="optimize-filter" className="flex flex-wrap items-center gap-2">',
       '<div className="flex flex-wrap items-center gap-2 bg-white p-2.5 rounded-lg border shadow-sm shrink-0">')],
   ['PB5', '① 出力のボタンを1つ消す', (s) =>
-    s.replace('<Btn onClick={buildPlanExcel} color="bg-emerald-600 hover:bg-emerald-700" icon={FileSpreadsheet}>Excel</Btn>', '')],
+    s.replaceAll('<Btn onClick={buildPlanExcel} color="bg-emerald-600 hover:bg-emerald-700" icon={FileSpreadsheet}>Excel</Btn>', '')],
   ['PB5', '② 出力を対象月の行の外へ出す', (s) =>
-    s.replace('<div data-band="monthly-export"', '<div data-band="monthly-export-2"')],
-  ['PB6', '① 「所感」の札を消す', (s) => s.replace('所感 (実績報告書 §8 に記載 — 任意)', '')],
+    s.replaceAll('<div data-band="monthly-export"', '<div data-band="monthly-export-2"')],
+  ['PB6', '① 「所感」の札を消す', (s) => s.replaceAll('所感 (実績報告書 §8 に記載 — 任意)', '')],
   ['PB7', '② サマリの行に 30px の文字を入れる', (s) =>
-    s.replace('<div data-band="scoreboard-summary" className="px-3', '<div data-band="scoreboard-summary" className="text-[30px] px-3')],
+    s.replaceAll('<div data-band="scoreboard-summary" className="px-3', '<div data-band="scoreboard-summary" className="text-[30px] px-3')],
   ['PB7', '② サマリの行の文字を 8px へ小さくする', (s) =>
-    s.replace('<div data-band="scoreboard-summary" className="px-3', '<div data-band="scoreboard-summary" className="text-[8px] px-3')],
+    s.replaceAll('<div data-band="scoreboard-summary" className="px-3', '<div data-band="scoreboard-summary" className="text-[8px] px-3')],
 ];
 
 test('PB0 🚨 見張り自身の試験: 本物のコードをわざと壊すと、その場で赤になる', () => {

@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import {
   IS_ONPREM_BUILD, ONPREM_PROVIDERS, ONPREM_DB, normalizeOnpremConfig, loadOnpremConfig, pbConfigOfOnprem,
 } from '../../onprem.js';
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 2026-11-30 社内版×分割版の合流: 移した先の字も足して読む(読む先だけ・期待は不変)
 import {
   applyOnpremRoute, currentProviders, dataFor, isOnpremRoute, __resetDataRouteForTest, __setOnpremBuildForTest,
 } from '../../dataRoute.js';
@@ -68,7 +69,7 @@ test('O02 いつものビルド: 共有の設定・端末の記憶・社内版�
   const mod = await import('../../dataRoute.js');
   for (const k of ['applyDataRoute', 'savedRouteFromSettings', 'DATA_ROUTE_KEY', 'ensureDataRoute']) assert.equal(mod[k], undefined, k);
   // 画面: 共有の設定(settings.pocketbase)を見て端末に覚える所が無い
-  const app = read('src/App.jsx');
+  const app = readAppPlus();
   assert.ok(!/settings\?\.pocketbase/.test(app), 'settings.pocketbase を見ない');
   assert.ok(!/data\.route\.v1|DATA_ROUTE_KEY/.test(app), '端末に行き先を覚えない');
   assert.ok(!/localStorage\s*\./.test(read('src/dataRoute.js')), 'dataRoute.js は端末の記憶に触らない');
@@ -162,7 +163,7 @@ test('O05 設定ファイル: 優先・無ければ VITE_PB_URL・合言葉は�
 });
 
 test('O06 画面の入口の配線: 社内版は Firebase を起こす前に分かれる・本番の SW を登録しない・通知は社内版の道(onpremPush)・外の Worker を既定に入れない', () => {
-  const app = read('src/App.jsx');
+  const app = readAppPlus();
   const eff = app.indexOf('if (IS_ONPREM_BUILD) {');
   const init = app.indexOf('const app = initializeApp(FIREBASE_CONFIG);');
   assert.ok(eff > 0 && init > eff, '社内版の分かれ道は initializeApp より前');

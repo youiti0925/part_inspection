@@ -1,5 +1,6 @@
 // 🔌 製品検査から移した直しの **配線** の見張り(部品検査・2026-09-26)。
 //   純関数は product-pairs.test.mjs で md5 の対を見る。ここは App.jsx の呼び出し側が戻っていないかを見る。
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -7,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 const bodyOf = (head, len = 4000) => {
   const i = app.indexOf(head);

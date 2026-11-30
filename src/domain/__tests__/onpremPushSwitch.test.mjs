@@ -8,6 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 2026-11-30 社内版×分割版の合流: 移した先の字も足して読む(読む先だけ・期待は不変)
 import { fileURLToPath } from 'node:url';
 import { normalizeOnpremConfig } from '../../onprem.js';
 
@@ -30,7 +31,7 @@ test('P01 pushMode: default relay, only "signal" switches; boot hands it to onpr
 
 test('P02 every push call site switches on IS_ONPREM_BUILD, and the else side is today\'s call', () => {
   const kit = read('src/contact/ContactKit.jsx');
-  const app = read('src/App.jsx');
+  const app = readAppPlus();
   assert.equal((kit.match(/\(IS_ONPREM_BUILD \? onpremSendPush : sendPushViaWorker\)\(cfg\.workerUrl, \{/g) || []).length, 3, 'main / cc / test');
   assert.equal((kit.match(/\bsendPushViaWorker\b/g) || []).length, 4, 'import + 3 switched uses only');
   assert.match(kit, /if \(!IS_ONPREM_BUILD && \(!cfg\.vapidKey \|\| !cfg\.workerUrl\)\) return;/);

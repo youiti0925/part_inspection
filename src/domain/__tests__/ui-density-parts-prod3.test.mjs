@@ -36,9 +36,10 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段12: 移した先の字も足して読む(読む先だけ・期待は不変)
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 
 const BAND2 = '<div data-band="analysis-sub"';
 const AFTER_HEADER = '<div className="flex-1 overflow-y-auto p-6">';

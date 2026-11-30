@@ -62,7 +62,7 @@
   },
   {
    "app": "parts",
-   "file": "src/App.jsx",
+   "file": "src/features/analytics/AuditBackupPanel.jsx",
    "col": "help_images",
    "kind": "getAll",
    "who": "清水",
@@ -80,7 +80,7 @@
   },
   {
    "app": "parts",
-   "file": "src/App.jsx",
+   "file": "src/features/analytics/AuditBackupPanel.jsx",
    "col": "strict_mode_history",
    "kind": "getAll",
    "who": "清水",
@@ -161,7 +161,7 @@
   },
   {
    "app": "parts",
-   "file": "src/App.jsx",
+   "file": "src/features/analytics/weeklyBrief.js",
    "col": "lots",
    "kind": "getAll",
    "who": "清水",
@@ -170,7 +170,7 @@
   },
   {
    "app": "parts",
-   "file": "src/App.jsx",
+   "file": "src/features/analytics/weeklyBrief.js",
    "col": "improvements",
    "kind": "getAll",
    "who": "清水",
@@ -179,7 +179,7 @@
   },
   {
    "app": "parts",
-   "file": "src/App.jsx",
+   "file": "src/features/analytics/weeklyBrief.js",
    "col": "templates",
    "kind": "getAll",
    "who": "清水",

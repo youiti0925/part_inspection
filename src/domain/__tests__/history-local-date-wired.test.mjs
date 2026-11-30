@@ -8,9 +8,9 @@
 // ============================================================================
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 2026-11-30 社内版×分割版の合流: 移した先の字も足して読む(読む先だけ・期待は不変)
 
-const APP = fs.readFileSync(new URL('../../App.jsx', import.meta.url), 'utf8');
+const APP = readAppPlus(new URL('../../App.jsx', import.meta.url));
 // new Date(filterStartDate) / new Date(customStartDate + 'T00:00:00') … の形を全部拾う
 const RE = /new Date\(\s*((?:filter|custom)(?:Start|End)Date)\s*(\+\s*'[^']*')?\s*\)/g;
 const uses = [...APP.matchAll(RE)].map((m) => ({ text: m[0], name: m[1] }));

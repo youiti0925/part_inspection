@@ -585,7 +585,7 @@ test('DS21 ロットを消す道(deleteData)は、消す前に墓標 lots_delete
 });
 
 test('DS22 ①②は差分読みの時だけ端末の控えに張る(問い合わせの字面は今までと同じ)・③過去はサーバのまま', () => {
-  const app = read('App.jsx');
+  const app = read('App.jsx') + String.fromCharCode(10) + read('platform/dataWindow.js'); // 🚚 部品 段8: FS_API・覆いは窓口の置き場へ移った(読む先だけ・期待は不変)
   assert.ok(app.includes("}, { orderBy: [['createdAt', 'desc']], limit: LOTS_LIVE_LIMIT, includeMetadataChanges: true, ...(src === 'cache' ? { source: 'cache' } : {}), onError:"), '①に控えの張り方が無い');
   assert.ok(app.includes("}, { where: [['status', '!=', 'completed']], limit: OPEN_LOTS_LIMIT, includeMetadataChanges: true, ...(src === 'cache' ? { source: 'cache' } : {}), onError:"), '②に控えの張り方が無い');
   assert.ok(app.includes("}, { orderBy: [['createdAt', 'desc']], limit: LOTS_HISTORY_LIMIT, includeMetadataChanges: true, onError:"), '③過去の字面が変わった');

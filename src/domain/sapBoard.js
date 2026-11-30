@@ -1,5 +1,5 @@
 // 🏭 SAP 工程の一覧(純粋関数・製品検査アプリの操業シミュレーション「納期の一覧+日付の軸」と同じ作り)
-// 目的: scheduleOrders の結果から、(1)品目(指図)ごとの行 (2)工程(作業区グループ)ごとの行 (3)工程そのものの行 (4)上の4枚 の数を作る。
+// 目的: 「裏方(画面なし) → sapBoard」 scheduleOrders の結果から、(1)品目(指図)ごとの行 (2)工程(作業区グループ)ごとの行 (3)工程そのものの行 (4)上の4枚 の数を作る。
 //       行の並べ方は 製品側と同じ dueListOrder.js(遅れの大きい順・終わる順 など)をそのまま使う。
 // 入力: scheduleOrders の orders(見込み日時入り)・queueTable の結果・origins・基準日・基準時刻
 // 出力: orderRows / stageRows / laneSummary / boardStats
@@ -8,11 +8,13 @@
 import { hoursOf } from './sapSchedule.js';
 import { DAY_MS } from './sapProgress.js';
 import { DUE_TIER } from './operationsSimulation/dueRowFacts.js';
+import { laneOrderOf, subscribeActiveSapSort } from './sapSort.js';
 
 export const HOURS_PER_DAY = 7.75;       // 定時 08:30-17:00 から休憩を引いた1台あたりの1日の働ける時間
 export const HEAT_WARN_DAYS = 4;         // 待ちの標準時間 ÷ 台数 が この日数ぶん以上 → 黄(注意)
 export const HEAT_BAD_DAYS = 8;          // この日数ぶん以上 → 赤(溜まり大)
-export const LANE_ORDER = ['旋盤', '立旋盤', 'フライス', '横M/C', '門M/C', '平面研削', '円筒研削', '歯切り', '仕様変更', '面取り洗浄', '受入検査', '三次元検査', '検査'];
+export const LANE_ORDER = laneOrderOf();   // 並び順は 登録 sap-sort/1(sap_sort.default.json)の laneOrder(11-25 に集約)
+subscribeActiveSapSort((reg) => { LANE_ORDER.splice(0, LANE_ORDER.length, ...laneOrderOf(reg)); });   // 登録を読み込んだ時だけ同じ配列の中身を入れ替える(import した側もそのまま追従)
 
 export const chainOf = (o) => o.stages.filter((s) => s.kind !== 'misc');
 const r1 = (x) => Math.round(x * 10) / 10;

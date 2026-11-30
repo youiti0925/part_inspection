@@ -162,11 +162,12 @@ test('N07 boot の突き合わせ', async () => {
 
 test('N08 配線(ソースを読む)', () => {
   const file = IS_FINAL ? 'App.firebase.jsx' : 'App.jsx';
-  const app = fs.readFileSync(path.join(SRC, file), 'utf8');
+  // 🚚 2026-11-30 部品は分割で APP_DATA_ID・OPSIM_SHELF_NS が src/platform/dataWindow.js へ移った(App.jsx と合わせて読む・製品の社内版と同じ直し)
+  const app = fs.readFileSync(path.join(SRC, file), 'utf8') + (TYPE === 'parts' ? '\n' + fs.readFileSync(path.join(SRC, 'platform', 'dataWindow.js'), 'utf8') : '');
   const ns = { final: 'final-inspection-v1', product: 'product-inspection-v1', parts: 'parts-inspection-v1' }[TYPE];
   const cond = IS_FINAL ? '__ONPREM__' : (TYPE === 'product' ? 'ONPREM_BUILD' : 'IS_ONPREM_BUILD');
   assert.ok(app.includes(`const APP_DATA_ID = ${cond} ? resolveAppNs("${ns}", "${TYPE}") : "${ns}";`), '社内版でだけグループの名前空間・いつものビルドは今の字面');
-  assert.match(app, /import \{ resolveAppNs, withGroupCapacity \} from '\.\/onprem\/groupNs\.js';/);
+  assert.match(app, /import \{ resolveAppNs, withGroupCapacity \} from '\.{1,2}\/onprem\/groupNs\.js';/);
   if (TYPE !== 'parts') assert.match(app, new RegExp(`const DATA_NS = ${cond} \\? withGroupCapacity\\(DATA_NS_BASE, '${TYPE}'\\) : DATA_NS_BASE;`));
   else assert.match(app, /OPSIM_SHELF_NS = IS_ONPREM_BUILD \? withGroupCapacity\(\{ capacity: 'capacity-shared-v1' \}, 'parts'\)\.capacity : 'capacity-shared-v1';/);
   // 今の名前への「落とし先」を作っていない: resolveAppNs 以外で APP_DATA_ID に名前を入れる行が無い

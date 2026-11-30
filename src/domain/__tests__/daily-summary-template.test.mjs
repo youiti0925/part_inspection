@@ -1,6 +1,7 @@
 // ⏱ 日次集計(2026-09-09 清水さん):
 //   「製品検査と部品検査はテンプレ名も記載」
 //   (部品の日次集計に修正の枠は無いので、ここはテンプレ名だけ)
+import { codeOfPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { codeOf } from './_code.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const app = codeOf(path.resolve(HERE, '..', '..', 'App.jsx'));
+const app = codeOfPlus(path.resolve(HERE, '..', '..', 'App.jsx'));
 const at = app.indexOf('const DailySummaryModal = (');
 assert.ok(at >= 0, 'DailySummaryModal が見つからない');
 const modal = app.slice(at, at + 40000);

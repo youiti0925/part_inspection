@@ -9,6 +9,7 @@
 // 🚨 この見張りは わざと壊して赤を見てから置いている(下に記録)。
 // ⚠ App.jsx は CRLF(改行が \r\n)。当て込みで空振りしないよう、比較の前に必ず \r を落とす。
 // ============================================================================
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 部品 段4〜7: 移した先の字も足して読む(読む先だけ・期待は不変)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -19,7 +20,7 @@ import { countWorkdaysBetween, monthSummary, isWorkdayYmd } from '../factoryCale
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '..', '..', 'App.jsx');
-const SRC = fs.readFileSync(APP, 'utf8').replace(/\r\n/g, '\n');
+const SRC = readAppPlus(APP).replace(/\r\n/g, '\n');
 
 /** `const 名前 = ` から、列0の `};` までを切り出す。 */
 const bodyOf = (name) => {

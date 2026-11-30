@@ -1,12 +1,12 @@
 // 🔁 R39 部品の画面の配線(社内版だけ・domain/readRecovery.js を使う所)。決まりそのものは readRecovery.test.mjs(4アプリ同じ中身)。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readAppPlus } from './appTextReader.mjs'; // 🚚 2026-11-30 社内版×分割版の合流: 移した先の字も足して読む(読む先だけ・期待は不変)
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
-const src = readFileSync(join(ROOT, 'src', 'App.jsx'), 'utf8');
+const src = readAppPlus(join(ROOT, 'src', 'App.jsx'));
 
 test('RW1 部品: 自動の読み直しは社内版のビルドだけ(いつものビルドは true に畳まれる)', () => {
   assert.match(src, /const onpremOnline = IS_ONPREM_BUILD \? useOnpremReadRecovery\(\{/);

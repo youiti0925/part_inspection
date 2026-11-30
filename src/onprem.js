@@ -1,3 +1,9 @@
+// 目的: 「裏方(画面なし) → 社内版のスイッチと設定ファイル」 社内版のビルドかどうか・onprem-config.json の読み方・社内版の鍵と上限を1か所に置く。
+// 入力: ビルドの時の定数 __ONPREM__・VITE_PB_URL・VITE_PB_AUTH_COLLECTION・同じ口の onprem-config.json の中身。
+// 出力: IS_ONPREM_BUILD・ONPREM_PROVIDERS・ONPREM_DB・ONPREM_USER・normalizeOnpremConfig・loadOnpremConfig・pbConfigOfOnprem・aiProxyUrlOr・appHome ほか。
+// 呼ぶ人: src/App.jsx・src/dataRoute.js・src/features/・src/contact/ ほか社内版の道を分ける所。
+// 触る外の物: onprem-config.json を fetch で読むだけ(書かない)。firebase も pocketbase も import しない。
+// 確かめ方: npm test(src/domain/__tests__/onpremSwitch.test.mjs)。
 // ============================================================================
 // 社内サーバ版(オンプレ)のスイッチ — 2026-10-29
 // ----------------------------------------------------------------------------

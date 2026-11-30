@@ -1,3 +1,9 @@
+// 目的: 「裏方(画面なし) → データの行き先の切替」 どの保管庫(Firebase か社内サーバ PocketBase)へ読み書きするかを決める入口。いつものビルドは必ず全部 Firebase。
+// 入力: ビルドが社内版か(IS_ONPREM_BUILD)・社内版の onprem-config.json の設定(applyOnpremRoute)。
+// 出力: applyOnpremRoute・currentProviders・isOnpremRoute・dataFor(窓口)。
+// 呼ぶ人: src/App.jsx(起動の所・src/platform/dataWindow.js へ道を渡す)・src/RotaryMeasurements.jsx。
+// 触る外の物: 無し(行き先を覚えるのはこの画面の中だけ・端末の記憶域には書かない)。
+// 確かめ方: npm test(src/domain/__tests__/onpremSwitch.test.mjs・onpremSplitWiring.test.mjs)。
 // ============================================================================
 // どの保管庫へ書くか(切替の入口)— App.jsx から切り出し 2026-10-29
 // ----------------------------------------------------------------------------

@@ -78,7 +78,7 @@ export const listsInSource = (src) => {
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (!IS_MAIN) { /* import された時は何もしない */ } else {
 
-const src = fs.readFileSync(APP, 'utf8');
+const src = fs.readFileSync(APP, 'utf8') + String.fromCharCode(10) + fs.readFileSync(path.join(ROOT, 'src', 'features', 'analytics', 'AuditBackupPanel.jsx'), 'utf8'); // 部品 段8: 提出前チェック・バックアップ(doBackup ほか)は AuditBackupPanel.jsx へ移った(読む先だけ・判定は同じ)
 const lists = listsInSource(src);
 console.log('📄 実コード(src/App.jsx)の3つの一覧');
 say(lists.backup.found, '控え(doBackup)が在る');

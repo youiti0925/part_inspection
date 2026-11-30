@@ -1,0 +1,948 @@
+{
+ "_これは何": "3アプリ(最終・製品・部品)で本文が同じ src ファイルの台帳。本文=LF・先頭の // コメント行を除いた残りの sha256。共通ファイルを直す時は同じ日に3アプリへ同じ本文を入れ、台帳も同じ内容に更新する(DESIGN_split_product_parts_1121 §2)。",
+ "_更新日": "2026-11-25",
+ "count": 188,
+ "files": [
+  {
+   "path": "src/ArrivalCheck.jsx",
+   "bodySha256": "afa68501928d8e1eabdd0083e95c9542e1f7fc436770da83436d127e84130c05",
+   "chars": 10158
+  },
+  {
+   "path": "src/DataUsageTable.jsx",
+   "bodySha256": "980e0ff4168b2fe0eb5cdf35c2053d591e04daf2435757a083810e331a01894e",
+   "chars": 18319
+  },
+  {
+   "path": "src/IncomingArrivals.jsx",
+   "bodySha256": "40ee69e5ca6d6cb1592119d1e7b094a5cbe0024ec642eb3468bbd44a517df1ec",
+   "chars": 18158
+  },
+  {
+   "path": "src/LiveCamera.jsx",
+   "bodySha256": "a0cd8df6ec3a8990e81864fc83fcb33176cea0a8bc5ffd95cc81c13e12f43714",
+   "chars": 85778
+  },
+  {
+   "path": "src/MarkCanvas.jsx",
+   "bodySha256": "7a05d34f4e664aa5f4902acefea6dd30c4fb70f769c30ff831f2f8f6cdefb19c",
+   "chars": 14864
+  },
+  {
+   "path": "src/RecipeMarks.jsx",
+   "bodySha256": "5ee7a2c9abb453268b57d4a73a72758b7eec7864d50beeef64617b1ca9dd9ee6",
+   "chars": 4551
+  },
+  {
+   "path": "src/ShrinkConfirm.jsx",
+   "bodySha256": "7ee54531529c2d81fcff397fb3ebf30ec8476a0a48554dd110a188b2b4b4eb07",
+   "chars": 2605
+  },
+  {
+   "path": "src/SignoffModal.jsx",
+   "bodySha256": "a84f059d5025361cdfed2a27be22a0a323d5125f9b93b916bbe1fda4d01237d4",
+   "chars": 10930
+  },
+  {
+   "path": "src/VideoEditor.jsx",
+   "bodySha256": "16a8ac7886be73d674efa6ab7dfff99df9cce9d59ae5e6752c9fc18a9d08a7b8",
+   "chars": 167644
+  },
+  {
+   "path": "src/data/__tests__/capabilities.test.mjs",
+   "bodySha256": "a6e9034964eb78462363107f40e51964431ad98d35cac33c7eee2ef91c9dced8",
+   "chars": 5259
+  },
+  {
+   "path": "src/data/__tests__/connHealthTap.test.mjs",
+   "bodySha256": "9597afae7b6e7edee8153f2caef308bdf62873e2c4471ea27e4e07893a3afb5a",
+   "chars": 4403
+  },
+  {
+   "path": "src/data/__tests__/docMerge.test.mjs",
+   "bodySha256": "953778dc149cdd6493aae4705a2cd5abfd28b66787a70c96a0562f3b8ea109e5",
+   "chars": 3728
+  },
+  {
+   "path": "src/data/__tests__/offlineBadge.test.mjs",
+   "bodySha256": "b4142386a9b24b67ed439339945522a36742eb663e0dbd54646a412021cef7c0",
+   "chars": 5496
+  },
+  {
+   "path": "src/data/__tests__/outbox.test.mjs",
+   "bodySha256": "bb963bca0f9ee3bf16ff83a0901ed4e50315f09cc47d616ff6765efb367f0fcc",
+   "chars": 6811
+  },
+  {
+   "path": "src/data/__tests__/payloadHash.test.mjs",
+   "bodySha256": "1e9eb097f97dd63338f302837e6b74ac8421158c12104bd865bcfd93e7819649",
+   "chars": 2277
+  },
+  {
+   "path": "src/data/__tests__/pbDocStore.test.mjs",
+   "bodySha256": "099dafd140a4092584858fc80b6187e7949cf6ef864dcd094c422923299e61ab",
+   "chars": 10002
+  },
+  {
+   "path": "src/data/__tests__/pocketbaseBackend.test.mjs",
+   "bodySha256": "08aabc7b8030ea7668ea147357063b3989f0b0f48457e6851f58eeb233d5aebb",
+   "chars": 11736
+  },
+  {
+   "path": "src/data/__tests__/routeSwitch.test.mjs",
+   "bodySha256": "e7bf881712036d9adad6acab82a59759facf54f9a772d752379742142a960900",
+   "chars": 2139
+  },
+  {
+   "path": "src/data/__tests__/sentinels.test.mjs",
+   "bodySha256": "f87caccdc5981d4ab570e5c49ba7c43a5c76f5c5ebcb80539e9939c7878b8be7",
+   "chars": 5368
+  },
+  {
+   "path": "src/data/capabilities.js",
+   "bodySha256": "60819dd112515ad17138a98e08d2215b8709637e50d1421816e60c8c0f4875a8",
+   "chars": 5833
+  },
+  {
+   "path": "src/data/connectPocketbase.js",
+   "bodySha256": "312d391b44d8193b7a5c3203681c71dab9a6ebbca5815ca697de93f987076e0d",
+   "chars": 1689
+  },
+  {
+   "path": "src/data/docMerge.js",
+   "bodySha256": "cf65ff11a126ae8bfbb2689d4b4e84a07e4a615294879483027483ee6b5ae5de",
+   "chars": 2730
+  },
+  {
+   "path": "src/data/outbox.js",
+   "bodySha256": "903e66fda8bcb4fdfacc561a74b486b3b6a0b22b1bed92d4d20254a29cfb4fcd",
+   "chars": 7302
+  },
+  {
+   "path": "src/data/payloadHash.js",
+   "bodySha256": "d13d9e57eb6c50d46c8e120ef57fb35bc86b277fc498db747fbaa94b2bd19289",
+   "chars": 1668
+  },
+  {
+   "path": "src/data/pbClient.js",
+   "bodySha256": "918cbe0ba1d39d29e0c30ad038fd66f45af7473078c60e1e05e7f975599b4c4f",
+   "chars": 9245
+  },
+  {
+   "path": "src/data/pbDocStore.js",
+   "bodySha256": "7a0091ca10ea04311a43d52a8dbf80f14a3ac7bdb1454f325991c0d6eae6e75d",
+   "chars": 15114
+  },
+  {
+   "path": "src/data/pocketbaseBackend.js",
+   "bodySha256": "8547bffe2ed674c5207d04198966503ae308e87d43a2424a02e3df74979fbf8e",
+   "chars": 18089
+  },
+  {
+   "path": "src/data/queryLocal.js",
+   "bodySha256": "2afc87a2d1c17b93f07313f286c48e12e2ade58f7cc817da2d99435b05b12ad5",
+   "chars": 6349
+  },
+  {
+   "path": "src/data/sentinels.js",
+   "bodySha256": "f90914b0ddb1d17bc671c5adeff232c94347c8711172c86c891fe00b279d5fc4",
+   "chars": 5193
+  },
+  {
+   "path": "src/domain/__tests__/_code.mjs",
+   "bodySha256": "329c84294a62e89ff823b21bfc2f76efe4963f4ab987a8219b52970480cb07ce",
+   "chars": 8764
+  },
+  {
+   "path": "src/domain/__tests__/achieveShelf.test.mjs",
+   "bodySha256": "ea03477f9e7ee01786bed72d0e33fa0f6770e3ea44929bed54c78f536557de0e",
+   "chars": 10907
+  },
+  {
+   "path": "src/domain/__tests__/appVersion.test.mjs",
+   "bodySha256": "958c12b543da12268b6b0ac334a1de4c40688622296d62285e3defdb726e1793",
+   "chars": 13757
+  },
+  {
+   "path": "src/domain/__tests__/completeSplit.test.mjs",
+   "bodySha256": "ee38564760acb3663c2cfa5e56b223ab05445dcda3d4bf86662c8a44faf02e9b",
+   "chars": 6009
+  },
+  {
+   "path": "src/domain/__tests__/connHealth.test.mjs",
+   "bodySha256": "7fb8661f83fc42b7068dfe2574021636d1c47458d8db3a5d494b0af24e3fb689",
+   "chars": 9403
+  },
+  {
+   "path": "src/domain/__tests__/contactBoard.test.mjs",
+   "bodySha256": "df47329c85b0b94c925b17d9a9ba99da21b2377c418df5a3f48afe70be7c1d6c",
+   "chars": 37236
+  },
+  {
+   "path": "src/domain/__tests__/directWork.test.mjs",
+   "bodySha256": "3e3714fdfd946be2dedc924b6685651061a16906a8d80466f3d9e17040b16326",
+   "chars": 3050
+  },
+  {
+   "path": "src/domain/__tests__/editHistory.test.mjs",
+   "bodySha256": "f4173928e570417bc0a69dc511f24833fe054777c318bdeab695b93944ae9338",
+   "chars": 7657
+  },
+  {
+   "path": "src/domain/__tests__/factoryCalendar.test.mjs",
+   "bodySha256": "3161d085c3e0dab09d2569911db055d22b159c8453ab44f210d3d6dba2809435",
+   "chars": 14044
+  },
+  {
+   "path": "src/domain/__tests__/flowScan.mjs",
+   "bodySha256": "9115cdd0f35c65670908aff9eaa374899645024a53bd01244753088d60563e37",
+   "chars": 7640
+  },
+  {
+   "path": "src/domain/__tests__/interruptionLog.test.mjs",
+   "bodySha256": "a165e7976e73f0dba89363c4114c300122769963d2ee77a5f11cf49148cd5963",
+   "chars": 4278
+  },
+  {
+   "path": "src/domain/__tests__/qualitySources.test.mjs",
+   "bodySha256": "9e7f8e413a377624eec86d46bbf63b6866ca866234106fb693198dc735c2a20e",
+   "chars": 4341
+  },
+  {
+   "path": "src/domain/__tests__/subtitles.test.mjs",
+   "bodySha256": "ef005643aefb90bfba6dc058c3769370461eb54fb072adb6e3ffa34ac3917d8f",
+   "chars": 4376
+  },
+  {
+   "path": "src/domain/__tests__/traineeProgress.test.mjs",
+   "bodySha256": "c17513bbe32b8e23c94fbf9054a0ad9694ea1b1a2b49cc3cd196848113272033",
+   "chars": 16966
+  },
+  {
+   "path": "src/domain/__tests__/verifyNoRegress.test.mjs",
+   "bodySha256": "f7e94269685ce146a549c000cca9bd9a23a68676844965a3284be099841d9c75",
+   "chars": 11254
+  },
+  {
+   "path": "src/domain/__tests__/versionWatchWiring.test.mjs",
+   "bodySha256": "3078df19956ada45f99f851faaae1d2136331ece38508fd86c2dfd7aadb4e2dd",
+   "chars": 1017
+  },
+  {
+   "path": "src/domain/__tests__/videoBox.test.mjs",
+   "bodySha256": "a758ce71f47160fb2dd5926bae1a53a56817527dce08274c6318ce0d0e4acb22",
+   "chars": 3262
+  },
+  {
+   "path": "src/domain/__tests__/videoMarkBurnIn.test.mjs",
+   "bodySha256": "ba1625e258ffb49f0eb85eb6d7bc8b963e2d1ec013b58275dbfb7c79bfdd9561",
+   "chars": 7936
+  },
+  {
+   "path": "src/domain/__tests__/videoMarks.test.mjs",
+   "bodySha256": "e1a6212da9d4be7762688544fdb7f2a79f522594893b35d05e413a33bcefcd82",
+   "chars": 7902
+  },
+  {
+   "path": "src/domain/__tests__/videoOverlay.test.mjs",
+   "bodySha256": "014eba7a4abc920b79a888ea24c8763c7786298c633e8fe16f01421fbab63ab6",
+   "chars": 13198
+  },
+  {
+   "path": "src/domain/__tests__/videoPlan.test.mjs",
+   "bodySha256": "76eace3c48e6d8c2ec9debac5febc03057c0bc29ac5432d9278cfdc87c6fb258",
+   "chars": 4781
+  },
+  {
+   "path": "src/domain/__tests__/videoProject.test.mjs",
+   "bodySha256": "8d2341392dc3c82931e66d1a9a7bd5fb4f8008864ec95a1f85576fe91ea8470e",
+   "chars": 20668
+  },
+  {
+   "path": "src/domain/__tests__/videoRotation.test.mjs",
+   "bodySha256": "89bab9ca6ed20f763a1871b8c002828108f615a3734670087a30203d1f6ba55d",
+   "chars": 5407
+  },
+  {
+   "path": "src/domain/__tests__/videoWatchLog.test.mjs",
+   "bodySha256": "93803aef7f803804d9f8d611408c6107dcace7df7a1fec292cde06bb180e4fb7",
+   "chars": 5238
+  },
+  {
+   "path": "src/domain/__tests__/videoWords.test.mjs",
+   "bodySha256": "95be1a4891343ba035a3a9a0470062116938ebb818ce31c00c71b53fc2106b42",
+   "chars": 14674
+  },
+  {
+   "path": "src/domain/__tests__/voiceOver.test.mjs",
+   "bodySha256": "5e831163f283b12f36eafc4e56791076e66d4388536c7ccf4759b9cf95dbbc2e",
+   "chars": 7845
+  },
+  {
+   "path": "src/domain/__tests__/workStandardDoc.test.mjs",
+   "bodySha256": "ee24d0d9592236022e047d18ccd9a7a46634fac5b0fbb2e4e6f9a4195d0cee52",
+   "chars": 15228
+  },
+  {
+   "path": "src/domain/achieveShelf.js",
+   "bodySha256": "562bedd478fa111ab564be76107652865eb920448a35d176bf94c08bd6ec98ca",
+   "chars": 8896
+  },
+  {
+   "path": "src/domain/appFeedback.js",
+   "bodySha256": "c647fccb1faae49eaea99e26978a69039981ee19b52c352a7869ca78fa434d91",
+   "chars": 7944
+  },
+  {
+   "path": "src/domain/appVersion.js",
+   "bodySha256": "160588ddea304876b49fcb9a4394ba5c030559c37f80b7dfa9dc5164da29e9f7",
+   "chars": 9040
+  },
+  {
+   "path": "src/domain/arrivalActual.js",
+   "bodySha256": "2710b6d671dec23b4b49771dd40b0b7d31c298b59f3d6d3526280f9549c24b06",
+   "chars": 8592
+  },
+  {
+   "path": "src/domain/arrivalSplits.js",
+   "bodySha256": "8da2c257217a1a3c9cc61ef9e69258d039e32c273298ff9adaff72f1bdf6eeac",
+   "chars": 8681
+  },
+  {
+   "path": "src/domain/completeSplit.js",
+   "bodySha256": "e90eeaa66d623a87358a573c29566efa6d83bcf2e81f607d3a721388a7c09cb5",
+   "chars": 3836
+  },
+  {
+   "path": "src/domain/connHealth.js",
+   "bodySha256": "60f7a73a074d7d3093e402316defd0d82a2f07330aa94aaaf08dcd44f8bc8034",
+   "chars": 2320
+  },
+  {
+   "path": "src/domain/connHealthJudge.js",
+   "bodySha256": "ccf1fb021411130795e37471ceead277b9757cd6b8ce5eb0c9bef2fa57050226",
+   "chars": 5315
+  },
+  {
+   "path": "src/domain/contactBoard.js",
+   "bodySha256": "b0b1b99ae7c149e20e6fe7e2a4bb125ee52c48266f793854c4f3d83d32e3505f",
+   "chars": 23157
+  },
+  {
+   "path": "src/domain/dailyWork.js",
+   "bodySha256": "e38ee72c26d271947d75dd863ce17434dc44817d74ee68de1c0a832b0cf438a8",
+   "chars": 5917
+  },
+  {
+   "path": "src/domain/directWork.js",
+   "bodySha256": "720779287d8c8130232f2f28644b320b3b846040b24c3bb6a1926864cdcf2079",
+   "chars": 4022
+  },
+  {
+   "path": "src/domain/dueDefense.js",
+   "bodySha256": "805e673a1a99e7f2808872a0c0e9c23f7e3ce7364f0c6f65f9fcd001ac4dca90",
+   "chars": 14821
+  },
+  {
+   "path": "src/domain/editHistory.js",
+   "bodySha256": "9fe7f3c209df8ea3c8b2be352d5f6073161388372149fc0f10df2b68e62a0748",
+   "chars": 7929
+  },
+  {
+   "path": "src/domain/educationEvents.js",
+   "bodySha256": "010f6f9fc51fd399c49d9db37ce83b6b640659d822d30ceea275b56e347a2b3c",
+   "chars": 12147
+  },
+  {
+   "path": "src/domain/factoryCalendar.js",
+   "bodySha256": "275f9c3852245bb150750c85d04de2799b469c2e0a7e12f1d129cf9417835bc7",
+   "chars": 16384
+  },
+  {
+   "path": "src/domain/fileOffload.js",
+   "bodySha256": "3ce58a396034dca64e02622f920a870f026544be1dbc07105bd62e0552e1e8bf",
+   "chars": 2766
+  },
+  {
+   "path": "src/domain/finishEta.js",
+   "bodySha256": "9ab6177b2904ae0ef94e05b138b3bb1a5420f50b1c71e4a986abbcac9bd4331a",
+   "chars": 20622
+  },
+  {
+   "path": "src/domain/importPlan.js",
+   "bodySha256": "2c5732d1eb4650f58b4fc8e08a830f17851a51fc254414dc29f809681c53b7e6",
+   "chars": 14166
+  },
+  {
+   "path": "src/domain/incomingWork.js",
+   "bodySha256": "9dc677b83edf2629f09ff46cf5e498c42d06a0f7631216a6ecb0b9c6ca9514b2",
+   "chars": 619
+  },
+  {
+   "path": "src/domain/interruptionLog.js",
+   "bodySha256": "fbe104faad03d21bfadacf8eb1831bfacf3d99abba6d79a7c75b956689ff6fde",
+   "chars": 4537
+  },
+  {
+   "path": "src/domain/layoutMode.js",
+   "bodySha256": "6607e1556bd64d84b0d9359c68f1e17a8f706f9ba94765e517d97b868d13de9e",
+   "chars": 4544
+  },
+  {
+   "path": "src/domain/liveDataUsage.js",
+   "bodySha256": "f42988b128ea1a087c66bf04774a355fa0f54a9749496ecd3d8c4e04b7bc7068",
+   "chars": 17480
+  },
+  {
+   "path": "src/domain/liveRecording.js",
+   "bodySha256": "8fcdec3aef7f0e3b1b0d010c51901806b7777b275cadc643fb42375709ebd942",
+   "chars": 15287
+  },
+  {
+   "path": "src/domain/liveSession.js",
+   "bodySha256": "aae3e2757d1f7dcb0035d5b04cf0244c5e63602fa0db91529706305f1b7af66d",
+   "chars": 21716
+  },
+  {
+   "path": "src/domain/lotCapacity.js",
+   "bodySha256": "ce74bf65a0c6da75f3ca326a04fdb3ea55663c0faf2a8b4793b19f3ad7b8a2b3",
+   "chars": 11835
+  },
+  {
+   "path": "src/domain/lotDuplicates.js",
+   "bodySha256": "1f05c02ae8ed37baf12757023dfdf48080692e6a2065c74a9a94b084081ec80e",
+   "chars": 4421
+  },
+  {
+   "path": "src/domain/lotPriority.js",
+   "bodySha256": "5fa616c68e4a41ba067420df5542cb95353b966ec8fdc46d1fd4c848a72bb878",
+   "chars": 4009
+  },
+  {
+   "path": "src/domain/lotRemaining.js",
+   "bodySha256": "1493badd54d53df521502fae094de934c24af9ce03179e659102026823ea77d1",
+   "chars": 2772
+  },
+  {
+   "path": "src/domain/modelMasterPropagate.js",
+   "bodySha256": "2ff44daadd48eb552d5535c40d71bb69126539a5fdb74ba1ed4d53a7c5764ffe",
+   "chars": 12340
+  },
+  {
+   "path": "src/domain/noticeDrafts.js",
+   "bodySha256": "275eb115fe97009a4f9b7a41cb36d50b2b77cca78239c81b27be0e07d65b946a",
+   "chars": 6000
+  },
+  {
+   "path": "src/domain/operationsSimulation/actualPins.js",
+   "bodySha256": "61e7660c7924c10ea567c86856318909b032bb5f98c71f104e7a98fe38c848cd",
+   "chars": 4055
+  },
+  {
+   "path": "src/domain/operationsSimulation/arrivalAccounting.js",
+   "bodySha256": "844c665659b6a69cc7e1b957056b9e3440240240774b9bf6704ad0da9cd939fb",
+   "chars": 7092
+  },
+  {
+   "path": "src/domain/operationsSimulation/atRisk.js",
+   "bodySha256": "debcaa16af7f1254b9f6ec2c699adc1da5297de0f302f41159b35de100848ef5",
+   "chars": 3832
+  },
+  {
+   "path": "src/domain/operationsSimulation/dailyLoadThrottle.js",
+   "bodySha256": "e4fd96e7b436e51070673a0c122de2cb5392213a6c3a7ab819ea7e094ffc7375",
+   "chars": 12324
+  },
+  {
+   "path": "src/domain/operationsSimulation/dueListOrder.js",
+   "bodySha256": "10fd2f3c7dcb2a23a208a8ce8b8bf637ce36f48f6f37dd658e8a8c2783977bdd",
+   "chars": 3317
+  },
+  {
+   "path": "src/domain/operationsSimulation/dueRowFacts.js",
+   "bodySha256": "26969917805f42b9ba23322cbef392e27292b615c4d39c0dd0fe116e75177c88",
+   "chars": 1778
+  },
+  {
+   "path": "src/domain/operationsSimulation/explain.js",
+   "bodySha256": "4b9a84855c4ced29ef146df11581b3c24692853d6f5f74647e83488102cc9e39",
+   "chars": 20616
+  },
+  {
+   "path": "src/domain/operationsSimulation/forecast.js",
+   "bodySha256": "1813a351decd7e4ee73b9e35cd01f3d564ab87dce8416e2433dd622e6f18d82e",
+   "chars": 28780
+  },
+  {
+   "path": "src/domain/operationsSimulation/handoff.js",
+   "bodySha256": "4a340622125070b7ab927e776fda346ddfb5ce6af0db636f784b069cc0076f66",
+   "chars": 5693
+  },
+  {
+   "path": "src/domain/operationsSimulation/idleReason.js",
+   "bodySha256": "fe61e3904a0c4373cfb4a37a3c7a43d3d85c4081ba469c2918d9912091ef575b",
+   "chars": 13545
+  },
+  {
+   "path": "src/domain/operationsSimulation/lateDone.js",
+   "bodySha256": "15df077b85636387ead8e3a7d46d0466e2f354af215d3e77891479373b8d1417",
+   "chars": 3842
+  },
+  {
+   "path": "src/domain/operationsSimulation/lotFocus.js",
+   "bodySha256": "b64eba31a7caa1d38022e6e5ed2d20c9966c1e4489646caad04ab91de1f8efc6",
+   "chars": 5566
+  },
+  {
+   "path": "src/domain/operationsSimulation/lotPins.js",
+   "bodySha256": "cd606e2105e3bcea1ab73d71757ca146389d1be2262e8a6587b1d1213e990fec",
+   "chars": 2226
+  },
+  {
+   "path": "src/domain/operationsSimulation/overtimePlan.js",
+   "bodySha256": "8f89c33c8dd8c377e3b6739bdd67d7954dda0a5200d430378a66315e7533d0a0",
+   "chars": 12280
+  },
+  {
+   "path": "src/domain/operationsSimulation/personDay.js",
+   "bodySha256": "cc3b669ac58780c285b065f8885bdfb3d5b6cea15aadf0c508ae0d89c3add590",
+   "chars": 9233
+  },
+  {
+   "path": "src/domain/operationsSimulation/policy.js",
+   "bodySha256": "9293a35a4a35d13750fab14a7a76a04695af01b13c9ec848a6deb5f4af529de3",
+   "chars": 18449
+  },
+  {
+   "path": "src/domain/operationsSimulation/remedyRank.js",
+   "bodySha256": "88050c04df292e3c7f557a25a4323d73fdfe3a855bdc0fc1b8adc8c577ac9d0e",
+   "chars": 2800
+  },
+  {
+   "path": "src/domain/operationsSimulation/rescueLadder.js",
+   "bodySha256": "2c6710a00c94e663270ce0669acd643e5725bdbf75c9f7fddf820492b1af4bfa",
+   "chars": 16791
+  },
+  {
+   "path": "src/domain/operationsSimulation/scenarios.js",
+   "bodySha256": "c395d418ee9b142fbaf7339509b026166b3838c7d8dd9f9915f8bbdaa0e17398",
+   "chars": 24630
+  },
+  {
+   "path": "src/domain/operationsSimulation/sharedWorker.js",
+   "bodySha256": "3e0e46133ef2d4d01f29b14327fc2c6d6fb696e53429023df4b1b030c080ff4e",
+   "chars": 4735
+  },
+  {
+   "path": "src/domain/operationsSimulation/sharedWorkerPlan.js",
+   "bodySha256": "55b7734143da95a88350a0770642be3d2f5dfa4b654249af27f7b596554c982a",
+   "chars": 52168
+  },
+  {
+   "path": "src/domain/operationsSimulation/simInputDoc.js",
+   "bodySha256": "e4f7cbc898b1f5e216f30a214f31ae78a8c73a9acff6c2812dce662f33ffe65a",
+   "chars": 5744
+  },
+  {
+   "path": "src/domain/operationsSimulation/whatifDiff.js",
+   "bodySha256": "2c6b6c2e78e5955ee8db018109de079ce542f12629295bc76c517192ca3166cc",
+   "chars": 3811
+  },
+  {
+   "path": "src/domain/operationsSimulation/workerAvailability.js",
+   "bodySha256": "36676668003ff2013687276dc2ae0a8f4810692691c2584bd7d75508174c29fe",
+   "chars": 19659
+  },
+  {
+   "path": "src/domain/operationsSimulation/workerLoad.js",
+   "bodySha256": "f3a5f9ee28cd35f692ec4b34130e423c5b92406e925d3207561e0bf026780601",
+   "chars": 3331
+  },
+  {
+   "path": "src/domain/opsimRules.js",
+   "bodySha256": "8e38ea021a19a9c6d81494a4393eedf52c79d85e89839579896cc09eb0f0df13",
+   "chars": 5184
+  },
+  {
+   "path": "src/domain/planControl/engineLocks.js",
+   "bodySha256": "059cbf07e60e881312051117b337d89ce51256ee46962c769861c16daed69574",
+   "chars": 763
+  },
+  {
+   "path": "src/domain/planControl/fieldOrders.js",
+   "bodySha256": "32cdb8989e71512fe30c95c4ccae407502bc365643adfc947f2ea1500c13494a",
+   "chars": 5571
+  },
+  {
+   "path": "src/domain/planControl/localPlanStore.js",
+   "bodySha256": "963dd87c2ea535cf5dafc8051467682ab81da7d06d598365b50a4e912db7535c",
+   "chars": 4042
+  },
+  {
+   "path": "src/domain/planControl/planActuals.js",
+   "bodySha256": "b5e3e7603ba7cc982c9932c41f6a76d42308c788004ede3492d49bd083e655f9",
+   "chars": 5895
+  },
+  {
+   "path": "src/domain/planControl/planConditions.js",
+   "bodySha256": "4fae76c451a4033a6c4e955e0dd10ee0b58cf9cff3f7862bd613f9408c2164db",
+   "chars": 4174
+  },
+  {
+   "path": "src/domain/planControl/planControl.js",
+   "bodySha256": "453a3aa578a348268801247eecffea36ccbdafec88dfc802aa40d0fd5c8960cf",
+   "chars": 10916
+  },
+  {
+   "path": "src/domain/planControl/planReview.js",
+   "bodySha256": "6aa1f4094fbdba7cddc1569ede15daf0cf6702ca4dcb8a032189fa83eecc8490",
+   "chars": 4154
+  },
+  {
+   "path": "src/domain/planControl/resultAdapter.js",
+   "bodySha256": "65c21eb1db7d3a27d7e41b309178283f2cfb4bf5ac798dd6a12519ec93a78d36",
+   "chars": 4569
+  },
+  {
+   "path": "src/domain/planControl/sharedPlanStore.js",
+   "bodySha256": "3db1425cddb756d96ce3ea26e4bdd474588b0f024e6a40c1cdf01ca9e86679c3",
+   "chars": 17232
+  },
+  {
+   "path": "src/domain/planControl/submissionEvidence.js",
+   "bodySha256": "e96c434c07b120fba366b5e39aff3141119ade7396e28ad64fa769d74db3c232",
+   "chars": 3722
+  },
+  {
+   "path": "src/domain/planningReview/excelAudit.js",
+   "bodySha256": "b3c9d5ff7a5c35f74d6ca44a5a66d129b6ae7292aed04349c2823b3cfd1e8262",
+   "chars": 6505
+  },
+  {
+   "path": "src/domain/planningReview/placement.js",
+   "bodySha256": "eedf94bf97878df6afd91b5b4dd874c2ec3767ef20a3218e5fdbb646a8950dd6",
+   "chars": 6594
+  },
+  {
+   "path": "src/domain/progressSheet.js",
+   "bodySha256": "68486e584a84b2fc6d5b204d47781355a29c2a012d729575e8cb43dd82570b23",
+   "chars": 56333
+  },
+  {
+   "path": "src/domain/progressSheetAudit.js",
+   "bodySha256": "5acbd53aa570921824b44139fe4b069161da639b2c11e798f72baa0e2e7eb0dd",
+   "chars": 9016
+  },
+  {
+   "path": "src/domain/qualitySources.js",
+   "bodySha256": "01084fca53875488ebc3201ec23f2cc92d005e02d8381cd7cf7496d1e3f078ae",
+   "chars": 6507
+  },
+  {
+   "path": "src/domain/quotaMeter.js",
+   "bodySha256": "01277c475c4df712eb4990e796dad89fd0981692898b8d6b8d07dc7eb9062721",
+   "chars": 9569
+  },
+  {
+   "path": "src/domain/settleSave.js",
+   "bodySha256": "9a8da783447ff0873e780560c2317c6713e03fdf592b062ab7f4f232d3d8450f",
+   "chars": 1157
+  },
+  {
+   "path": "src/domain/subtitles.js",
+   "bodySha256": "bd19e82c77815ada3f8db35546d914095b3c1172d9a102bf7d6860116e950f96",
+   "chars": 5685
+  },
+  {
+   "path": "src/domain/traineeProgress.js",
+   "bodySha256": "c8d5d7b9f7ef6e4acfc2a360ca150743d087d1b2e7a032de3b793da887649ced",
+   "chars": 13074
+  },
+  {
+   "path": "src/domain/videoBox.js",
+   "bodySha256": "9b1eb7d8dfde81972a321000fe177f32c23db04c443b8a6ffab3eff9798e01ac",
+   "chars": 1541
+  },
+  {
+   "path": "src/domain/videoMarks.js",
+   "bodySha256": "94e892f9e3d712746835a4711fb691236e4148afa8d9c92bb542f71f63aac9fd",
+   "chars": 12622
+  },
+  {
+   "path": "src/domain/videoOverlay.js",
+   "bodySha256": "9973956d6a88b13fe89cac083967c338448ca69ce19a9d3697f9ff39b9bb51f1",
+   "chars": 9738
+  },
+  {
+   "path": "src/domain/videoPlan.js",
+   "bodySha256": "9ad3cef0b5dc2ed4b2629ade98429c997f78f894d98d2f7b27a966f2d1a970bd",
+   "chars": 7997
+  },
+  {
+   "path": "src/domain/videoProject.js",
+   "bodySha256": "c3f019ee154711e97f43b700b3f7ba7029e854907704cfe08d8951f4bec7f318",
+   "chars": 25663
+  },
+  {
+   "path": "src/domain/videoRecipe.js",
+   "bodySha256": "28697e0060bc952607bb0dee0b7d7fd75f128b5390be40ec6fa8d1abc3691d0b",
+   "chars": 3045
+  },
+  {
+   "path": "src/domain/videoRotation.js",
+   "bodySha256": "5499be404c5a287f43c150c1011912905d143cc6720e4d8f8d83d5a372b3c178",
+   "chars": 3022
+  },
+  {
+   "path": "src/domain/videoWatchLog.js",
+   "bodySha256": "ac444e3a87473539fdd68fc0100635673ec61be8abb61b995c8858f90875b671",
+   "chars": 3384
+  },
+  {
+   "path": "src/domain/videoWords.js",
+   "bodySha256": "35a7c7f88a055b34f153b9d2de2739f547ea557501ee51f5da4b4dfe7e9892f1",
+   "chars": 12122
+  },
+  {
+   "path": "src/domain/voiceOver.js",
+   "bodySha256": "8fc3237bfd074085a761d94e98a07ee975452a076331c89abe1966bf45cd8892",
+   "chars": 6231
+  },
+  {
+   "path": "src/domain/workClock.js",
+   "bodySha256": "dd569bf4facc8bfb43359f2d190ed4e741caa572ca439311fa5cb65c8fcb9c76",
+   "chars": 3968
+  },
+  {
+   "path": "src/domain/workRouting/routeInputs.js",
+   "bodySha256": "56690dcc17dcf76392596ea20a16433a05e750a8e370ad06ac6050da7a688fe1",
+   "chars": 4051
+  },
+  {
+   "path": "src/domain/workRouting/routeShelf.js",
+   "bodySha256": "7bec118a7c98681d201f872e7b19d21fd55d489594b5a51374b6ebb6b2c4841d",
+   "chars": 4318
+  },
+  {
+   "path": "src/domain/workRouting/workRouting.js",
+   "bodySha256": "570c9ec564f737bcfe43f153036ff460ce48d492002cd4ab807ecb5923a79a7c",
+   "chars": 6193
+  },
+  {
+   "path": "src/domain/workStandardDoc.js",
+   "bodySha256": "cdf6f8ccb76386f6f0feb35ca53e11eaa287d040dc80868a51e8b768391133c6",
+   "chars": 7145
+  },
+  {
+   "path": "src/domain/workStandardLibrary.js",
+   "bodySha256": "6d589411548b710ba41ffc5235be740e8484ff2210ac14a536ce16f3ffd1c83a",
+   "chars": 6979
+  },
+  {
+   "path": "src/domain/workStandardPrint.js",
+   "bodySha256": "2d64bd9778339cb127fddf9a5e79ead4c5b65cdc26c7d6c05c35af93feb4b546",
+   "chars": 13350
+  },
+  {
+   "path": "src/domain/workerPause.js",
+   "bodySha256": "f08066593f9f8ad0ababf6d8cd17ba319f32f4cb652ff5de7f3b52134389f9b7",
+   "chars": 7820
+  },
+  {
+   "path": "src/liveLink.js",
+   "bodySha256": "ecfe292e7fec3c344530456735ad8ba70c90eac538588193f717843c9973fcf0",
+   "chars": 11320
+  },
+  {
+   "path": "src/liveRooms.js",
+   "bodySha256": "e746d412a62aa6d9570742bc324f8cd3a995a3a4d6f0fbae565f7ed6671af991",
+   "chars": 3851
+  },
+  {
+   "path": "src/offline/firestorePending.js",
+   "bodySha256": "f9f5f287413291cbdc5cc4ae4cf2c3b0c719879d9dda52b351b76772cb076638",
+   "chars": 1653
+  },
+  {
+   "path": "src/offline/offlineBadge.js",
+   "bodySha256": "9dff15397e7e2fa974946d8e91d2b32879dae0eefa1a0758ab0c7eaa9375a3de",
+   "chars": 10426
+  },
+  {
+   "path": "src/opsim/DailyLoadRefreshButton.jsx",
+   "bodySha256": "65985895fd9ef4c4ca8b8503344690c4f4d61a824746b2dc5fd2bcc468545030",
+   "chars": 2747
+  },
+  {
+   "path": "src/opsim/OvertimePlanCard.jsx",
+   "bodySha256": "c2b366811884f9b3c45234627027bef1979ac92dadd1f40983cd7b1bf7a5a0a2",
+   "chars": 14500
+  },
+  {
+   "path": "src/opsim/TodayDecisions.jsx",
+   "bodySha256": "9e7f743b53b33055e9244af2061e6395e268158853943d3b6bf80537ec63374a",
+   "chars": 8058
+  },
+  {
+   "path": "src/opsim/Toolbox.jsx",
+   "bodySha256": "b3fc11cc0e11e3282df8f2ecd9b057de2945c0c7b72f4e487c172ed4da3b9b21",
+   "chars": 5424
+  },
+  {
+   "path": "src/opsim/WorkloadMeter.jsx",
+   "bodySha256": "96e868d126bcb1b3ed728d36855fd7311e0c9d82168bad82c88e3d68a73b620b",
+   "chars": 2052
+  },
+  {
+   "path": "src/opsim/__tests__/due-arrival-line.test.mjs",
+   "bodySha256": "99c6c80002a1a8d39ab233d37fa62fdc2af38410ccdb8991506e37916472e65a",
+   "chars": 5096
+  },
+  {
+   "path": "src/opsim/__tests__/opsim-presentation.test.mjs",
+   "bodySha256": "6da3d9cde924c6d0feb45c3af3a0d7fc56a529e82fd95e12876eedaa7ec1629c",
+   "chars": 8377
+  },
+  {
+   "path": "src/opsim/__tests__/today-decisions.test.mjs",
+   "bodySha256": "fb2b44675ad06e7bc32a5dcace60729ff4ef73218ee8d5c2d5499fe0b5022b31",
+   "chars": 4071
+  },
+  {
+   "path": "src/opsim/__tests__/today-orders-away-words.test.mjs",
+   "bodySha256": "d6bbca95d5b86149110beb7edb7779c236d3e28d6e55807826def3d99bf552cf",
+   "chars": 1362
+  },
+  {
+   "path": "src/opsim/__tests__/today-orders-shared-lot.test.mjs",
+   "bodySha256": "0859a03a7f6a9d3cc50200d2803beb41580cc71b643b11d892f2360f6332035b",
+   "chars": 1494
+  },
+  {
+   "path": "src/opsim/__tests__/workload-meter.test.mjs",
+   "bodySha256": "f176054e4ce64ad343a2e1474d2741b69f52fcd937d7babca9aecc8b540ab219",
+   "chars": 1840
+  },
+  {
+   "path": "src/opsim/arrivalLine.js",
+   "bodySha256": "5bec378b62b90fadd56ba7c7a565f3325cefd600f1d7e47ae47103a6701b3af7",
+   "chars": 1909
+  },
+  {
+   "path": "src/opsim/dailyLoadRefresh.js",
+   "bodySha256": "9e428ab59578146380070f1d159e19e6d4819fd7896bbcb6e2467206eb065db7",
+   "chars": 10432
+  },
+  {
+   "path": "src/opsim/dueAxis.js",
+   "bodySha256": "640da4534520f619448e7cd5359db609dcedf548b18a255735d3f0d8643f5b54",
+   "chars": 5774
+  },
+  {
+   "path": "src/opsim/horizonRange.js",
+   "bodySha256": "6a33a1d37142e3488d12095c989fdef9c5b690e42a75d08b871231a81cd7341a",
+   "chars": 7052
+  },
+  {
+   "path": "src/opsim/idleTone.js",
+   "bodySha256": "56c002a2f97b801f1933856cee0f6cbb259a0ef20da19ddd2bfa2755c5bdb2c4",
+   "chars": 2233
+  },
+  {
+   "path": "src/opsim/lateTone.js",
+   "bodySha256": "09caa5c3798f53df33bc8c35be3d928e640fba92980e558154f820ef13e894f1",
+   "chars": 796
+  },
+  {
+   "path": "src/opsim/mainWorker.js",
+   "bodySha256": "d9a8dff3fc1b230a1a7f73dc3c599018aa6a329ab3308eb1883c5352c4fc68b7",
+   "chars": 2254
+  },
+  {
+   "path": "src/opsim/opsimPresentation.js",
+   "bodySha256": "d036c7d2b7afa4a720f75e65f4c7f1d1a1fa271647439f77f074b976e1f1449d",
+   "chars": 6217
+  },
+  {
+   "path": "src/opsim/planControl/FieldPlanStrip.jsx",
+   "bodySha256": "cd5e13074548b6d7ef7312579181b37dff3ab11764ca108bd07dd965d73ea455",
+   "chars": 3540
+  },
+  {
+   "path": "src/opsim/planControl/PlanControlPanel.jsx",
+   "bodySha256": "81054fb190935e65a6483629e71072fd5a0ccb10ed5057f3e5e1da6826cec97b",
+   "chars": 24868
+  },
+  {
+   "path": "src/opsim/planControl/submissionReport.js",
+   "bodySha256": "33baddb1787f43604ece1723c40a995df186533fba9655b0f859596db2fdc879",
+   "chars": 11189
+  },
+  {
+   "path": "src/opsim/planControl/useAdoptedPlan.js",
+   "bodySha256": "c4795e16f1165fa738d8cde309a23bc538b76eb4b24c730318cb7de7586e2cb0",
+   "chars": 2443
+  },
+  {
+   "path": "src/opsim/subLabel.js",
+   "bodySha256": "ab33495a62c5a82a501ee73b9c02458d52b5d3801060c61331f21578b058185f",
+   "chars": 842
+  },
+  {
+   "path": "src/opsim/todayDecisions.js",
+   "bodySha256": "bbf1d3ed74a53d57bd3d0309bdcc2762ca4461c2ae8d457b0ad697db2e27a606",
+   "chars": 4828
+  },
+  {
+   "path": "src/opsim/vizKit.jsx",
+   "bodySha256": "97a304ff1fde154ba6dd1149e6e8652b7d6f50860ed6992a24044314382d086c",
+   "chars": 11969
+  },
+  {
+   "path": "src/opsim/workerColors.js",
+   "bodySha256": "ddb36af9d8b3efa5c3c2ec602db495b1898cbfb7dbe86268381f46ec889ddab7",
+   "chars": 2321
+  },
+  {
+   "path": "src/opsim/workloadMeter.js",
+   "bodySha256": "20caa9af19c2faf6879b24397dc2aa06463e6367d293960819469e7b482b7ea5",
+   "chars": 1228
+  },
+  {
+   "path": "src/platform/connHealthRecorder.js",
+   "bodySha256": "170a49d1773c6b37bd8bde2cd720d0df6e0f9b274e6de0662c15fa58b4b3c008",
+   "chars": 13294
+  },
+  {
+   "path": "src/ui/ConnHealth.jsx",
+   "bodySha256": "6244789ce6f651f9b859b224214dbc7519be0b00930e3612b9b8eb23ca6955e0",
+   "chars": 1780
+  },
+  {
+   "path": "src/ui/ConnHealthCard.jsx",
+   "bodySha256": "a03b23743687411791b36ae21eb4dbebe5ffb81add3b86b18c5f927b13d374a5",
+   "chars": 3292
+  },
+  {
+   "path": "src/videoDraft.js",
+   "bodySha256": "f1c936b39d6fa62d31a3efc1f3529da3abc3b29f571149a7ae696ab2e2f9b645",
+   "chars": 9280
+  },
+  {
+   "path": "src/videoFrames.js",
+   "bodySha256": "900da79459494fc4f4fec15fa73aef092a3120efb0566fedd8800fdf070394b6",
+   "chars": 4458
+  },
+  {
+   "path": "src/videoTranscribe.js",
+   "bodySha256": "e9e99f1b189967d6920e295c43cdc9723989daae4f23c7497b3a4eb7521e908d",
+   "chars": 5204
+  },
+  {
+   "path": "src/workStandardExport.js",
+   "bodySha256": "19b08c9c7d966d75e4f59bd47872ff72483e53128b3ac1211d6305f5a57078a3",
+   "chars": 11281
+  }
+ ],
+ "_追記": "2026-11-25 通信の記録と自動再接続の7本を最終・製品に追加(部品アプリには今回入れない: 部品は別の保存の仕組みで後で写す。決定ログ11-25)"
+}
