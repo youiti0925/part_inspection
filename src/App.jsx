@@ -177,7 +177,7 @@ import {
 } from './domain/goal/effectiveGate.js';
 import { SjhGuide } from './SjhGuide.jsx';
 // 中断(不具合・軽微不良・気づき)は1件ずつ鍵つきで書く(製品と同じ純関数)
-import { intKeyOf, withInterruptionLog, intWritePatch, intDeletePatch, stopIntEntry, mergePendingInts, dropSettledPending } from './domain/interruptionLog.js';
+import { intKeyOf, withInterruptionLog, intWritePatch, intDeletePatch, stopIntEntry, mergePendingInts, dropSettledPending, withLiveDuration } from './domain/interruptionLog.js';
 import { sjhInsert } from './sjhText.js';
 import ReworkKindEditor from './ReworkKindEditor.jsx';
 import ReworkAnalysisPanel from './ReworkAnalysisPanel.jsx';
@@ -193,6 +193,8 @@ import { MascotFx, MascotSettingsPanel } from './MascotFx.jsx'; // P156 ケン�
 // ⏱ まとめて開始(バッチ)の時間が消えないように(製品検査 src/domain/batchLiveTime.js と md5 一致の写し)。
 //   liveSecOf: バッチ台は batchStartedAt 起点で表示 / rebuildBatchStartTimes: 開き直した時に起点を tasks から作り直す
 import { liveSecOf, rebuildBatchStartTimes, mergeRestoredBatchStartTimes } from './domain/batchLiveTime.js';
+import LiveNow, { clockSplitFlag, subscribeTick, useNow } from './workscreen/LiveNow.js';
+import OverrunLive from './workscreen/OverrunLive.jsx';
 // 🤖 自動工程の判定・開始ガードの唯一の正(製品検査 src/domain/workExecution.js と md5 一致の写し)
 import { isAutoStep as isAutoStepShared, buildStepMasterIndex } from './domain/workExecution.js';
 import { annualOccurrencesOf, laborSecOf, machineSecOf } from './domain/goal/occurrence.js';
@@ -8244,8 +8246,9 @@ const playOverrunBeep = (kind = 'warn') => {
   } catch { /* 音はベストエフォート (初回はユーザー操作後でないと鳴らないブラウザあり) */ }
 };
 
-const CustomCompactGrid = ({ localSteps, lot, tasks, batchStartTimes, globalNextTask, getTaskStatusColor, formatTime, activeCustomTaskKey, onCellClick, onBatchClick, onSkipRow, dense = false, effTargets = [], oa = { enabled: true, warnPct: 80, overPct: 100, warnColor: '#F59E0B', overColor: '#E11D48', warnBlink: 'none', overBlink: 'slow' }, onEditReworks = null }) => {
+const CustomCompactGrid = ({ localSteps, lot, tasks, batchStartTimes, globalNextTask, getTaskStatusColor, formatTime, activeCustomTaskKey, onCellClick, onBatchClick, onSkipRow, dense = false, effTargets = [], oa = { enabled: true, warnPct: 80, overPct: 100, warnColor: '#F59E0B', overColor: '#E11D48', warnBlink: 'none', overBlink: 'slow' }, onEditReworks = null, liveTick = false }) => {
   const qty = lot.quantity || 1;
+  const nowMs = useNow(liveTick && Object.values(tasks || {}).some(t => t && (t.status === 'processing' || (t.status === 'reworking' && t.reworkStartTime)))); // 作業画面(旗 ON)だけ: 動いている台がある間この表だけ毎秒描き直す。履歴の閲覧は false=今まで通り
   // 密表示(無理やり表示)モード: 工程欄・セル・余白を縮めて多くの台(10台等)を画面に収める
   const D = dense ? {
     stepTh: 'p-1.5 min-w-[100px]', stepTd: 'p-1.5', stepTitle: 'text-[12px]', stepMeta: 'hidden sm:flex',
@@ -8269,7 +8272,7 @@ const CustomCompactGrid = ({ localSteps, lot, tasks, batchStartTimes, globalNext
     const st = task.status;
     // バッチ(まとめて開始)の台は duration に積まない設計(完了時に按分)なので、
     // batchStartedAt 起点の liveSecOf で出す。再開で startTime が変わっても0に戻らず、中断中も凍結表示(製品検査と同じ)。
-    const dur = liveSecOf(task);
+    const dur = liveSecOf(task, nowMs);
     if (st === 'completed') return { mark: '✓', time: formatTime(dur), cls: 'bg-emerald-500 text-white' };
     if (st === 'ng') return { mark: 'NG', time: formatTime(dur), cls: 'bg-red-600 text-white' };
     // 修正中: メインは元の作業時間を保持し、修正の回数/各回の時間は下のチップで表示 (カードと同様)
@@ -8397,7 +8400,7 @@ const CustomCompactGrid = ({ localSteps, lot, tasks, batchStartTimes, globalNext
                             {reworks.map((rw, rIdx) => {
                               const live = !rw.endTime && task.status === 'reworking' && rIdx === reworks.length - 1;
                               // ライブ表示 = 確定済み(一時停止で積んだ分) + 現セッション分。一時停止中(reworkStartTime=null)は確定分のみ表示。
-                              const t = live ? ((rw.duration || 0) + (task.reworkStartTime ? Math.floor((Date.now() - task.reworkStartTime) / 1000) : 0)) : (rw.duration || 0);
+                              const t = live ? ((rw.duration || 0) + (task.reworkStartTime ? Math.floor((nowMs - task.reworkStartTime) / 1000) : 0)) : (rw.duration || 0);
                               return (
                                 <span key={rIdx} title={`修正${rIdx + 1}回目: ${formatTime(t)}${rw.reason ? ` / 理由: ${rw.reason}` : ''}${onEditReworks ? ' (タップで編集・削除)' : ''}`}
                                   onClick={(e) => { if (onEditReworks) { e.stopPropagation(); onEditReworks(sIdx, u); } }}
@@ -8886,6 +8889,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
 
   // Force re-render counter for custom mode timer display
   const [timerTick, setTimerTick] = useState(0);
+  const [clockOn] = useState(clockSplitFlag); // ⏱ 時計分離(端末の旗 exec.clockSplit・既定 ON): ON の時 時間取りは本体を毎秒描き直さず、秒の表示だけ <LiveNow> が更新する
 
   // 別エリアの自動測定タイマー (floating widget) の表示状態
   const [showOtherAutoWidget, setShowOtherAutoWidget] = useState(true);
@@ -9281,12 +9285,12 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
 
          // Interruption durations: 進行中のものがある場合のみ map (新オブジェクト生成を最小化)
          // 進行中の割り込みは「毎秒描き直す」だけ。秒は描画時に計算する(mergePendingInts・製品と同じ)
-         if (hasActiveNonBreakInterruption) {
+         if (hasActiveNonBreakInterruption && !(clockOn && executionType === 'custom')) {
            setTimerTick(prev => prev + 1);
          }
 
          // Custom Tasks: timerTick の inc だけで個別タスクの timer 表示を更新 (setTasks 全コピーは廃止)
-         if (executionType === 'custom') {
+         if (executionType === 'custom' && !clockOn) {
            setTimerTick(prev => prev + 1);
          }
        }, 1000);
@@ -9312,7 +9316,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
   });
   // 警告音: 各タスクが 警告(1)/超過(2) の段階を跨いだ瞬間に1回だけ鳴らす (連続では鳴らさない)
   const overrunStageRef = useRef({});
-  useEffect(() => {
+  const overrunCheck = () => {
     if (!oaCfg.enabled || oaCfg.sound === 'off' || executionType !== 'custom') return;
     const nowMs = Date.now(); const qty = lot.quantity || 1; const stages = overrunStageRef.current;
     const seen = new Set();
@@ -9342,7 +9346,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     });
     // 終わった/止まったタスクは段階リセット (再開時にまた1回鳴る)
     Object.keys(stages).forEach(k => { if (!seen.has(k)) delete stages[k]; });
-  }, [timerTick]);
+  };
+  useEffect(() => { overrunCheck(); }, [timerTick]); // 旗 OFF: 今まで通り毎秒の描き直しのたびに見る
+  useEffect(() => (clockOn && executionType === 'custom' ? subscribeTick(overrunCheck) : undefined)); // 旗 ON: 描き直さず共有の1秒で見る(依存なし=描くたびに最新の式で張り直す)
 
   // --- Defect & Monitor Logic ---
   // reportOnly=true: 記録だけ残し作業時間計測には影響しない (status='reported')
@@ -12891,8 +12897,8 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
   // バッチ台数マップ (工程ごと: startTime→processing台数)。一括中は 目標×N と比較する。
   const procCountsBySIdx = batchProcCounts(tasks, localSteps || [], lot.quantity || 1);
   // 自分(inspectorName)が作業中の全タスク (枠ゲージ用に警告前も含む)。pct = 経過/目標×100。
-  const myRunning = (() => {
-    const out = []; const nowMs = Date.now(); const qty = lot.quantity || 1;
+  const myRunningAt = (nowMs) => { // OverrunLive が毎秒 nowMs を渡して呼ぶ(式は元のまま)
+    const out = []; const qty = lot.quantity || 1;
     if (!oaCfg.enabled) return out; // 設定でOFF
     (localSteps || []).forEach((st, sIdx) => {
       const baseTgt = effTargetsBySIdx[sIdx]; if (!(baseTgt > 0)) return;
@@ -12911,10 +12917,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
       }
     });
     return out.sort((a, b) => b.pct - a.pct);
-  })();
-  const myOverruns = myRunning.filter(r => r.warn);
-  const worstOverrun = myOverruns[0] || null;
-  const gaugeWorst = myRunning[0] || null; // 一番切迫している作業 → 画面外枠ゲージに反映
+  };
   let displayStepIdx = 0;
   let displayUnitIdx = 0;
   if (activeCustomTaskKey) {
@@ -13099,43 +13102,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     return (
       <div data-fs="execution" className="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-sm flex items-center justify-center p-2 overflow-auto">
         {sharedAutoEndToast}
-        {/* 画面外枠ゲージ (円形ゲージの画面全体版): 経過時間が枠として上辺中央から時計回りに「塗られていく」。
-            一周 = 超過しきい値(overPct)。超過したら枠全体が超過色になり、明るい帯が回り続ける(回転速度/帯の長さは設定)。
-            設定(oaCfg): gaugeEnabled / gaugeColor(進行中の色) / gaugeWidth(太さ) / gaugeTrack(下地) / gaugeRotate / gaugeCometLen */}
-        {gaugeWorst && oaCfg.gaugeEnabled !== false && (() => {
-          const filled = Math.min(100, gaugeWorst.pct / (oaCfg.overPct || 100) * 100);
-          const color = gaugeWorst.warn ? oaCfg.warnColor : (oaCfg.gaugeColor || '#10B981');
-          const gw = Math.max(8, Math.min(60, oaCfg.gaugeWidth || 24));
-          const rotDur = { slow: '2.6s', normal: '1.6s', fast: '0.8s' }[oaCfg.gaugeRotate || 'normal'] || null; // 'none'→null=回転なし
-          const cometLen = Math.max(6, Math.min(45, oaCfg.gaugeCometLen || 18));
-          return (
-            <svg className="fixed inset-0 z-[105] pointer-events-none w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-              {gaugeWorst.over ? (
-                rotDur ? (
-                  <>
-                    {/* 超過: 枠全体が超過色 + 明るい帯が時計回りに回転し続ける */}
-                    <path d="M50 0 H100 V100 H0 V0 H50" pathLength="100" fill="none" stroke={oaCfg.overColor} strokeWidth={gw} vectorEffect="non-scaling-stroke" opacity="0.45" />
-                    <path className="oa-rotate" style={{ animationDuration: rotDur }} d="M50 0 H100 V100 H0 V0 H50" pathLength="100" fill="none" stroke={oaCfg.overColor} strokeWidth={gw} vectorEffect="non-scaling-stroke" strokeDasharray={`${cometLen} ${100 - cometLen}`} strokeLinecap="round" />
-                  </>
-                ) : (
-                  /* 回転なし設定: 全周を超過色で点灯 (点滅はoverBlink設定) */
-                  <path className={oaBlinkCls(oaCfg.overBlink)} d="M50 0 H100 V100 H0 V0 H50" pathLength="100" fill="none" stroke={oaCfg.overColor} strokeWidth={gw} vectorEffect="non-scaling-stroke" />
-                )
-              ) : (
-                <>
-                  {/* 進行中: うっすら下地(設定で非表示可) + 経過分が時計回りに塗られていく */}
-                  {oaCfg.gaugeTrack !== false && <path d="M50 0 H100 V100 H0 V0 H50" pathLength="100" fill="none" stroke={color} strokeWidth={gw} vectorEffect="non-scaling-stroke" opacity="0.12" />}
-                  <path className={gaugeWorst.warn ? oaBlinkCls(oaCfg.warnBlink) : ''} d="M50 0 H100 V100 H0 V0 H50" pathLength="100" fill="none" stroke={color} strokeWidth={gw} vectorEffect="non-scaling-stroke" strokeDasharray="100 100" strokeDashoffset={100 - filled} style={{ transition: 'stroke 0.5s, stroke-dashoffset 0.95s linear' }} />
-                </>
-              )}
-            </svg>
-          );
-        })()}
-        {worstOverrun && oaCfg.screenEffect && (
-          <div className={`fixed top-0 left-1/2 -translate-x-1/2 z-[106] pointer-events-none px-5 py-2 rounded-b-2xl shadow-2xl text-white font-black text-sm flex items-center gap-2 ${oaBlinkCls(worstOverrun.over ? oaCfg.overBlink : oaCfg.warnBlink)}`} style={{ backgroundColor: worstOverrun.over ? oaCfg.overColor : oaCfg.warnColor }}>
-            ⏰ {worstOverrun.over ? '目標時間オーバー！' : 'まもなく目標時間'}：{worstOverrun.title}{worstOverrun.isLot ? '' : ` #${worstOverrun.u + 1}`} — {formatTime(worstOverrun.sec)} / 目標{formatTime(worstOverrun.tgt)}{myOverruns.length > 1 ? ` （他${myOverruns.length - 1}件）` : ''}
-          </div>
-        )}
+        <OverrunLive tick={clockOn && Object.values(tasks || {}).some(t => t && t.status === 'processing')} runningAt={myRunningAt} oaCfg={oaCfg} formatTime={formatTime} oaBlinkCls={oaBlinkCls} />
         {/* 📷 縮めた写真を見せて確かめる(段が下がった時だけ) */}
         <ShrinkConfirm open={!!shrinkAsk} src={shrinkAsk?.src} info={shrinkAsk?.info} label={shrinkAsk?.label} onOk={() => shrinkAsk?.onOk?.()} onRetake={() => shrinkAsk?.onRetake?.()} />
       {showDefectModal && (
@@ -13673,7 +13640,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                            <div key={el.id} className={`px-2.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${done ? 'bg-blue-600 text-white border-blue-700' : current ? 'bg-white text-blue-800 border-blue-500 ring-2 ring-blue-300' : 'bg-white/50 text-slate-400 border-slate-200'}`}>
                              <span className="opacity-70">{i + 1}.</span><span>{el.label}</span>
                              {done && <span className="font-mono bg-white/25 px-1 rounded">{formatTime(raw)}</span>}
-                             {current && <span className="font-mono text-blue-600 animate-pulse">{formatTime(raw)} 計測中</span>}
+                             {current && <LiveNow tick={clockOn}>{(n) => <span className="font-mono text-blue-600 animate-pulse">{formatTime(Math.floor((n - (i === 0 ? (task.firstStartTime || (laps[0]?.atMs) || n) : laps[i - 1].atMs)) / 1000))} 計測中</span>}</LiveNow>}
                            </div>
                          );
                        })}
@@ -13746,7 +13713,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                    </button>
                  </div>
                  <CustomCompactGrid
-                   localSteps={localSteps}
+                   localSteps={localSteps} liveTick={clockOn}
                    lot={lot}
                    tasks={tasks}
                    batchStartTimes={batchStartTimes}
@@ -13898,9 +13865,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                             {(() => {
                               const loKeys = lotOnceKeysOf(tasks, step);
                               const tgt = effTargetsBySIdx[sIdx] || 0;
-                              const renderOcc = (k, kIdx) => {
+                              const renderOcc = (k, kIdx) => <LiveNow key={k} tick={clockOn && tasks[k]?.status === 'processing'}>{(nowMs) => {
                                 const t = tasks[k] || { status: 'waiting', duration: 0 };
-                                const live = t.status === 'processing' && t.startTime ? (t.duration || 0) + Math.floor((Date.now() - t.startTime) / 1000) : (t.duration || 0);
+                                const live = t.status === 'processing' && t.startTime ? (t.duration || 0) + Math.floor((nowMs - t.startTime) / 1000) : (t.duration || 0);
                                 const over = oaCfg.enabled && tgt > 0 && t.status === 'processing' && live >= tgt * ((oaCfg.overPct || 100) / 100);
                                 const warn = oaCfg.enabled && tgt > 0 && t.status === 'processing' && !over && live >= tgt * (oaCfg.warnPct / 100);
                                 const isNGo = t.status === 'ng' || t.status === 'reworking';
@@ -13925,7 +13892,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                     {t.status === 'processing' && <span className="absolute top-1 right-1 w-2 h-2 bg-white rounded-full animate-ping"/>}
                                   </button>
                                 );
-                              };
+                              }}</LiveNow>;
                               const allDone = loKeys.length > 0 && loKeys.every(kk => ['completed', 'skipped'].includes(tasks[kk]?.status));
                               return (
                                 <>
@@ -13968,7 +13935,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                              return (
                                <div key={uIdx} className="flex flex-col gap-1">
                                  {/* メインボタン（通常 or NG表示） */}
-                                 {(() => {
+                                 <LiveNow tick={clockOn && task.status === 'processing'}>{(nowMs) => {
                                    // 並行手動ブロック判定:
                                    //   この台が手動工程 (= !isAuto) で、未着手で、まとめて開始モードでもなく、
                                    //   既に別の手動作業が走っていて、かつ 自動測定が走っていない → BLOCK
@@ -13986,7 +13953,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                    // 目標時間との比較 (作業中のみライブ判定)。一括(バッチ)中は目標×N台と比較(完了時に按分されるため)。
                                    const cellBN = (task.status === 'processing' && task.startTime) ? Math.max(1, procCountsBySIdx[sIdx]?.[task.startTime] || 1) : 1;
                                    const cellTgt = (effTargetsBySIdx[sIdx] || 0) * cellBN;
-                                   const liveSec = liveSecOf(task);
+                                   const liveSec = liveSecOf(task, nowMs);
                                    const cellOver = oaCfg.enabled && cellTgt > 0 && task.status === 'processing' && liveSec >= cellTgt * ((oaCfg.overPct || 100) / 100);
                                    const cellWarn = oaCfg.enabled && cellTgt > 0 && task.status === 'processing' && !cellOver && liveSec >= cellTgt * (oaCfg.warnPct / 100);
                                    const handleClick = () => {
@@ -14046,7 +14013,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                    )}
                                  </div>
                                    );
-                                 })()}
+                                 }}</LiveNow>
                                  {/* 修正作業ボタン群（NG時 or 修正履歴あり）。完了済み修正はタップで「修正・理由の編集」を開く */}
                                  {(isNG || reworks.length > 0) && reworks.map((rw, rIdx) => (
                                    <button key={rIdx} onClick={() => {
@@ -14057,7 +14024,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                      }
                                    }} title={rw.endTime ? `タップで編集・削除${rw.reason ? ` / 理由: ${rw.reason}` : ''}` : '修正中 (タップで完了)'} className={`h-14 rounded-lg flex flex-col items-center justify-center border text-xs font-bold transition-all ${rw.endTime ? 'bg-orange-100 text-orange-700 border-orange-300 hover:bg-orange-200' : 'bg-orange-500 text-white border-orange-600 animate-pulse'}`}>
                                      <span>修正{rIdx + 1} {rw.endTime ? '✎' : ''}</span>
-                                     <span className="font-mono text-xs">{formatTime(rw.endTime ? rw.duration : ((rw.duration || 0) + (task.reworkStartTime ? Math.floor((Date.now() - task.reworkStartTime) / 1000) : 0)))}</span>
+                                     <LiveNow tick={clockOn && !rw.endTime && !!task.reworkStartTime}>{(n) => <span className="font-mono text-xs">{formatTime(rw.endTime ? rw.duration : ((rw.duration || 0) + (task.reworkStartTime ? Math.floor((n - task.reworkStartTime) / 1000) : 0)))}</span>}</LiveNow>
                                      {rw.reason && <span className="text-[8px] leading-none truncate max-w-full px-1 opacity-80">{rw.reason}</span>}
                                    </button>
                                  ))}
@@ -14346,7 +14313,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                         {interruptions.filter(i => i.status === 'active' && i.type !== 'break').map(i => (
                             <div key={i.id} className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm font-bold ${i.type === 'defect' ? 'bg-rose-600' : i.type === 'complaint' ? 'bg-purple-600' : 'bg-indigo-600'}`}>
                                 {i.type === 'defect' ? <AlertTriangle className="w-3 h-3"/> : i.type === 'complaint' ? <Megaphone className="w-3 h-3"/> : <Eye className="w-3 h-3"/>}
-                                {i.label} <span className="font-mono">{formatTime(i.duration)}</span>
+                                {i.label} <LiveNow tick={clockOn}>{(n) => <span className="font-mono">{formatTime(withLiveDuration([i], n)[0].duration)}</span>}</LiveNow>
                                 <button onClick={() => stopInterruption(i.id)} className="ml-2 hover:text-slate-200" title="完了"><CheckCircle2 className="w-4 h-4"/></button>
                             </div>
                         ))}
