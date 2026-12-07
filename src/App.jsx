@@ -37446,7 +37446,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
             写しで指紋が直す前と同じ事を確かめた。見張り: src/domain/__tests__/bgPublishNoPlanShelf.test.mjs */}
       {/* ⏱ 2026-10-03 B3 ③の「最新にする」をこの端末が受けた時も出す(画面を開いていない時だけ。書いたら消える) */}
       {((bgLoadArmed && wantDailyLoadRefresh) || dlRefresh.bgForce) && (
-        (!executionLotId || dlRefresh.bgForce) && <BgPublishGate force={!!dlRefresh.bgForce}><OperationsSimulationPanel publishOnly planShelf={null} isAdmin={currentUserName === '管理者'} readOverviewMap={readOverviewMap}
+        <BgPublishGate force={!!dlRefresh.bgForce} paused={!!executionLotId}><OperationsSimulationPanel publishOnly planShelf={null} isAdmin={currentUserName === '管理者'} readOverviewMap={readOverviewMap}
           lots={lots} templates={templates} workers={opsimWorkers} settings={settings}
           canEdit={false} saveSettings={null} savePlacementRule={null} factoryCalendar={factoryCalendar}
           ownDailyLoad={ownDailyLoad} publishDailyLoad={publishDailyLoad} capacityShelfLoaded={capacityShelfLoaded} placementRules={placementRules}
