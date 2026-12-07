@@ -57,7 +57,7 @@ test('BG-5 門は 1秒周期(setInterval)を使わず・force は待たずに通
 
 // ── 本物の React と本物の「書く係」(useDailyLoadPublisher)で、作業画面の開け閉めと書き込みの回数を数える ──
 async function rig(t) {
-  const server = await createServer({ root: ROOT, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null } });
+  const server = await createServer({ root: ROOT, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, hmr: false, ws: false, watch: null }, optimizeDeps: { noDiscovery: true, include: [] } });
   const { BgPublishGate } = await server.ssrLoadModule('/src/opsim/BgPublishGate.jsx');
   const quiet = await server.ssrLoadModule('/src/opsim/bgPublishGate.js');
   const { useDailyLoadPublisher, DailyLoadForceContext } = await server.ssrLoadModule('/src/opsim/dailyLoadRefresh.js');
