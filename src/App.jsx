@@ -88,7 +88,7 @@ import { useOperationsSimulation as useOpsimForOverview, makeScopeFilter as make
 import { buildWeeklyRule as opsimBuildWeeklyRule, weeklyRuleDocId as opsimWeeklyRuleDocId, shouldRefreshDailyLoad as opsimShouldRefreshDailyLoad } from './domain/operationsSimulation/sharedWorkerPlan.js';
 // ⏱ 2026-10-03 B3 共有棚 daily_load の「5分に1回まで」と「最新にする」(③が部品の要約を頼む印 daily_load_requests/parts に応える)。配線は opsim/dailyLoadRefresh.js
 import { DAILY_LOAD_REQUEST_COL } from './domain/operationsSimulation/dailyLoadThrottle.js';
-import { useDailyLoadRefreshHub, DailyLoadForceContext } from './opsim/dailyLoadRefresh.js';
+import { useDailyLoadRefreshHub, DailyLoadForceContext } from './opsim/dailyLoadRefresh.js'; import { BgPublishGate } from './opsim/BgPublishGate.jsx';
 import { DATA_DELETE, DATA_SERVER_NOW, withDeletions } from './data/sentinels.js';
 // 🚨🚨 作業時間が「保存で消える」のを止める見張り(2026-08-17 最終検査の事故と同じ形を部品でも塞ぐ)。
 //   ⚠このファイルは最終検査/製品検査と **1バイトも同じ**。片方だけ直すと静かに巻き戻る。
@@ -37318,11 +37318,11 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
             写しで指紋が直す前と同じ事を確かめた。見張り: src/domain/__tests__/bgPublishNoPlanShelf.test.mjs */}
       {/* ⏱ 2026-10-03 B3 ③の「最新にする」をこの端末が受けた時も出す(画面を開いていない時だけ。書いたら消える) */}
       {((bgLoadArmed && wantDailyLoadRefresh) || dlRefresh.bgForce) && (
-        <OperationsSimulationPanel publishOnly planShelf={null} isAdmin={currentUserName === '管理者'} readOverviewMap={readOverviewMap}
+        (!executionLotId || dlRefresh.bgForce) && <BgPublishGate force={!!dlRefresh.bgForce}><OperationsSimulationPanel publishOnly planShelf={null} isAdmin={currentUserName === '管理者'} readOverviewMap={readOverviewMap}
           lots={lots} templates={templates} workers={opsimWorkers} settings={settings}
           canEdit={false} saveSettings={null} savePlacementRule={null} factoryCalendar={factoryCalendar}
           ownDailyLoad={ownDailyLoad} publishDailyLoad={publishDailyLoad} capacityShelfLoaded={capacityShelfLoaded} placementRules={placementRules}
-        />
+        /></BgPublishGate>
       )}
       {/* 異常値検出パネル */}
        {/* 厳密モードは「作業最適化」タブに内蔵（モーダルは廃止） */}
