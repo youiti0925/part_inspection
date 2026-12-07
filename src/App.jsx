@@ -166,6 +166,7 @@ import {
 const USAGE_SEND_DELAY_MS = 90000;
 // 💾 「保存してから画面を閉じてよいか」(2026-08-17 の是正。製品検査と同一ファイル)
 import { settleSaveBriefly, mayCloseAfterSave, SAVE_REFUSED_MESSAGE } from './domain/settleSave.js';
+import { fillWorkerThenSwitch } from './domain/moveThenOpen.js';
 // 改善カルテの効果判定(製品と同じ純関数・不具合率の分母=検査機会(台数))
 import {
   PDCA_KPIS, PDCA_MIN_N, PDCA_THRESHOLD_PCT, PDCA_STALE_DAYS,
@@ -11299,6 +11300,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
   // 🚶 別のロットへ移る(掛け持ち)。閉じる(✕)と同じ保存をしてから 親に切り替えを頼む(製品と同じ)。
   //   ⚠手作業が動いている時は移らない。
   //   担当なしのロットへ移る時は 自分を担当にする。他の人の担当は候補に出ない。
+  const lotsNowRef = useRef(lots); lotsNowRef.current = lots;
   const switchToLot = async (targetId) => {
     if (!onSwitchLot || !targetId || isClosing) return;
     if (isManualTaskRunning) { setOrderHint('手作業が動いています。完了か停止してから移ってください'); return; }
@@ -11315,16 +11317,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     if (result === 'error') { alert('🚨 保存ができませんでした。移りません。\n\n通信を確かめて、もう一度「移る」を押してください。'); return; }
     const target = (lots || []).find(l => l && l.id === targetId);
     const mine = workers.find(w => w && w.name === String(currentUserName || '').trim());
-    if (target && !target.workerId && mine && mine.id && saveData) {
-      // 担当なしのロットへ移る時は自分を担当にする。⚠投げっぱなしにしない(失敗は saveData が画面へ出す)
-      try { await settleOrQueued(saveData('lots', targetId, { workerId: mine.id })); } catch { /* saveData が画面へ出す */ }
-    }
-    // 🚶 2026-09-27 離れるロットが担当なしなら、自分を担当にしてから移る(自動測定を置いていくのは自分)。
-    //   これが無いと、移った先の「測定中の元のロット ↩ 戻る」の帯が「自分の物」と分からず出なかった(部品の写しで実測)。
-    if (!lot.workerId && mine && mine.id && saveData) {
-      try { await saveData('lots', lot.id, { workerId: mine.id }); } catch { /* saveData が画面へ出す */ }
-    }
-    onSwitchLot(targetId);
+    // 担当なしのロット(移る先・離れる元)は自分を担当に。サーバの返事は待たない(domain/moveThenOpen.js)
+    const ids = mine && mine.id && saveData ? [target && !target.workerId && targetId, !lot.workerId && lot.id].filter(Boolean) : [];
+    await fillWorkerThenSwitch({ ids, workerId: mine?.id, save: saveData, lotById: (id) => (lotsNowRef.current || []).find(l => l && l.id === id), open: () => onSwitchLot(targetId) });
   };
 
   // 自動測定 (別エリア or このロット) がある間 1秒毎に更新
@@ -33355,7 +33350,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        if (pendingWritesRef.current !== pend) { pendingWritesRef.current = pend; setPendingWrites(pend); }
        // 📉 前回の続きだけ読む係へ(控え帳の材料・差分読みの間は窓が前回の範囲に収まっているかの見張り)
        if (lotsDeltaRef.current) lotsDeltaRef.current.onWindow('live', rows, snap, src);
-     }, { orderBy: [['createdAt', 'desc']], limit: LOTS_LIVE_LIMIT, includeMetadataChanges: true, ...(src === 'cache' ? { source: 'cache' } : {}), onError: (e) => { noteReadError('lots', e); lotsLoadedRef.current = false; setLotsLoaded(false); } });
+     }, { orderBy: [['createdAt', 'desc']], limit: LOTS_LIVE_LIMIT, includeMetadataChanges: true, ...(src === 'cache' ? { source: 'cache' } : {}), onError: (e) => { noteReadError('lots', e); lotsLoadedRef.current = false; setLotsLoaded(false); }, reuseRows: true });
      countReads('lots(普段の窓)', 0, { attach: true }); // 張った事は0件でも残す
      return () => { try { unsub(); } catch { /* 既に止まっていても構わない */ } if (lotsDeltaRef.current) lotsDeltaRef.current.windowOff('live', src); };
    }, [user, db, lotSubPlan.live, lotsSrc, countReads, noteReadError, readRetryToken]);
@@ -33415,7 +33410,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        if (pendingWritesRef.current !== pend) { pendingWritesRef.current = pend; setPendingWrites(pend); }
        // 📉 前回の続きだけ読む係へ(③はいつもサーバ。①を外している間も、③の答えで控え帳を書ける)
        if (lotsDeltaRef.current) lotsDeltaRef.current.onWindow('history', rows, snap, 'server');
-     }, { orderBy: [['createdAt', 'desc']], limit: LOTS_HISTORY_LIMIT, includeMetadataChanges: true, onError: (e) => { noteReadError('lots(過去)', e); lotsLoadedRef.current = false; setLotsLoaded(false); } });
+     }, { orderBy: [['createdAt', 'desc']], limit: LOTS_HISTORY_LIMIT, includeMetadataChanges: true, onError: (e) => { noteReadError('lots(過去)', e); lotsLoadedRef.current = false; setLotsLoaded(false); }, reuseRows: true });
      countReads('lots(過去)', 0, { attach: true }); // 張った事は0件でも残す
      return () => { try { unsub(); } catch { /* 既に止まっていても構わない */ } if (lotsDeltaRef.current) lotsDeltaRef.current.windowOff('history', 'server'); };
    }, [lotSubPlan.history, user, db, countReads, noteReadError, readRetryToken]);
@@ -33452,7 +33447,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        //   P062: console だけでなく画面の札(LotsReadNotice)に出す。判定は lotsOverflowOf。
        // 📉 前回の続きだけ読む係へ(控え帳の材料)
        if (lotsDeltaRef.current) lotsDeltaRef.current.onWindow('open', rows, snap, src);
-     }, { where: [['status', '!=', 'completed']], limit: OPEN_LOTS_LIMIT, includeMetadataChanges: true, ...(src === 'cache' ? { source: 'cache' } : {}), onError: (e) => noteReadError('lots(未完了)', e) });
+     }, { where: [['status', '!=', 'completed']], limit: OPEN_LOTS_LIMIT, includeMetadataChanges: true, ...(src === 'cache' ? { source: 'cache' } : {}), onError: (e) => noteReadError('lots(未完了)', e), reuseRows: true });
      countReads('lots(未完了)', 0, { attach: true }); // 張った事は0件でも残す
      return () => { try { unsub(); } catch { /* 既に止まっていても構わない */ } if (lotsDeltaRef.current) lotsDeltaRef.current.windowOff('open', src); };
    }, [lotSubPlan.open, lotsSrc, user, db, countReads, noteReadError, readRetryToken]);
