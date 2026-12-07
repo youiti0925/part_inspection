@@ -47,7 +47,7 @@ test('PP3 まとめて開始の時間が消えない4件(開き直しの復元�
   assert.match(tb, /const belongsToBatch = \(t\) => t && t\.status === 'processing' && \(t\.batchOwner === stepIdx \|\| \(t\.batchOwner == null && t\.startTime === batchStart\)\);/, '所属判定が batchStartedAt の一致を要求している(再開した台が置き去り)');
   assert.match(app, /toggleBatch\(stepIdx, 0, lot\.quantity - 1, selectedUnits, true\)/, '「最初から開始」のボタンが無い');
   // 表示は liveSecOf
-  assert.ok((app.match(/liveSecOf\(task\)/g) || []).length >= 2, '表示がバッチ台の起点を見ていない');
+  assert.ok((app.match(/liveSecOf\(task, nowMs\)/g) || []).length >= 2, '表示がバッチ台の起点を見ていない');
 });
 
 test('PP4 完了確定: 保存は最大3秒だけ待つ(電波なしで固まらない)・拒否なら閉じない・interruptions を書き戻さない', () => {

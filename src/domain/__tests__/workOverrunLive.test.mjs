@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
-const server = await createServer({ root, server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({ root, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 after(() => server.close());
 const { default: OverrunLive } = await server.ssrLoadModule('/src/workscreen/OverrunLive.jsx');
 
