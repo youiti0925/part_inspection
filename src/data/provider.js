@@ -23,6 +23,7 @@
 
 import { dataPath, backendFor, DEFAULT_PROVIDERS, areaOf, isKnownCollection } from './routes.js';
 import { materialize, withDeletions, DATA_DELETE, DATA_SERVER_NOW } from './sentinels.js';
+import { rowsListener, reusing } from './reuseRows.js';   // 📉 opts.reuseRows の購読は変わった行だけ作る
 
 // ----------------------------------------------------------------------------
 // 1件を JS のオブジェクトに直す方法は **2通りある**。混ぜてはいけない。
@@ -151,7 +152,7 @@ export const createFirebaseBackend = (db, fs) => {
     _docRef: docRef,
 
     watchCollection: (ns, col, cb, opts = {}) =>
-      listen(queryRef(ns, col, opts), (snap) => cb(snap.docs.map(opts.map || ROW_DOCID_WINS), snap), opts.onError,
+      listen(queryRef(ns, col, opts), rowsListener(cb, opts.map || ROW_DOCID_WINS, opts.reuseRows), opts.onError,
         snapOptsOf(opts)),
     watchDoc: (ns, col, id, cb, opts = {}) =>
       listen(docRef(ns, col, id), (snap) => cb(snap.exists() ? snap.data() : null, snap), opts.onError,
@@ -512,7 +513,7 @@ export const createProvider = ({ backends, providers = DEFAULT_PROVIDERS, onUnkn
     resetRouteAudit: () => audit.clear(),
 
     // --- 読む ---------------------------------------------------------------
-    watchCollection: call('watchCollection'),
+    watchCollection: (ns, col, cb, opts) => call('watchCollection')(ns, col, cb, backends[backendFor(ns, col, providers)]?.kind === 'pocketbase' ? reusing(opts) : opts),
     watchDoc: call('watchDoc'),
     getAll: callAsync('getAll'),
     getOne: callAsync('getOne'),
