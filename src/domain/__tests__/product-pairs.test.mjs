@@ -178,7 +178,7 @@ const PAIRS = [
   { file: 'domain/videoMarks.js', product: 'product-inspection-app/src/domain/videoMarks.js', md5: 'ec7c07de0509d307379988289c74de7f' },
   { file: 'domain/workClock.js', product: 'product-inspection-app/src/domain/workClock.js', md5: '67253d9ef3e0b53325ca6f146cf89049' },
   { file: 'domain/workSessions.js', product: 'product-inspection-app/src/domain/workSessions.js', md5: 'e03d0ca73c84520b58f4760bbc2dd192' },
-  { file: 'domain/workerDailyActual.js', product: 'product-inspection-app/src/domain/workerDailyActual.js', md5: 'c2f19376c2a6608a1e4e1eb87ca091ea' },
+  { file: 'domain/workerDailyActual.js', product: 'product-inspection-app/src/domain/workerDailyActual.js', md5: '36b77dfa79e81605e2e714e5341ef38d' },
   { file: 'ShrinkConfirm.jsx', product: 'product-inspection-app/src/ShrinkConfirm.jsx', md5: 'd7ca21dec7173fad2662b68a54a4bf0a' },
   { file: 'domain/workerPlan.js', product: 'product-inspection-app/src/domain/workerPlan.js', md5: '813226cf8606115a270a27cf07181b5f' },
   // 2026-09-27 opsim-engine: 製品の操業シミュレーション「エンジン(画面につながない計算)」だけを部品へ先に写した(.jsx画面は除く)

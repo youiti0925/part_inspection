@@ -54,7 +54,7 @@ export const lotHasTaskSeconds = (lot) => Object
  */
 export const lotLiveSecondsInRange = (lot, nowMs, fromMs, toMs) => {
   const l = lot || {};
-  if (l.status !== 'processing') return 0;
+  if (l.status !== 'processing' || l.location === 'completed' || l.executionType === 'custom') return 0; // 完了列・カスタム(tasks 側で数える)は 0
   const st = Number(l.workStartTime) || 0;
   if (!(st > 0)) return 0;
   const tasks = Object.values(l.tasks || {});
@@ -63,7 +63,7 @@ export const lotLiveSecondsInRange = (lot, nowMs, fromMs, toMs) => {
   tasks.forEach((t) => { const e = Number(t && t.endTime) || 0; if (e > written) written = e; });
   const end = Math.min(Number(nowMs) || 0, Number(toMs) || 0);
   const start = Math.max(written, Number(fromMs) || 0);
-  if (!(end > start)) return 0;
+  if (!(end > start) || written < (Number(fromMs) || 0)) return 0; // 前日までしか書かれていない時計は置き忘れ
   return Math.floor((end - start) / 1000);
 };
 
