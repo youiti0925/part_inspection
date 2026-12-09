@@ -245,6 +245,7 @@ import { DEFAULT_IMPORT_OPTIONS, planRowLots } from './domain/importPlan.js';
 import { dueConflict } from './domain/dueConflict.js';
 import { LOT_PRIORITY_CHOICES, normalizeLotPriority, priorityLabelOf, priorityFromImportText, priorityBadgeOf, priorityFilterStyleOf } from './domain/lotPriority.js';
 import { workerWorkedSecondsInRange, dayRangeOf } from './domain/workerDailyActual.js';
+import { guardDoneLot } from './domain/doneLotGuard.js';
 import { remainingByTasks, lotRemainingSec } from './domain/lotRemaining.js';
 // 🛌 作業者の休止/復帰(2026-08-31 清水さんの要望)。消すのではなく一旦しまう。復帰したら元どおり。
 //   🚨 使ってよいのは「これから割り当てる先」を絞る所だけ。
@@ -3444,7 +3445,7 @@ const LotCard = ({ lot, workers, templates, mapZones, onOpenExecution, saveData,
   
   useEffect(() => {
     let interval;
-    if (lot.status === 'processing' && lot.workStartTime) {
+    if (lot.status === 'processing' && lot.workStartTime && lot.location !== 'completed') {
       setElapsed(Date.now() - lot.workStartTime);
       // 5秒毎の更新で十分 (ダッシュボード/マップに何十枚も並ぶため、1秒だと総 re-render 負荷が大きい)
       interval = setInterval(() => {
@@ -3454,7 +3455,7 @@ const LotCard = ({ lot, workers, templates, mapZones, onOpenExecution, saveData,
       setElapsed(0);
     }
     return () => clearInterval(interval);
-  }, [lot.status, lot.workStartTime]);
+  }, [lot.status, lot.workStartTime, lot.location]);
 
   const totalSeconds = Math.floor(((lot.totalWorkTime || 0) + elapsed) / 1000);
   const timeDisplay = formatTime(totalSeconds);
@@ -8768,7 +8769,11 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
   // 🚦 保存の中継(製品と同じ): 連続操作で次のイベントが再描画より先でも、直前の開始・停止を開始の見張りが見られるようにする
   // 🎥📚 教材の打刻・必修の案内(下で毎回差し替える最新の関数を呼ぶ)
   const trainingHooksRef = useRef(null);
-  const onSave = useCallback((payload) => {
+  const lotNowRef = useRef(lot); lotNowRef.current = lot; // 最新のロット(完了列の判定に使う)
+  const onSave = useCallback((payloadIn) => {
+    // 完了列のロットに作業中・時計を書き戻さない(外して空なら書かない)
+    const payload = guardDoneLot(lotNowRef.current, payloadIn);
+    if (payload !== payloadIn && !Object.keys(payload).length) return Promise.resolve(null);
     if (payload && payload.tasks) {
       try { trainingHooksRef.current?.onTasks?.(tasksRef.current || {}, payload.tasks); } catch (e) { console.error('[🎥📚] 打刻/案内に失敗しました(保存は続けます)', e); }
       tasksRef.current = payload.tasks;
@@ -34036,7 +34041,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
          const r = autoCatchUp({ lot: l, tplSteps, now, isAuto: isAutoStep, inspectorName: me });
          if (!r.tasks) return;
          juggleAutoEndRef.current.set(l.id, now);
-         Promise.resolve(saveDataForJuggleRef.current?.('lots', l.id, { tasks: r.tasks, ...(l.status === 'paused' ? {} : { status: 'processing' }) }))
+         Promise.resolve(saveDataForJuggleRef.current?.('lots', l.id, guardDoneLot(l, { tasks: r.tasks, ...(l.status === 'paused' ? {} : { status: 'processing' }) })))
            .catch((e) => console.error('[掛け持ち] 後追いの自動終了の保存に失敗', e));
        });
      }, 5000);
