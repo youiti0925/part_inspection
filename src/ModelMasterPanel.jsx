@@ -10,17 +10,18 @@ import { pendingGroupsOf } from './domain/progressSheet.js';
 import { diffTemplate as tsDiff, syncPolicyOf as tsPolicy } from './domain/templateSync.js';
 import { resolveItemName } from './domain/itemMaster.js';
 import { ModelTemplateSummary } from './ModelTemplateSummary.jsx';
+import { registerNewModel } from './domain/modelMasterCopy.js';
+import { NewModelForm } from './NewModelForm.jsx';
 import { templateCountOf } from './domain/modelMasterSummary.js';
 
 const localYMD = (d) => { const x = (d instanceof Date) ? d : new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 
-const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, modelStandardMap, modelTemplates = [], saveSettings, deleteSettingsFields, deleteData = null, onEditModelStep = null, onRevertModelTemplate = null, onRemoveEntry = null, onOpenSync = null, onUndoSync = null, onEntryDaysChanged = null, initialModel = '', pendingImport = null, onRegisterPending = null, onRemovePending = null, getQsTemplateEntries = () => [], isAutoStep = () => false, itemMaster = null }) => {
+const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, modelStandardMap, modelTemplates = [], saveSettings, deleteSettingsFields, deleteData = null, saveData = null, onEditModelStep = null, onRevertModelTemplate = null, onRemoveEntry = null, onOpenSync = null, onUndoSync = null, onEntryDaysChanged = null, initialModel = '', pendingImport = null, onRegisterPending = null, onRemovePending = null, getQsTemplateEntries = () => [], isAutoStep = () => false, itemMaster = null }) => {
     // 🧹 2026-09-18 `modelMasters || {}` は無い時に毎回新しい {} を作り、下の useMemo 3つの依存が毎回変わっていた(eslint exhaustive-deps)。1回だけ作る。
     const masters = useMemo(() => modelMasters || {}, [modelMasters]);
     // 部品: 品目コードの横に品名(品目名簿 settings.itemMaster から。無ければ空)
     const nameOf = (m) => resolveItemName(m, '', itemMaster) || '';
     const [selectedModel, setSelectedModel] = useState('');
-    const [newModelName, setNewModelName] = useState('');
     const [importModelNames, setImportModelNames] = useState({}); // { qsId: 品目コード } 旧QS取り込みフォームの入力
     const [openIdx, setOpenIdx] = useState(null); // 今ひらいているテンプレ設定の行(1本だけ描く)。品目コードを変えたら閉じる
     useEffect(() => { setOpenIdx(null); }, [selectedModel]);
@@ -61,16 +62,17 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
     const writeEntries = (newEntries) => { if (selectedModel) writeMaster(selectedModel, { templates: newEntries }); };
 
     // 🗂 2026-09-17 名前を渡して登録する形にした(未登録リストの「品目コードを登録」も同じ道を通る)
-    const createModelNamed = (name) => {
+    //   🧬 2026-12-10 copyFrom=コピー元の品目コード(空なら今までどおり空の品目コード)。書くのは今までと同じ saveSettings ただ1本。登録できたら true
+    //   🧬 品目コード専用テンプレ(model_templates・P130)もコピー。書く順番と失敗時の巻き戻しは registerNewModel(saveData/deleteData は既存の道)
+    const createModelNamed = async (name, copyFrom = '') => {
         const m = String(name || '').trim();
-        if (!m) return;
-        if (masters[m]) { setSelectedModel(m); setNewModelName(''); return; } // 既にあるなら選ぶだけ
-        const now = Date.now();
-        saveSettings({ modelMasters: { ...masters, [m]: { model: m, note: '', createdAt: now, updatedAt: now, templates: [] } } });
+        if (!m) return false;
+        if (masters[m] && !copyFrom) { setSelectedModel(m); return true; } // 既にあるなら選ぶだけ(コピー付きは上書きせず止める)
+        const r = await registerNewModel({ masters, modelTemplates, name: m, copyFrom, now: Date.now(), saveSettings, saveData, deleteData });
+        if (!r.ok) { if (r.message) alert(r.message); return false; }
         setSelectedModel(m);
-        setNewModelName('');
+        return true;
     };
-    const createModel = () => createModelNamed(newModelName);
     // 🗂 品目マスタ 未登録リスト(進捗管理表の取込で「品目マスタに品目コードの登録なし」で落ちた行)。品目コードごとにまとめる。
     const pendingRows = useMemo(() => (pendingImport && Array.isArray(pendingImport.rows) ? pendingImport.rows : []), [pendingImport]);
     const pendingGroups = useMemo(() => pendingGroupsOf(pendingRows, { modelMasters: masters, qualityStandards: qualityStandards || {}, modelStandardMap: modelStandardMap || {} }), [pendingRows, masters, qualityStandards, modelStandardMap]);
@@ -265,19 +267,7 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
                         ))}
                     </select>
                 </div>
-                <div>
-                    <label className="block text-xs font-bold text-slate-600 mb-1">新しい品目コード</label>
-                    <input value={newModelName} onChange={e => setNewModelName(e.target.value)} list="mm-known-models"
-                        onKeyDown={e => { if (e.key === 'Enter') createModel(); }}
-                        placeholder="品目コード" className="w-44 border rounded p-2 text-sm"/>
-                    <datalist id="mm-known-models">
-                        {knownModels.filter(m => !masters[m]).map(m => <option key={m} value={m}>{nameOf(m)}</option>)}
-                    </datalist>
-                </div>
-                <button type="button" onClick={createModel} disabled={!newModelName.trim()}
-                    className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white px-3 py-2 rounded text-sm font-bold shadow flex items-center gap-1">
-                    <Plus className="w-4 h-4" /> 品目コードを登録
-                </button>
+                <NewModelForm masters={masters} knownModels={knownModels} modelTemplates={modelTemplates} nameOf={nameOf} onCreate={createModelNamed} />
             </div>
 
             {master && <ModelTemplateSummary model={selectedModel} itemName={nameOf(selectedModel)} entries={entries} templates={templates} modelTemplates={modelTemplates} openIdx={openIdx} onOpen={setOpenIdx} onRemove={removeEntry}
