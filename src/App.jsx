@@ -37337,7 +37337,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
          {/* 📋 P064 品目マスタ(製品の型式マスタ)。上に重複ロットの札(P145・マスタ設定と同じ部品)。旧・品質規格マスタはマスタ設定に残す(読める・取り込みボタンはこちら)。 */}
          {activeTab === 'quality-standards' && <div className="h-full overflow-y-auto p-4"><div data-qs-panel>
            <LotDuplicatesPanel lots={lots} templates={templates} deleteData={deleteData} />
-           <ModelMasterPanel templates={templates} lots={lots} modelMasters={settings.modelMasters || {}} qualityStandards={settings.qualityStandards || {}} modelStandardMap={settings.modelStandardMap || {}} modelTemplates={modelTemplates} saveSettings={saveSettings} deleteSettingsFields={deleteSettingsFields} deleteData={deleteData}
+           <ModelMasterPanel templates={templates} lots={lots} modelMasters={settings.modelMasters || {}} qualityStandards={settings.qualityStandards || {}} modelStandardMap={settings.modelStandardMap || {}} modelTemplates={modelTemplates} saveSettings={saveSettings} deleteSettingsFields={deleteSettingsFields} deleteData={deleteData} saveData={saveData}
              onEditModelStep={(model, templateId, stepId) => setModelTplEditing({ model, templateId, stepId })} onRevertModelTemplate={revertModelTemplate} onRemoveEntry={removeModelTemplateEntry}
              onOpenSync={openTemplateSyncFor} onUndoSync={undoTemplateSync} onEntryDaysChanged={openMasterPropagate}
              pendingImport={settings.progressImportPending || null} onRegisterPending={registerPendingForModel} onRemovePending={removePendingModel}
