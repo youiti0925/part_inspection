@@ -4,11 +4,13 @@
 //   P130 工程ごとの「編集」(品目コード専用テンプレ)・P104 共通との差の札・P105 Excel 取込の日数4つ・P106 日数を変えた時の波及・
 //   P144 旧・品質規格からの取り込み・P032 未登録リスト を1つの画面に持つ。重複ロット(P145)は LotDuplicatesPanel を上に置く。
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { ClipboardCheck, ClipboardList, Plus, Trash2, Pencil, FileSpreadsheet } from 'lucide-react';
+import { ClipboardCheck, Plus, Trash2, Pencil, FileSpreadsheet } from 'lucide-react';
 import { findModelTemplate } from './domain/modelMaster.js';
 import { pendingGroupsOf } from './domain/progressSheet.js';
 import { diffTemplate as tsDiff, syncPolicyOf as tsPolicy } from './domain/templateSync.js';
 import { resolveItemName } from './domain/itemMaster.js';
+import { ModelTemplateSummary } from './ModelTemplateSummary.jsx';
+import { templateCountOf } from './domain/modelMasterSummary.js';
 
 const localYMD = (d) => { const x = (d instanceof Date) ? d : new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
 
@@ -20,10 +22,14 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
     const [selectedModel, setSelectedModel] = useState('');
     const [newModelName, setNewModelName] = useState('');
     const [importModelNames, setImportModelNames] = useState({}); // { qsId: 品目コード } 旧QS取り込みフォームの入力
+    const [openIdx, setOpenIdx] = useState(null); // 今ひらいているテンプレ設定の行(1本だけ描く)。品目コードを変えたら閉じる
+    useEffect(() => { setOpenIdx(null); }, [selectedModel]);
 
     const modelList = useMemo(() => Object.keys(masters).sort((a, b) => a.localeCompare(b, 'ja')), [masters]);
     const master = masters[selectedModel];
     const entries = useMemo(() => (Array.isArray(master?.templates) ? master.templates : []), [master]);
+    // 開いたら そのカードの所へ送る(一覧とカードの間に未登録・重複の枠が挟まる時に、押しても何も起きないように見えない為)
+    useEffect(() => { if (openIdx !== null) document.querySelector(`[data-mm-entry="${openIdx}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [openIdx, entries.length]);
 
     // 旧・品質規格マスタの残り (取り込みセクション用)
     const qsList = useMemo(() => Object.values(qualityStandards || {}).sort((a, b) =>
@@ -100,10 +106,6 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
     };
 
     // --- テンプレートエントリの操作 -----------------------------------------
-    const addEntry = () => {
-        if (!selectedModel) return;
-        writeEntries([...entries, { templateId: '', standardNo: '', revision: '' }]);
-    };
     const setEntryField = (idx, patch) => {
         writeEntries(entries.map((e, i) => i === idx ? { ...e, ...patch } : e));
     };
@@ -135,10 +137,12 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
         // 🗂 2026-09-17 未登録リストに この品目コードの行が在るなら、テンプレを割り当てた直後に「今 検査リストへ登録しますか」と聞く
         //   (清水さん「そこで登録したら、そのリストのやつが自動で登録する」)。
         //   🚨 保存が settings に届く前に判定すると「まだテンプレが無い」と嘘を言うので、今の品目マスタを ctxOverride で渡す。
-        const nextEntries = entries.map((e, i) => i === idx ? { ...e, templateId: newTemplateId } : e);
+        //   idx が entries.length なら末尾へ足す(品目コードのテンプレート一覧の「足す」。空の行は作らない)
+        const base = idx >= entries.length ? [...entries, { templateId: '', standardNo: '', revision: '' }] : entries;
+        const nextEntries = base.map((e, i) => i === idx ? { ...e, templateId: newTemplateId } : e);
         const wasReady = entries.some(e => e && e.templateId);
         const pendN = selectedModel ? pendingCountOf(selectedModel) : 0;
-        if (!(newTemplateId && !wasReady && pendN > 0 && typeof onRegisterPending === 'function')) { setEntryField(idx, { templateId: newTemplateId }); return; }
+        if (!(newTemplateId && !wasReady && pendN > 0 && typeof onRegisterPending === 'function')) { writeEntries(nextEntries); return; }
         try { await writeMaster(selectedModel, { templates: nextEntries }); }
         catch (e) { alert('品目マスタの保存に失敗しました: ' + ((e && e.message) || e)); return; }
         const nextMasters = { ...masters, [selectedModel]: { ...(masters[selectedModel] || { model: selectedModel, templates: [] }), templates: nextEntries } };
@@ -150,6 +154,7 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
     //   操業シミュからも同じ物を呼ぶので、ここへ書き写さない(2画面で食い違わない為)。
     //   テンプレ未選択の行(まだ何も割り当てていない下書き)だけは、ここで並びから外す。
     const removeEntry = (idx) => {
+        setOpenIdx(null); // 並びが詰まるので閉じる
         const entry = entries[idx] || {};
         if (!entry.templateId) {
             if (!confirm('まだテンプレートを選んでいない行です。並びから外しますか？')) return;
@@ -256,7 +261,7 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
                     <select value={selectedModel} onChange={e => setSelectedModel(e.target.value)} className="w-full border rounded p-2 text-sm bg-slate-50">
                         <option value="">-- 品目コードを選択 --</option>
                         {modelList.map(m => (
-                            <option key={m} value={m}>{m}{nameOf(m) ? ` ${nameOf(m)}` : ''}（テンプレ {Array.isArray(masters[m]?.templates) ? masters[m].templates.length : 0}件）</option>
+                            <option key={m} value={m}>{m}{nameOf(m) ? ` ${nameOf(m)}` : ''}（テンプレ {templateCountOf(masters[m])}件）</option>
                         ))}
                     </select>
                 </div>
@@ -275,6 +280,8 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
                 </button>
             </div>
 
+            {master && <ModelTemplateSummary model={selectedModel} itemName={nameOf(selectedModel)} entries={entries} templates={templates} modelTemplates={modelTemplates} openIdx={openIdx} onOpen={setOpenIdx} onRemove={removeEntry}
+                onAdd={(tid) => { setOpenIdx(entries.length); setEntryTemplateId(entries.length, tid); }} />}
             {/* 🗂 2026-09-17 品目マスタ 未登録リスト(清水さん「品目マスタに未登録リストみたいなのがあって、そこで登録したら、そのリストのやつが自動で登録する」) */}
             {pendingGroups.length > 0 && (
                 <div data-model-master-pending={pendingRows.length} className="mb-4 rounded-lg border-2 border-amber-300 bg-amber-50 p-3">
@@ -321,30 +328,15 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
                         </button>
                     </div>
 
-                    {/* テンプレート追加 */}
-                    <div className="bg-indigo-50/50 border border-indigo-200 rounded-lg p-3">
-                        <div className="flex items-center justify-between">
-                            <div className="text-sm font-bold text-indigo-900 flex items-center gap-1.5">
-                                <ClipboardList className="w-4 h-4"/> 使うテンプレート ({entries.length} 件)
-                                <span className="fi-tap-text font-normal text-indigo-600 ml-1">受入→中間→最終 のように複数並べられます</span>
-                            </div>
-                            <button type="button" onClick={addEntry} className="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded font-bold flex items-center gap-1">
-                                <Plus className="w-3 h-3"/> テンプレート追加
-                            </button>
-                        </div>
-                        {entries.length === 0 && (
-                            <div className="text-xs text-slate-400 text-center py-3">「+ テンプレート追加」でこの品目コードが使うテンプレートを追加してください</div>
-                        )}
-                    </div>
-
                     {/* 各テンプレートエントリのカード */}
                     {entries.map((entry, entryIdx) => {
+                        if (entryIdx !== openIdx) return null; // 一覧の「設定を開く」で選んだ1本だけ描く
                         const tpl = templates.find(t => t.id === entry.templateId);
                         const dedicated = findModelTemplate(modelTemplates, selectedModel, entry.templateId);
                         const stepsForList = (dedicated && Array.isArray(dedicated.steps) && dedicated.steps.length > 0) ? dedicated.steps : (tpl?.steps || []);
                         const otherUsed = entries.map((e, i) => i !== entryIdx ? e.templateId : null).filter(Boolean);
                         return (
-                            <div key={entryIdx} className="border-2 border-indigo-200 rounded-lg overflow-hidden">
+                            <div key={entryIdx} data-mm-entry={entryIdx} className="border-2 border-indigo-200 rounded-lg overflow-hidden">
                                 {/* エントリヘッダー */}
                                 <div className="bg-indigo-100 px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
                                     <div className="flex items-center gap-2 text-sm font-bold text-indigo-900 min-w-0">
