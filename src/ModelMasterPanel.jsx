@@ -12,6 +12,7 @@ import { resolveItemName } from './domain/itemMaster.js';
 import { ModelTemplateSummary } from './ModelTemplateSummary.jsx';
 import { registerNewModel } from './domain/modelMasterCopy.js';
 import { NewModelForm } from './NewModelForm.jsx';
+import { ModelMasterExcelBar } from './ModelMasterExcelBar.jsx';
 import { templateCountOf } from './domain/modelMasterSummary.js';
 
 const localYMD = (d) => { const x = (d instanceof Date) ? d : new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; };
@@ -272,6 +273,7 @@ const ModelMasterPanel = ({ templates, lots, modelMasters, qualityStandards, mod
 
             {master && <ModelTemplateSummary model={selectedModel} itemName={nameOf(selectedModel)} entries={entries} templates={templates} modelTemplates={modelTemplates} openIdx={openIdx} onOpen={setOpenIdx} onRemove={removeEntry}
                 onAdd={(tid) => { setOpenIdx(entries.length); setEntryTemplateId(entries.length, tid); }} />}
+            <ModelMasterExcelBar masters={masters} templates={templates} modelTemplates={modelTemplates} saveSettings={saveSettings} deleteSettingsFields={deleteSettingsFields} />
             {/* 🗂 2026-09-17 品目マスタ 未登録リスト(清水さん「品目マスタに未登録リストみたいなのがあって、そこで登録したら、そのリストのやつが自動で登録する」) */}
             {pendingGroups.length > 0 && (
                 <div data-model-master-pending={pendingRows.length} className="mb-4 rounded-lg border-2 border-amber-300 bg-amber-50 p-3">
