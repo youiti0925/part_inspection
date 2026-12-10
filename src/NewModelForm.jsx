@@ -22,20 +22,20 @@ const NewModelForm = ({ masters, knownModels, modelTemplates = [], nameOf = () =
     };
     return (
         <div className="flex flex-wrap items-end gap-1.5" data-mm-new-model="1">
-            <label>
+            <label className="flex-1 min-w-[9rem] sm:flex-none">
                 <span className="block fi-tap-text font-bold text-slate-600 mb-0.5">新しい品目コード</span>
                 <input value={name} onChange={e => setName(e.target.value)} list="mm-known-models"
                     onKeyDown={e => { if (e.key === 'Enter') create(); }}
-                    placeholder="品目コード" className="w-40 min-h-11 border rounded-lg px-2 text-sm"/>
+                    placeholder="品目コード" className="w-full sm:w-40 min-h-11 border rounded-lg px-2 text-sm"/>
             </label>
             <datalist id="mm-known-models">
                 {knownModels.filter(m => !masters[m]).map(m => <option key={m} value={m}>{nameOf(m)}</option>)}
             </datalist>
             {sources.length > 0 && (
-                <label>
+                <label className="flex-1 min-w-[9rem] sm:flex-none">
                     <span className="block fi-tap-text font-bold text-slate-600 mb-0.5">他の品目コードからコピー（なくてもOK）</span>
                     <select value={src} onChange={e => setCopyFrom(e.target.value)} data-mm-copy-from="1"
-                        className="w-44 min-h-11 border rounded-lg px-2 text-sm bg-white">
+                        className="w-full sm:w-44 min-h-11 border rounded-lg px-2 text-sm bg-white">
                         <option value="">コピーしない（空で始める）</option>
                         {sources.map(m => <option key={m} value={m}>{m}{nameOf(m) ? ` ${nameOf(m)}` : ''}</option>)}
                     </select>
