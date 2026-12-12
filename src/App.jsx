@@ -138,7 +138,7 @@ import { quotaRetryState, quotaClockHHMM, isQuotaBandFolded, foldQuotaBand, unfo
 //   決まりは純関数(domain/lotsDeltaSync.js)、順番は係(domain/lotsDeltaController.js)。試験: src/domain/__tests__/lotsDeltaSync.test.mjs
 import {
   LOTS_TOMB_COL, DELTA_WAKE_GAP_MS, DELTA_LIMIT, TOMB_LIMIT, tombDocOf, tsMs, isServerStamp,
-} from './domain/lotsDeltaSync.js';
+} from './domain/lotsDeltaSync.js'; import { dropFromArchiveRef, restoreToArchiveRef } from './domain/archivePrune.js';
 import { createLotsDeltaSync } from './domain/lotsDeltaController.js';
 /** 📉 端末の控え(persistentLocalCache)を作れたか。作れない端末は毎回ぜんぶ読む(今までどおり)。 */
 const LOTS_CACHE = { persistent: false };
@@ -34195,6 +34195,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        throw new Error(msg);
      }
      const rec = { kind: 'delete', col, id };
+     const syncArchive = () => { recomputeRawLots(); setArchiveLots(archiveLotsRef.current); }; const archGone = col === 'lots' ? dropFromArchiveRef(archiveLotsRef, id, syncArchive) : null;   // 🪦 過去の取り寄せ(手元の写し)からも外す・失敗したら戻す
      bumpInflight(+1);
      try {
        setSyncStatus('syncing');
@@ -34213,7 +34214,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        setSyncStatus('idle');
        forgetFailed(rec);
      } catch (e) {
-       console.error(e);
+       console.error(e); restoreToArchiveRef(archiveLotsRef, archGone, syncArchive);
        setSyncStatus('error');
        setErrorMsg(e.message || '削除に失敗しました');
        rememberFailed(rec);
