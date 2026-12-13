@@ -595,7 +595,7 @@ test('DS22 ①②は差分読みの時だけ端末の控えに張る(問い合�
   assert.ok(app.includes("}, [user, db, lotSubPlan.live, lotsSrc, countReads, noteReadError, readRetryToken]);"), '①が張る所の変化で張り直さない');
   assert.ok(app.includes("}, [lotSubPlan.open, lotsSrc, user, db, countReads, noteReadError, readRetryToken]);"), '②が張る所の変化で張り直さない');
   assert.ok(app.includes("if (!lotsSrc || lotsSrc === 'stopped') return;"), '①が張る所を決める前に張っている');
-  assert.ok(app.includes('LOTS_CACHE.persistent = true;'), '端末の控えを作れた印が無い');
+  assert.ok(app.includes('wantDurable = true;') && app.includes('confirmDurableCache(wantDurable, FIREBASE_CONFIG.projectId, LOTS_CACHE)'), '端末の控えを作れた印が無い(12-13: ディスクに書けると確かめた後に LOTS_CACHE.persistent を立てる)');
   assert.ok(app.includes("const enabled = !!(LOTS_CACHE.persistent && backendOf('lots') === 'firebase' && backendOf(LOTS_TOMB_COL) === 'firebase');"));
   assert.ok(/const FS_API = \{[^}]*getDocsFromCache[^}]*getDocFromServer[^}]*getCountFromServer/.test(app), 'FS_API に控えだけ読む・1件読み直す・件数だけ が無い');
   assert.ok(app.includes("const cacheOnly = !!(hasOpts && rest[0] && rest[0].source === 'cache');"), '控えだけの購読を課金の見込みに載せている');
