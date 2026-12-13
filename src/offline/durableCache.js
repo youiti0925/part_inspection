@@ -97,3 +97,12 @@ export const isDurableNow = async (projectId = _projectId, { idb = getIdb() } = 
   if (onDisk === false) { setFlag(false); return false; }
   return true;
 };
+
+/**
+ * 社内版(PocketBase)用: 未送信の保存は端末の送信待ちの箱(IndexedDB の inspection-outbox)に入る。Firestore の DB は無いので
+ * 「Firestore の DB がディスクに在るか」は見ない。端末のディスクに書けるか(使い捨ての IndexedDB)だけを見る。
+ */
+export const isOutboxDurableNow = async ({ idb = getIdb() } = {}) => {
+  const p = await probeIdb({ idb });
+  return !!p.ok;
+};

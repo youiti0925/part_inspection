@@ -11,9 +11,14 @@
 //   ・切れている+メモリだけ: 閉じない・何も送らない(二重にならない)・入力を残す
 import { registerOutcome, rejectedQueuedMessage, LEDGER_KEY, parseLedger, ledgerAdd, ledgerRemove, judgePendingRegister } from '../domain/lotRegisterGate.js';
 import { isAppOffline } from './offlineBadge.js';
-import { isDurableNow } from './durableCache.js';
+import { isDurableNow, isOutboxDurableNow } from './durableCache.js';
+import { countOutboxPending } from './outboxPending.js';
 import { countFirestorePending } from './firestorePending.js';
 import { showLotNotice } from './lotNotice.js';
+
+// 🏭 社内版(PocketBase)は Firestore の待ち行列を持たない: 送信待ちの箱(IndexedDB)が端末の控え。ディスクの確認も未送信の数もそちらで見る(旗が無いビルドでは畳まれる)。
+const ONPREM = typeof __ONPREM__ !== 'undefined' && __ONPREM__ === true;
+const outboxCount = async () => { const r = await countOutboxPending(); return r ? r.count : 1; };   // 数えられない時は「まだ送っている」側(決めない)
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const store = () => { try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; } };
@@ -43,7 +48,7 @@ const notifyOutcome = (out, notify) => {
 
 export const registerNewLot = async ({
   id, orderNo, item = '', save, seen, projectId, setBusy = () => {}, after = async () => {},
-  isOffline = isAppOffline, durable = isDurableNow, notify = showLotNotice, waitMs = 3000, offlineRaceMs = 1500, pollMs = 500,
+  isOffline = isAppOffline, durable = ONPREM ? isOutboxDurableNow : isDurableNow, notify = showLotNotice, waitMs = 3000, offlineRaceMs = 1500, pollMs = 500,
 }) => {
   if (busy) return { close: false, tone: 'error', message: '', ignored: true };   // 二度押し
   busy = true; setBusy(true);
@@ -120,7 +125,7 @@ export const reportQueuedRegisterRejected = (id, reason = '', notify = showLotNo
  * @returns 止める関数
  */
 export const startPendingRegisterWatch = ({
-  projectId, existsOnServer, isOffline = isAppOffline, pendingCount = () => countFirestorePending(projectId),
+  projectId, existsOnServer, isOffline = isAppOffline, pendingCount = ONPREM ? outboxCount : () => countFirestorePending(projectId),
   notify = showLotNotice, everyMs = 15000,
 }) => {
   let dead = false; let running = false; let timer = null;
