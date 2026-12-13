@@ -9,7 +9,7 @@ import { ErrorBoundary, watchGlobalErrors } from './ErrorBoundary.jsx'
 import { installReloadGate } from './reloadGate.js'
 // 📴 2026-11-02 Wi-Fi/LAN が切れても使える: 「オフライン中・未送信 N 件」の札(React の外・どの画面でも出る)
 import { installOfflineBadge } from './offline/offlineBadge.js'
-import { countFirestorePending } from './offline/firestorePending.js'
+import { countFirestorePending } from './offline/firestorePending.js'; import { installDurableBadgeFix } from './offline/durableBadgeFix.js'
 
 // P140: 製品 src/main.jsx の SW 登録と「アプリとして入れる」合図の捕まえを写した
 // Service Worker を起動時に必ず登録する。
@@ -64,7 +64,7 @@ if (import.meta.env.VITE_ONPREM !== '1') window.addEventListener('load', () => {
         const st = window.__appSaveStatus || {}
         return { count: null, has: !!(st.unknown || st.unsent > 0 || st.fsPending || st.lotsPending) }
       },
-    })
+    }); installDurableBadgeFix() // 📴 ディスクに残せない端末(メモリの控えだけ)では「端末に残ります」と言わない
   } catch (e) { console.warn('オフラインの札を出せませんでした', e) }
 })
 

@@ -7,6 +7,7 @@
 //   → 最終検査(golden)の src/App.firebase.jsx:1 と同じ書き方で、この2つだけを名指しで宣言する。
 // 📴 2026-11-02 通信が要る機能(AI)は切れている時に先に断る
 import { isAppOffline, offlineFeatureMessage, settleOrQueued } from './offline/offlineBadge.js';
+import { registerNewLot, reportQueuedRegisterRejected, startPendingRegisterWatch } from './offline/lotRegisterFlow.js'; import { confirmDurableCache } from './offline/durableCache.js'; import { normalizeOrderNo, matchOrderNo } from './domain/lotRegisterGate.js'; // 📴 入荷登録: 受け取りを待つ・端末のディスクを確かめる(12-13)
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { 
@@ -71,7 +72,7 @@ import {
 import { ROW_DATA_WINS } from './data/provider.js';
 // P153: 名前空間と保管庫の行き先を routes.js の1か所から引く(製品 App.jsx:49・52 と同じ)。
 //   PocketBase は読み込んでも切り替わらない。切り替わるのは保存された行き先が enabled:true の時だけ。
-import { NS as DATA_NS, DEFAULT_PROVIDERS } from './data/routes.js';
+import { NS as DATA_NS, DEFAULT_PROVIDERS, dataPath as dataPathOf } from './data/routes.js';
 // 🏯 2026-11-01 最上位の司令塔 段2: 新しいグループの口(入口が onprem-config.json に group を足した口)では、名前空間と共有の棚(capacity)をグループ自身の物にする。
 //   group が無い口(今の4つ)は今の名前のまま。形の悪い group は画面を止める(今の棚へ落とさない)。⚠今の本番ビルドでは社内版の判定が false で畳まれ、出力に入らない。
 import { resolveAppNs, withGroupCapacity } from './onprem/groupNs.js';
@@ -27196,8 +27197,7 @@ const InspectionListView = ({ lots, workers, templates, settings, onEditLot, onD
     }
     // 3つの個別検索 (AND結合): 指図 / 品目コード / テンプレ
     if (searchOrderNo) {
-      const q = searchOrderNo.toLowerCase();
-      result = result.filter(l => l.orderNo && l.orderNo.toLowerCase().includes(q));
+      result = result.filter(l => matchOrderNo(l.orderNo, searchOrderNo));
     }
     if (searchModel) {
       const q = searchModel.toLowerCase();
@@ -27219,7 +27219,7 @@ const InspectionListView = ({ lots, workers, templates, settings, onEditLot, onD
         const tplName = (templates?.find(t => t.id === l.templateId)?.name || '').toLowerCase();
         const tplLabel = l.templateId === 'demo' ? '詳細デモ手順' : tplName;
         return (
-          (l.orderNo && l.orderNo.toLowerCase().includes(q)) ||
+          matchOrderNo(l.orderNo, searchQuery) ||
           (l.model && l.model.toLowerCase().includes(q)) ||
           (l.modelText && l.modelText.toLowerCase().includes(q)) ||
           (tplLabel && tplLabel.toLowerCase().includes(q))
@@ -31791,7 +31791,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
     return completedLots.filter(lot => {
       const ts = compMs(lot);
       if (ts < start || ts > end) return false;
-      if (searchQuery && !((lot.orderNo && lot.orderNo.toLowerCase().includes(lowerQuery)) || (lot.model && lot.model.toLowerCase().includes(lowerQuery)))) return false;
+      if (searchQuery && !(matchOrderNo(lot.orderNo, searchQuery) || (lot.model && lot.model.toLowerCase().includes(lowerQuery)))) return false;
       if (filterWorker && lot.workerId !== filterWorker) return false;
       if (filterDefect !== 'all') {
         const hasDefect = (lot.interruptions || []).some(i => i.type === 'defect');
@@ -32868,6 +32868,13 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
    // 🆕 P164 組立からの「検査リストに無い品」の連絡を登録画面へ前入力する(製品 lotPrefill と同じ)。窓を閉じたら捨てる。
    const [lotPrefill, setLotPrefill] = useState(null);
    useEffect(() => { if (!showLotModal) setLotPrefill(null); }, [showLotModal]);
+   const [lotSaving, setLotSaving] = useState(false); // 入荷登録の保存中(二度押しで同じロットが2つできるのを止める)
+   // 📴 再起動をはさんだ「端末に保存して閉じた登録」が、つながった後にサーバーへ受け付けられたか(受け付けられなければ消えない知らせ)
+   useEffect(() => (db ? startPendingRegisterWatch({ projectId: FIREBASE_CONFIG.projectId, existsOnServer: async (id) => {
+     let be = ''; try { be = DATA(db).routeOf(APP_DATA_ID, 'lots').backend; } catch { be = ''; }
+     if (be !== 'firebase') return null; // 保管庫が Firebase 以外=端末の待ち行列の話ではない(決めない)
+     return (await getDocFromServer(doc(db, ...dataPathOf(APP_DATA_ID, 'lots', id)))).exists();
+   } }) : undefined), [db]);
    const [showAnomalyPanel, setShowAnomalyPanel] = useState(false);
    // 「❓使い方」マニュアル
    const [showHelp, setShowHelp] = useState(false);
@@ -33101,12 +33108,12 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
      const auth = getAuth(app);
      // オフライン永続化を有効化 (倉庫など電波弱でも作業継続可能、復旧時に自動同期)
      // 複数タブ対応: 同じデバイスで複数タブを開いてもキャッシュ共有される
-     let firestore;
+     let firestore; let wantDurable = false;
      try {
        firestore = initializeFirestore(app, {
          localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
        });
-       LOTS_CACHE.persistent = true;   // 📉 端末の控えが残る時だけ「前回の続きだけ読む」を使う
+       wantDurable = true;   // 📉 本物のディスクに書けると確かめた後で LOTS_CACHE.persistent を立てる(下の confirmDurableCache・12-13)
      } catch (e) {
        // 既に initialize 済み or IndexedDB 不可 (シークレットモード等) の場合は通常 fallback
        console.warn('Firestore persistence unavailable, falling back', e?.message);
@@ -33187,7 +33194,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
      }
 
      if (IS_ONPREM_BUILD) setUploadDb(firestore);   // 🧪 R2: いつものビルドでは置き場は必ず Firebase なので要らない(出力を基点と同じに)
-     setDb(firestore);
+     confirmDurableCache(wantDurable, FIREBASE_CONFIG.projectId, LOTS_CACHE).then(() => setDb(firestore));
  
      const initAuth = async () => {
        try {
@@ -34006,7 +34013,8 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
          console.error(e);
          if (quiet) throw e; // 表示は動かさない。ただし握り潰さない
          setSyncStatus('error');
-         setErrorMsg(e.message || "Unknown error during save");
+         // 📴 端末の待ち行列に入れて閉じた新規登録が断られた: 指図名つきの消えない知らせ(afterFail 系の文言は出さない)
+         if (!(col === 'lots' && reportQueuedRegisterRejected(id, e.message))) setErrorMsg(e.message || "Unknown error during save");
          rememberFailed(rec);
          // 🚨🚨🚨 **握り潰さない。** 前はここで飲み込んで正常に返っていた。
          //   だから `await saveData(...)` が「保存できた」と嘘をつき、
@@ -34920,9 +34928,10 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
      } else {
         // Single document for the batch, with quantity field
         const id = generateId();
+        const orderNoN = normalizeOrderNo(orderNo); // 全角・余分な空白を揃えて保存(検索は両側を揃えて比べる)
         const lot = {
-            id, batchId, model, modelText: modelTextResolved, orderNo,
-            serialNo: `${orderNo}`,
+            id, batchId, model, modelText: modelTextResolved, orderNo: orderNoN,
+            serialNo: `${orderNoN}`,
             quantity: qty,
             unitSerialNumbers: serials,
             templateId, priority: priority || 'normal',
@@ -34945,7 +34954,8 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
             interruptions: [],
             appliedStandard, // 適用された品質規格のスナップショット (null 可)
         };
-        await settleOrQueued(saveData('lots', id, lot));
+        // 📴 入荷登録: つながっている=サーバーの受け取りを本当に待ち、一覧に出てから閉じる / 切れている=端末のディスクに待ち行列がある時だけ閉じる(offline/lotRegisterFlow.js)
+        const reg = await registerNewLot({ id, orderNo: orderNoN, item: model, projectId: FIREBASE_CONFIG.projectId, setBusy: setLotSaving, save: () => saveData('lots', id, lot), seen: () => (rawLotsRef.current || []).some(l => l && l.id === id), after: async () => {
         await settleOrQueued(saveData('logs', generateId(), { timestamp, type: 'CREATE', batchId, count: qty, model, ...(appliedStandard?.standardNo ? { standardNo: appliedStandard.standardNo } : {}) }));
         // 🆕 P164 連絡から登録した時の後始末(製品と同じ)。⚠lotId と status:'done' は必ず両方書く。
         if (lotPrefill && lotPrefill.reqId) {
@@ -34958,6 +34968,8 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
             })));
           }
         }
+        } });
+        if (!reg.close) return; // 閉じない(入力はそのまま残る)
      }
      setShowLotModal(false);
    };
@@ -37788,7 +37800,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
  
                <div className="flex justify-end gap-3 mt-8">
                  <button type="button" onClick={() => setShowLotModal(false)} className="px-4 py-2 text-slate-500 hover:bg-slate-100 rounded font-bold">キャンセル</button>
-                 <button type="submit" className="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow-lg shadow-blue-500/30 hover:bg-blue-700">{editingLot ? '更新' : '登録実行'}</button>
+                 <button type="submit" disabled={lotSaving} className="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow-lg shadow-blue-500/30 hover:bg-blue-700 disabled:opacity-50">{lotSaving ? '保存中…' : editingLot ? '更新' : '登録実行'}</button>
                </div>
              </form>
            </div>
