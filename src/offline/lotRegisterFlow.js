@@ -13,11 +13,12 @@ import { registerOutcome, rejectedQueuedMessage, LEDGER_KEY, parseLedger, ledger
 import { isAppOffline } from './offlineBadge.js';
 import { isDurableNow, isOutboxDurableNow } from './durableCache.js';
 import { countOutboxPending } from './outboxPending.js';
+import { IS_ONPREM_BUILD } from '../onprem.js';
 import { countFirestorePending } from './firestorePending.js';
 import { showLotNotice } from './lotNotice.js';
 
 // 🏭 社内版(PocketBase)は Firestore の待ち行列を持たない: 送信待ちの箱(IndexedDB)が端末の控え。ディスクの確認も未送信の数もそちらで見る(旗が無いビルドでは畳まれる)。
-const ONPREM = typeof __ONPREM__ !== 'undefined' && __ONPREM__ === true;
+const ONPREM = IS_ONPREM_BUILD;
 const outboxCount = async () => { const r = await countOutboxPending(); return r ? r.count : 1; };   // 数えられない時は「まだ送っている」側(決めない)
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
