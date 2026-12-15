@@ -35,6 +35,11 @@ export const TEMPLATE_SKIP_DEFAULT = Object.freeze({
   allow: Object.freeze({}),   // { [key]: true }
   never: Object.freeze({}),   // { [key]: true }  絶対に減らさない
   byKey: Object.freeze({}),   // { [key]: { qualifyLots, lotSkipEvery } } 組ごとの上書き
+  // ── 品目コード単位(2026-12-15・テンプレをまたいで数える)。上の allow/never/byKey は「テンプレの上書き」として読み続ける ──
+  allowItem: Object.freeze({}),  // { [品目コード]: true }
+  neverItem: Object.freeze({}),  // { [品目コード]: true }  絶対に全数
+  byItem: Object.freeze({}),     // { [品目コード]: { qualifyLots, lotSkipEvery } }
+  seedByItem: Object.freeze({}), // { [品目コード]: { policy, carryStreak, importedAt, sourceRef } } 社内システムから入れた初期状態
   history: Object.freeze([]), // [{ t, by, action, target, detail }] 新しい順
 });
 
@@ -52,6 +57,10 @@ export const normalizeTemplateSkipCfg = (raw) => {
     allow: isObj(r.allow) ? { ...r.allow } : {},
     never: isObj(r.never) ? { ...r.never } : {},
     byKey: isObj(r.byKey) ? { ...r.byKey } : {},
+    allowItem: isObj(r.allowItem) ? { ...r.allowItem } : {},
+    neverItem: isObj(r.neverItem) ? { ...r.neverItem } : {},
+    byItem: isObj(r.byItem) ? { ...r.byItem } : {},
+    seedByItem: isObj(r.seedByItem) ? { ...r.seedByItem } : {},
     history: Array.isArray(r.history) ? [...r.history] : [],
   };
 };
@@ -65,12 +74,31 @@ export const conditionsFor = (cfg, key) => {
   return { qualifyLots: q >= 1 ? q : c.default.qualifyLots, lotSkipEvery: e >= 2 ? e : c.default.lotSkipEvery };
 };
 
-/** ロットに欠点(NG)が1件でも在るか。⚠ 判定はタスクの status だけ(不具合登録の別集計は読まない=同じ物差し)。 */
+/** 品目コード単位の条件(品目ごとの上書き → 全体既定)。 */
+export const conditionsForItem = (cfg, item) => {
+  const c = normalizeTemplateSkipCfg(cfg);
+  const o = isObj(c.byItem[item]) ? c.byItem[item] : {};
+  const q = Math.trunc(num(o.qualifyLots, c.default.qualifyLots));
+  const e = Math.trunc(num(o.lotSkipEvery, c.default.lotSkipEvery));
+  return { qualifyLots: q >= 1 ? q : c.default.qualifyLots, lotSkipEvery: e >= 2 ? e : c.default.lotSkipEvery };
+};
+
+/** 品目コードの整え方。⚠ trim だけ(完全一致・枝番まで)。記号を消す normCode は使わない(RWE-160L,J と RWE-160L を混ぜない)。 */
+export const itemCodeOf = (v) => str(v);
+
+/**
+ * ロットに欠点が1件でも在るか(2026-12-15 広げた)。次のどれか1つでも在れば「欠点あり」:
+ *   ・lot.ngCount > 0 ／ タスクの status が ng・reworking・rework-done ／ タスクの reworks が1件以上 ／ タスクの ngCount > 0
+ *   ・lot.interruptions に type==='defect'(不具合登録)が在る(清水さん Q2 おすすめ=数える・全数が増える側=安全)
+ * ⚠ 手直しした欠点を「欠点なし」と数えない(NG → reworking → rework-done と変わっても欠点は欠点)。
+ */
+const NG_STATUSES = new Set(['ng', 'reworking', 'rework-done']);
 export const lotHadNg = (lot) => {
   if (!isObj(lot)) return false;
   if (num(lot.ngCount, 0) > 0) return true;
+  if (Array.isArray(lot.interruptions) && lot.interruptions.some((x) => isObj(x) && x.type === 'defect')) return true;
   const tasks = isObj(lot.tasks) ? Object.values(lot.tasks) : [];
-  return tasks.some((t) => isObj(t) && (t.status === 'ng' || num(t.ngCount, 0) > 0));
+  return tasks.some((t) => isObj(t) && (NG_STATUSES.has(t.status) || num(t.ngCount, 0) > 0 || (Array.isArray(t.reworks) && t.reworks.length > 0)));
 };
 
 /** このロットは「抜取判定でスキップした」ロットか。 */
@@ -86,9 +114,7 @@ const isCompleted = (l) => isObj(l) && (l.status === 'completed' || l.location =
  *   lastNgAt    … 直近の欠点があったロットの完了時刻(無ければ null)
  *   inspected   … 検査した完了ロットの数(全期間)
  */
-export const streakOf = (lots, key, { excludeLotId = null } = {}) => {
-  const rows = (Array.isArray(lots) ? lots : [])
-    .filter((l) => isObj(l) && l.id !== excludeLotId && templateSkipKey(l.model, l.templateId) === key);
+const streakOfRows = (key, rows) => {
   const done = rows.filter(isCompleted).sort((a, b) => completedMs(b) - completedMs(a));
   let streak = 0, lastNgAt = null, inspected = 0, broken = false;
   for (const l of done) {
@@ -104,21 +130,72 @@ export const streakOf = (lots, key, { excludeLotId = null } = {}) => {
   return { key, streak, sinceFull, lastNgAt, inspected, completed: done.length, total: rows.length };
 };
 
+const excludeSet = (excludeLotId, excludeLotIds) => {
+  const s = new Set(Array.isArray(excludeLotIds) ? excludeLotIds : []);
+  if (excludeLotId != null) s.add(excludeLotId);
+  return s;
+};
+
+export const streakOf = (lots, key, { excludeLotId = null, excludeLotIds = null } = {}) => {
+  const ex = excludeSet(excludeLotId, excludeLotIds);
+  const rows = (Array.isArray(lots) ? lots : [])
+    .filter((l) => isObj(l) && !ex.has(l.id) && templateSkipKey(l.model, l.templateId) === key);
+  return streakOfRows(key, rows);
+};
+
+/**
+ * 品目コード単位の実績(2026-12-15)。同じ品目コードの **全テンプレ** の完了ロットを1つの列として数える
+ * (どのテンプレで欠点が出ても連続は切れる)。品目コードの比べ方は trim だけの完全一致(枝番まで)。
+ * carryStreak(社内システムからの繰り越し)は、アプリの記録に欠点ありの完了ロットがまだ1件も無い間だけ足す。
+ */
+export const streakOfItem = (lots, item, { excludeLotId = null, excludeLotIds = null, carryStreak = null } = {}) => {
+  const code = itemCodeOf(item);
+  const ex = excludeSet(excludeLotId, excludeLotIds);
+  const rows = (Array.isArray(lots) ? lots : [])
+    .filter((l) => isObj(l) && !ex.has(l.id) && code !== '' && itemCodeOf(l.model) === code);
+  const st = streakOfRows(`item:${code}`, rows);
+  const carry = Math.trunc(num(carryStreak, 0));
+  const carried = carry > 0 && st.lastNgAt == null && !rows.some((l) => isCompleted(l) && !isTemplateSkippedLot(l) && lotHadNg(l));
+  return { ...st, appStreak: st.streak, carried: carried ? carry : 0, streak: st.streak + (carried ? carry : 0) };
+};
+
+/**
+ * どの規則で決めるか(2026-12-15)。上から見て最初に当たった物。
+ *   1 enabled でない→全数(off) 2 品目が空→全数(no-item) 3 never(テンプレ鍵 or 品目)→全数(never・どちらの段でも勝つ)
+ *   4 テンプレの上書き allow[品目::テンプレ] → 単位=テンプレ(今と同じ) 5 allowItem[品目] → 単位=品目 6 無し→全数(not-allowed)
+ * @returns {{ unit:'template'|'item'|null, reason:string, key:string, item:string, cond:{qualifyLots,lotSkipEvery} }}
+ */
+export const resolveSkipRule = (cfg, item, templateId) => {
+  const c = normalizeTemplateSkipCfg(cfg);
+  const code = itemCodeOf(item);
+  const key = templateSkipKey(code, templateId);
+  const out = (unit, reason, cond) => ({ unit, reason, key, item: code, cond });
+  if (!c.enabled) return out(null, 'off', conditionsFor(c, key));
+  if (code === '') return out(null, 'no-item', conditionsFor(c, key));
+  if (c.never[key] === true || c.neverItem[code] === true) return out(null, 'never', conditionsFor(c, key));
+  if (c.allow[key] === true) return out('template', 'allowed', conditionsFor(c, key));
+  if (c.allowItem[code] === true) return out('item', 'allowed', conditionsForItem(c, code));
+  return out(null, 'not-allowed', conditionsFor(c, key));
+};
+
 /**
  * 新しいロット(model, templateId)を いま作るなら スキップしてよいか。
  * @returns {{ skip:boolean, reason:string, key, streak, need, every, sinceFull, allowed, never, enabled }}
- *   reason: 'off' | 'never' | 'not-allowed' | 'not-enough' | 'every-nth' | 'skip'
+ *   reason: 'off' | 'no-item' | 'never' | 'not-allowed' | 'not-enough' | 'every-nth' | 'skip'
  */
-export const judgeTemplateSkip = ({ model, templateId, lots = [], cfg = null, excludeLotId = null } = {}) => {
+export const judgeTemplateSkip = ({ model, templateId, lots = [], cfg = null, excludeLotId = null, excludeLotIds = null } = {}) => {
   const c = normalizeTemplateSkipCfg(cfg);
-  const key = templateSkipKey(model, templateId);
-  const cond = conditionsFor(c, key);
-  const st = streakOf(lots, key, { excludeLotId });
-  const base = { key, streak: st.streak, need: cond.qualifyLots, every: cond.lotSkipEvery, sinceFull: st.sinceFull, lastNgAt: st.lastNgAt,
-    allowed: c.allow[key] === true, never: c.never[key] === true, enabled: c.enabled };
-  if (!c.enabled) return { ...base, skip: false, reason: 'off' };
-  if (c.never[key] === true) return { ...base, skip: false, reason: 'never' };
-  if (c.allow[key] !== true) return { ...base, skip: false, reason: 'not-allowed' };
+  const rule = resolveSkipRule(c, model, templateId);
+  const { key, item } = rule;
+  const unit = rule.unit || 'template';
+  const cond = rule.cond;
+  const seed = isObj(c.seedByItem[item]) ? c.seedByItem[item] : null;
+  const st = unit === 'item'
+    ? streakOfItem(lots, item, { excludeLotId, excludeLotIds, carryStreak: seed ? seed.carryStreak : null })
+    : streakOf(lots, key, { excludeLotId, excludeLotIds });
+  const base = { key, item, unit, streak: st.streak, need: cond.qualifyLots, every: cond.lotSkipEvery, sinceFull: st.sinceFull, lastNgAt: st.lastNgAt,
+    allowed: c.allow[key] === true || (item !== '' && c.allowItem[item] === true), never: c.never[key] === true || (item !== '' && c.neverItem[item] === true), enabled: c.enabled };
+  if (rule.reason !== 'allowed') return { ...base, skip: false, reason: rule.reason };
   if (st.streak < cond.qualifyLots) return { ...base, skip: false, reason: 'not-enough' };
   if (st.sinceFull >= cond.lotSkipEvery - 1) return { ...base, skip: false, reason: 'every-nth' };
   return { ...base, skip: true, reason: 'skip' };
@@ -126,6 +203,7 @@ export const judgeTemplateSkip = ({ model, templateId, lots = [], cfg = null, ex
 
 export const JUDGE_REASON_TEXT = Object.freeze({
   off: '機能が停止中（全数）',
+  'no-item': '品目コードが空（全数）',
   never: '絶対に減らさない（全数）',
   'not-allowed': '許可していない（全数）',
   'not-enough': '連続無欠点ロット数がまだ足りない（全数）',

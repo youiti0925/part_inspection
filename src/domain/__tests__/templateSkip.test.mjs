@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   templateSkipKey, normalizeTemplateSkipCfg, conditionsFor, lotHadNg, isTemplateSkippedLot, streakOf,
-  judgeTemplateSkip, buildTemplateSkippedTasks, templateSkipRows, templateSkipSummary, TEMPLATE_SKIP_DEFAULT,
+  judgeTemplateSkip, resolveSkipRule, streakOfItem, buildTemplateSkippedTasks, templateSkipRows, templateSkipSummary, TEMPLATE_SKIP_DEFAULT,
 } from '../templateSkip.js';
 
 const DAY = 86400000;
@@ -84,4 +84,79 @@ test('T6 一覧と合計: 数字は実測の分だけ。月の見込み = 1ロ�
   const sm = templateSkipSummary(rows);
   assert.equal(sm.combos, 2); assert.equal(sm.allowed, 1);
   assert.ok(sm.minPerMonthAllowed > 0 && sm.minPerMonthIfAll >= sm.minPerMonthAllowed);
+});
+
+// ───────── 2026-12-15 品目コード単位(テンプレをまたいで数える) ─────────
+const itemCfg = (extra = {}) => ({ enabled: true, allowItem: { 'SS-100': true }, default: { qualifyLots: 3, lotSkipEvery: 4 }, ...extra });
+const withTask = (l, t) => ({ ...l, tasks: { 's1-0': { duration: 600, ...t } } });
+
+test('T7 手直しした欠点(rework-done・reworking・reworks・不具合登録)も欠点と数える', () => {
+  assert.equal(lotHadNg(withTask(lot(1), { status: 'rework-done' })), true, 'rework-done を欠点なしと数えている');
+  assert.equal(lotHadNg(withTask(lot(1), { status: 'reworking' })), true);
+  assert.equal(lotHadNg(withTask(lot(1), { status: 'completed', reworks: [{ at: 1 }] })), true);
+  assert.equal(lotHadNg({ ...lot(1), interruptions: [{ type: 'defect' }] }), true, '不具合登録(Q2)を数えていない');
+  assert.equal(lotHadNg({ ...lot(1), interruptions: [{ type: 'break' }] }), false);
+  assert.equal(lotHadNg(withTask(lot(1), { status: 'completed', reworks: [] })), false);
+});
+
+test('T8 品目単位はテンプレをまたいで数え、別テンプレの欠点で切れる', () => {
+  const lots = [lot(1, { templateId: 'T1' }), lot(2, { templateId: 'T2' }), lot(3, { templateId: 'T3' })];
+  const j = judgeTemplateSkip({ model: 'SS-100', templateId: 'T9', lots, cfg: itemCfg() });
+  assert.equal(j.unit, 'item'); assert.equal(j.streak, 3); assert.equal(j.skip, true);
+  const cut = [lot(1, { templateId: 'T1' }), lot(2, { templateId: 'T2', ng: true }), lot(3, { templateId: 'T3' })];
+  const j2 = judgeTemplateSkip({ model: 'SS-100', templateId: 'T9', lots: cut, cfg: itemCfg() });
+  assert.equal(j2.streak, 1, '別テンプレの欠点で切れていない'); assert.equal(j2.reason, 'not-enough');
+});
+
+test('T9 never は品目でもテンプレでも勝つ(allow の後ろに回さない)', () => {
+  const lots = [lot(1), lot(2), lot(3), lot(4)];
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots, cfg: itemCfg({ neverItem: { 'SS-100': true } }) }).reason, 'never');
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots, cfg: itemCfg({ never: { 'SS-100::T1': true } }) }).reason, 'never');
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots, cfg: cfgOn({ neverItem: { 'SS-100': true } }) }).reason, 'never', 'テンプレの allow が品目の never に勝っている');
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots, cfg: itemCfg({ never: { 'SS-100::T1': true }, allow: { 'SS-100::T1': true } }) }).reason, 'never');
+});
+
+test('T10 テンプレの上書き(allow 品目::テンプレ)は品目より先・条件は byKey', () => {
+  const r = resolveSkipRule(itemCfg({ allow: { 'SS-100::T1': true }, byKey: { 'SS-100::T1': { qualifyLots: 2 } }, byItem: { 'SS-100': { qualifyLots: 9 } } }), 'SS-100', 'T1');
+  assert.equal(r.unit, 'template'); assert.equal(r.cond.qualifyLots, 2);
+  const r2 = resolveSkipRule(itemCfg({ byItem: { 'SS-100': { qualifyLots: 9 } } }), 'SS-100', 'T2');
+  assert.equal(r2.unit, 'item'); assert.equal(r2.cond.qualifyLots, 9, '品目の条件(byItem)が効かない');
+});
+
+test('T11 品目コードが空なら全数(no-item)', () => {
+  const j = judgeTemplateSkip({ model: '  ', templateId: 'T1', lots: [lot(1), lot(2), lot(3)], cfg: itemCfg({ allowItem: { '': true }, allow: { '::T1': true } }) });
+  assert.equal(j.reason, 'no-item'); assert.equal(j.skip, false);
+});
+
+test('T12 品目コードは枝番まで完全一致(RWE-160L と RWE-160L,J を混ぜない)', () => {
+  const lots = [lot(1, { model: 'RWE-160L,J' }), lot(2, { model: 'RWE-160L,J' }), lot(3, { model: 'RWE-160L,J' })];
+  assert.equal(streakOfItem(lots, 'RWE-160L').streak, 0, '枝番違いを同じ品目と数えている');
+  assert.equal(streakOfItem(lots, 'RWE-160L,J').streak, 3);
+  const j = judgeTemplateSkip({ model: 'RWE-160L', templateId: 'T1', lots, cfg: { enabled: true, allowItem: { 'RWE-160L': true }, default: { qualifyLots: 3, lotSkipEvery: 4 } } });
+  assert.equal(j.reason, 'not-enough');
+});
+
+test('T-M1 移行: 今の allow(SS-100::T1) の設定は新しい判定でも全く同じ reason を返す', () => {
+  const lots = [lot(1), lot(2), lot(3), lot(4)];
+  const key = 'SS-100::T1';
+  const cases = [
+    [{ enabled: false, allow: { [key]: true } }, lots, 'off'],
+    [cfgOn({ never: { [key]: true } }), lots, 'never'],
+    [cfgOn({ allow: {} }), lots, 'not-allowed'],
+    [cfgOn(), [lot(1), lot(2)], 'not-enough'],
+    [cfgOn(), lots, 'skip'],
+    [cfgOn(), [...lots, lot(5, { skip: true }), lot(6, { skip: true }), lot(7, { skip: true, done: false })], 'every-nth'],
+  ];
+  for (const [cfg, ls, want] of cases) {
+    const j = judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: ls, cfg });
+    assert.equal(j.reason, want); if (want !== 'off' && want !== 'not-allowed') assert.equal(j.unit === 'template' || want === 'never', true);
+  }
+});
+
+test('T15 初期状態の繰り越し: アプリに欠点ありの完了ロットが無い間だけ連続に足す・欠点が出たら捨てる', () => {
+  const cfg = itemCfg({ seedByItem: { 'SS-100': { policy: 'allow', carryStreak: 2 } } });
+  const j = judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: [lot(1)], cfg });
+  assert.equal(j.streak, 3); assert.equal(j.skip, true);
+  const j2 = judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: [lot(1, { ng: true }), lot(2)], cfg });
+  assert.equal(j2.streak, 1, '欠点が出たのに繰り越しが残っている');
 });
