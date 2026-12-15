@@ -3308,6 +3308,8 @@ function OperationsSimulationBody({ planShelf = null, publishOnly = false, isAdm
       ? { ...normalized.inputQuality.alwaysSkipped, rows: normalized.inputQuality.alwaysSkippedRows || [] } : null),
     [normalized],
   );
+  // 🧾 2026-12-15 抜取判定で丸ごとスキップした登録済みロット(残りは既に0分で数えている=負荷は変えない。何件・何分を0にしたかを見せるだけ)
+  const templateSkippedInfo = normalized && normalized.inputQuality ? normalized.inputQuality.templateSkipped || null : null;
   const assumedCount = assumedInfo && Array.isArray(assumedInfo.rows) ? assumedInfo.rows.length : 0;
   const conflictCount = duePartition.conflicts.length;
   /** 帯の3行目「この答えの土台」。0件の札は出さない（無い物を札にしない）。
@@ -3334,6 +3336,10 @@ function OperationsSimulationBody({ planShelf = null, publishOnly = false, isAdm
       out.push({ key: 'skip', label: '記録で飛ばす工程', n: Number(alwaysSkippedInfo.stepCount), tone: 'slate',
         title: skipHistoryText(alwaysSkippedInfo.rows || []) });
     }
+    if (templateSkippedInfo && Number(templateSkippedInfo.lotCount) > 0) {
+      out.push({ key: 'tskip', label: '抜取で流すロット', n: Number(templateSkippedInfo.lotCount), suffix: `件・目標時間で約${Math.round(Number(templateSkippedInfo.minutesByTarget) || 0)}分`, tone: 'slate',
+        title: `抜取判定で丸ごとスキップと決めた登録済みのロットです。残りの作業は0分で数えています。分は目標時間×台数の参考で、測った値ではありません。品目: ${Object.entries(templateSkippedInfo.byItem || {}).map(([k, v]) => `${k} ${v}件`).join('、')}` });
+    }
     if (missingEstimateCount > 0) {
       out.push({ key: 'missEst', label: '工数が分からない', n: missingEstimateCount, tone: 'slate',
         title: '標準の時間も過去の記録も無い工程の数です。' });
@@ -3351,7 +3357,7 @@ function OperationsSimulationBody({ planShelf = null, publishOnly = false, isAdm
         title: '入荷日も納期も無いので、仮の入荷日も置けないロットです。押すと一覧が出ます。' });
     }
     return out;
-  }, [assumeArrivalDays, assumedCount, noHandCount, alwaysSkippedInfo, missingEstimateCount, conflictCount, offCandidatesCount, noAnchorCount, snapCov]);
+  }, [assumeArrivalDays, assumedCount, noHandCount, alwaysSkippedInfo, templateSkippedInfo, missingEstimateCount, conflictCount, offCandidatesCount, noAnchorCount, snapCov]);
 
   /* 🧭 2026-09-23 今日決めること(3つ)＋遅れる・止まるロットの理由の表。
      🚨 数は todayDecisionsOf ただ1本。納期の更新が必要は 帯の札と同じ一覧(duePartition.conflicts)、

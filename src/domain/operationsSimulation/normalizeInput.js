@@ -472,6 +472,10 @@ export function normalizeInput({
   let alwaysSkippedStepCount = 0;
   let alwaysSkippedMinutesByTarget = 0;
   const alwaysSkippedLots = new Set();
+  // 🧾 抜取判定で丸ごとスキップしたロット(2026-12-15・数えるだけ。残り分は lotRemaining の isDoneTask が既に0分で数えている=ここでは変えない)
+  const templateSkippedLots = new Set();
+  const templateSkippedByItem = {};
+  let templateSkippedMinutesByTarget = 0;
   const cfg = isObj(settings) ? settings : {};
 
   // ── 🆕 「実際の生産に近い状態で」の合図(全部 既定 OFF) ──────────────────────
@@ -1187,6 +1191,14 @@ export function normalizeInput({
     // 🚫 記録でほぼ毎回飛ばす工程は仕事に積まない(既定)。⚠ index は元の並びのまま残す(他の工程の jobId を変えない)。
     //   実測(2026-09-18): 傾斜回転分割_RTT-215専用 の「制御装置用意」(飛ばし19・完了6)を積むと誰にも配れずロットが止まっていた。
     const entriesAll = stepEntriesOf(lot.steps);
+    if (isObj(lot.templateSkip) && lot.templateSkip.skip === true && !templateSkippedLots.has(lotId)) {
+      templateSkippedLots.add(lotId);
+      templateSkippedByItem[model] = (templateSkippedByItem[model] || 0) + 1;
+      entriesAll.forEach(({ step }) => {
+        const tsec = Number(step.targetTime);
+        if (tsec > 0) templateSkippedMinutesByTarget += (tsec * (isOncePerLotStep(step) ? 1 : quantity)) / 60;
+      });
+    }
     const entries = !applyAlwaysSkipped ? entriesAll : entriesAll.filter(({ step }) => {
       const k = processKeyOf(templateId, str(step.id));
       if (!skipOnlySet.has(k)) return true;
@@ -1524,6 +1536,17 @@ export function normalizeInput({
         stepCount: alwaysSkippedStepCount,
         lotCount: alwaysSkippedLots.size,
         minutesByTarget: Math.round(alwaysSkippedMinutesByTarget * 10) / 10,
+      },
+      /**
+       * 🧾 抜取判定(品目コード単位・テンプレの上書き)で丸ごとスキップした登録済みロット(2026-12-15)。
+       *   lotCount … 件数。byItem … 品目コードごとの件数。minutesByTarget … 目標時間×台数で数えた参考の分(測った値ではない・判定には使わない)
+       * 🚨 残り分(負荷)は変えない(isDoneTask が skipped を既に0分で数えている)。ここは「何件・何分を0にしたか」を見せる数えだけ。
+       * 🚨 未登録の将来ロットは数えない(割合を掛けて山を作る所は無い=数字を作らない)。
+       */
+      templateSkipped: {
+        lotCount: templateSkippedLots.size,
+        byItem: { ...templateSkippedByItem },
+        minutesByTarget: Math.round(templateSkippedMinutesByTarget * 10) / 10,
       },
       missingAvailabilityCount,
       legacyWorkerCountConflict,
