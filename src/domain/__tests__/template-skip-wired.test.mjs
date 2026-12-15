@@ -60,3 +60,10 @@ test('K7 欠点を記録する道(NG・やり直し・不具合登録)から、�
   assert.equal(calls.length, 3, `欠点を記録する道で戻す口を呼んでいる所が ${calls.length}か所(NG・やり直し・不具合登録の3か所のはず)`);
   assert.match(app, /lotsToRevertOnNg\(\{ lots, cfg: settings\?\.templateSkip, item: srcLot\.model, templateId: srcLot\.templateId/, '純関数で戻す物を決めていない');
 });
+
+test('K8 画面: 品目ごとの一覧(テンプレをまたぐ)と、品目単位の許可/絶対全数の書き口。テンプレの札は上書きだけ', () => {
+  assert.ok(panel.includes('data-template-skip-items="1"'), '品目ごとの一覧が無い');
+  assert.ok(panel.includes('itemSkipRows({ lots, cfg, nowMs'), '品目の数えを純関数から取っていない');
+  assert.match(panel, /allowItem, neverItem \}, hist\('品目の許可の変更'/, '品目単位の許可を書く口が無い');
+  assert.match(panel, /const policyOf = \(r\) => \(cfg\.never\[r\.key\] === true \? 'never' : cfg\.allow\[r\.key\] === true \? 'allow' : 'full'\)/, 'テンプレの札が上書きだけを見せていない');
+});

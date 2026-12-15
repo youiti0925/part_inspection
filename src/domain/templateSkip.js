@@ -287,16 +287,64 @@ export const templateSkipRows = ({ lots = [], cfg = null, nowMs = 0, months = 3 
     byKey.set(key, e);
   });
   return [...byKey.values()].map((e) => {
-    const st = streakOf(lots, e.key);
+    // 2026-12-15: 効く規則は「品目の許可」も含めて決める(画面は ON/OFF に関わらず実績を見せるので enabled は立てて読む)
+    const rule = resolveSkipRule({ ...c, enabled: true }, e.model, e.templateId);
+    const stT = streakOf(lots, e.key);
+    const st = rule.unit === 'item' ? streakOfItem(lots, e.model, { carryStreak: isObj(c.seedByItem[e.model]) ? c.seedByItem[e.model].carryStreak : null }) : stT;
     const avgMinPerLot = e.measuredLots > 0 ? e.sec / e.measuredLots / 60 : null;
     const lotsPerMonth = from ? e.recentLots / months : null;
-    const cond = conditionsFor(c, e.key);
+    const cond = rule.unit === 'item' ? rule.cond : conditionsFor(c, e.key);
     // 見込み(月): 4ロットに1回は全数なので、流れるロットの (every-1)/every がスキップ
     const shareSkipped = (cond.lotSkipEvery - 1) / cond.lotSkipEvery;
     const minPerMonth = (avgMinPerLot != null && lotsPerMonth != null) ? avgMinPerLot * lotsPerMonth * shareSkipped : null;
     const judge = judgeTemplateSkip({ model: e.model, templateId: e.templateId, lots, cfg: c });
-    return { ...e, streak: st.streak, inspected: st.inspected, lastNgAt: st.lastNgAt, sinceFull: st.sinceFull, avgMinPerLot, lotsPerMonth, minPerMonth, judge, allowed: c.allow[e.key] === true, never: c.never[e.key] === true, cond };
+    return { ...e, unit: rule.unit, streak: st.streak, inspected: stT.inspected, lastNgAt: st.lastNgAt, sinceFull: st.sinceFull, avgMinPerLot, lotsPerMonth, minPerMonth, judge, allowed: rule.unit !== null, never: rule.reason === 'never', cond };
   }).sort((a, b) => (b.minPerMonth || 0) - (a.minPerMonth || 0) || b.completed - a.completed);
+};
+
+/**
+ * 品目コードごとの一覧(画面用・2026-12-15)。テンプレをまたいで数える。数字は完了ロットの実測だけから。
+ * 割合 = (lotSkipEvery-1)/lotSkipEvery(templateSkipRows と同じ式)。**条件を満たしている品目だけ** minPerMonth を出す。
+ * @returns {Array<{ item, completed, inspected, streak, carried, lastNgAt, avgMinPerLot, lotsPerMonth, minPerMonth, shareSkipped, judge, allowed, never, cond, overrides:string[], seed }>}
+ */
+export const itemSkipRows = ({ lots = [], cfg = null, nowMs = 0, months = 3 } = {}) => {
+  const c = normalizeTemplateSkipCfg(cfg);
+  const from = nowMs > 0 && months > 0 ? nowMs - months * 30 * 86400000 : 0;
+  const by = new Map();
+  (Array.isArray(lots) ? lots : []).forEach((l) => {
+    if (!isObj(l)) return;
+    const item = itemCodeOf(l.model);
+    if (item === '') return;
+    const e = by.get(item) || { item, completed: 0, measuredLots: 0, sec: 0, recentLots: 0, active: 0, templates: new Set(), latestMs: 0, latestTemplateId: '' };
+    const ms = completedMs(l) || toMs(l.createdAt);
+    if (ms >= e.latestMs) { e.latestMs = ms; e.latestTemplateId = str(l.templateId); }
+    e.templates.add(str(l.templateId));
+    if (isCompleted(l)) {
+      e.completed += 1;
+      if (from && completedMs(l) >= from) e.recentLots += 1;
+      let sec = 0;
+      Object.values(isObj(l.tasks) ? l.tasks : {}).forEach((t) => { sec += realSec(t); });
+      if (sec > 0) { e.sec += sec; e.measuredLots += 1; }
+    } else e.active += 1;
+    by.set(item, e);
+  });
+  const overrideKeys = [...Object.keys(c.allow), ...Object.keys(c.never)];
+  return [...by.values()].map((e) => {
+    const seed = isObj(c.seedByItem[e.item]) ? c.seedByItem[e.item] : null;
+    const st = streakOfItem(lots, e.item, { carryStreak: seed ? seed.carryStreak : null });
+    const cond = conditionsForItem(c, e.item);
+    const avgMinPerLot = e.measuredLots > 0 ? e.sec / e.measuredLots / 60 : null;
+    const lotsPerMonth = from ? e.recentLots / months : null;
+    const shareSkipped = (cond.lotSkipEvery - 1) / cond.lotSkipEvery;
+    const allowed = c.allowItem[e.item] === true;
+    const never = c.neverItem[e.item] === true;
+    const ready = st.streak >= cond.qualifyLots;
+    const minPerMonth = (ready && avgMinPerLot != null && lotsPerMonth != null) ? avgMinPerLot * lotsPerMonth * shareSkipped : null;
+    const judge = judgeTemplateSkip({ model: e.item, templateId: e.latestTemplateId, lots, cfg: c });
+    const overrides = [...new Set(overrideKeys)].filter((k) => k.startsWith(`${e.item}::`));
+    return { item: e.item, completed: e.completed, active: e.active, templateCount: e.templates.size, inspected: st.inspected, streak: st.streak, carried: st.carried, lastNgAt: st.lastNgAt,
+      avgMinPerLot, lotsPerMonth, minPerMonth, shareSkipped, judge, allowed, never, cond, overrides, seed };
+  }).sort((a, b) => (b.minPerMonth || 0) - (a.minPerMonth || 0) || b.completed - a.completed || a.item.localeCompare(b.item));
 };
 
 /** 直近の完了時刻(画面が「今」の代わりに使う基準。時計を読まず、データから決める=同じ入力なら同じ答え)。 */
