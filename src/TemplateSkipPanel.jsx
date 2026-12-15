@@ -7,6 +7,7 @@
 import React, { useMemo, useState } from 'react';
 import { ShieldCheck, ListChecks, Activity, Lock } from 'lucide-react';
 import { normalizeTemplateSkipCfg, templateSkipRows, itemSkipRows, templateSkipSummary, latestCompletedMs, JUDGE_REASON_TEXT } from './domain/templateSkip.js';
+import { seedColumnsStatus, SEED_COLUMN_MAP } from './domain/templateSkipSeed.js';
 import { Bar, StackBar, Signal } from './opsim/vizKit.jsx';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
 
@@ -29,6 +30,7 @@ function TemplateSkipPanelBody({ lots = [], templates = [], settings = null, sav
   const sum = useMemo(() => templateSkipSummary(rows), [rows]);
   const itemRows = useMemo(() => itemSkipRows({ lots, cfg, nowMs, months: 3 }), [lots, cfg, nowMs]);
   const [itemQ, setItemQ] = useState('');
+  const seedStatus = useMemo(() => seedColumnsStatus(SEED_COLUMN_MAP), []);
   const tplName = (id) => (id === 'demo' ? '詳細デモ手順' : (templates.find((t) => t.id === id)?.name || (id ? `(${id})` : '（テンプレなし）')));
   const shown = rows.filter((r) => (!q || `${r.model} ${tplName(r.templateId)}`.toLowerCase().includes(q.toLowerCase())) && (!onlyReady || r.streak >= r.cond.qualifyLots));
 
@@ -201,6 +203,19 @@ function TemplateSkipPanelBody({ lots = [], templates = [], settings = null, sav
         </div>
         <div className="mt-2 fi-tap-text text-slate-500">判定は {unitLabel} → テンプレの上書き の順。「🔒絶対に減らさない」は{unitLabel}でもテンプレでも常に全数です。{unitLabel}は枝番まで完全一致で数えます。社内システムの初期状態（連続実績）は連続に足されます（欠点が1件出たら捨てます）。</div>
       </div>
+
+      {/* ②'' 社内システムの抜取情報(初期状態)の取り込み口。元のファイルと列は未確定=決まるまで止まる(推測しない) */}
+      <details className="bg-white rounded-xl border border-slate-200 p-3" data-template-skip-seed="1">
+        <summary className="cursor-pointer list-none text-sm font-black text-slate-800">社内システムの抜取情報を取り込む（初期状態） ▾
+          <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${seedStatus.ready ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>{seedStatus.ready ? '列が決まっています' : '列が未確定です（取り込みは止まっています）'}</span>
+        </summary>
+        <div className="mt-2 space-y-1 fi-tap-text text-slate-600 leading-relaxed">
+          <div>入れる形（1行＝1{unitLabel}）: {unitLabel}コード（完全一致・枝番まで）／許可か絶対全数（分からなければ空）／連続して欠点が無かったロット数（分からなければ空）。</div>
+          <div>元のファイル・列・「許可」「絶対全数」の値の読み方が決まるまで、取り込みは「列が未確定です」と言って止まります（推測では埋めません）。未確定: {seedStatus.missing.join('、')}</div>
+          <div>決まった後の流れ: ①プレビュー（入る件数・アプリに無い{unitLabel}・不正な行・人の設定とぶつかる行を数で出す。まだ何も書かない）→ ②確定で初めて書く → ③判定が変わった{unitLabel}の一覧。人が決めた設定は上書きしません。全体のスイッチ（ON/OFF）は触りません。</div>
+          <button type="button" disabled data-template-skip-seed-run="1" className="min-h-[40px] px-4 rounded-lg font-bold text-sm bg-slate-300 text-slate-500 cursor-not-allowed" title="列が決まるまで押せません">プレビューを作る（列が未確定のため止まっています）</button>
+        </div>
+      </details>
 
       {/* ③ 組ごとの一覧(決める所) */}
       <div className="bg-white rounded-xl border border-slate-200 p-3">
