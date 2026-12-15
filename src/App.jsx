@@ -43,7 +43,7 @@ import { fmtWorkSec } from './domain/incomingWork.js';
 import { auditProgressRows } from './domain/progressSheetAudit.js';
 import { orderNosOfRows, orderNoChunks, mergeLotsForImport, dropAlreadyExisting } from './domain/importExistingCheck.js';
 import { judgeTemplateSkip, judgeBatch, buildTemplateSkippedTasks, isTemplateSkippedLot } from './domain/templateSkip.js';
-import { revertPlanFor } from './domain/templateSkipRevert.js';
+import { revertPlanFor, lotsToRevertOnNg } from './domain/templateSkipRevert.js';
 // 🏷 品目名簿 (品目コード → 品名)。2026-09-21 清水さん「品目テキストという枠が必要なぐらい」。
 //   直す前は読む所が3箇所あるのに書く所が0で、名簿は「在るのに永久に空」だった。
 import {
@@ -8600,7 +8600,7 @@ const ModelQualityInfoPanel = ({ model, stepTitle, info, open, onToggle }) => {
   );
 };
 
-const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = null, travelCfg = null, juggleEnabled = false, onClose, onSave: onSaveRaw, onFinish, defectProcessOptions, complaintOptions, lots, templates = [], comboPresets = [], voiceSettingsConfig = {}, voiceCommandsConfig = null, undoTimeout = 5, sharedNotes = [], onOpenWorkStandards = null, workers = [], mapZones = [], saveData = null, currentUserName = '', strictModeRules = {}, strictModeThreshold = 5, execFontScale = 100, onSetExecFontScale = null, modelGroups = [], customTargetTimes = {}, overrunAlertConfig = {}, db = null, rotaryConfig = {}, observationPlans = [], contactEnabled = false, contactRequests = [], contactGroups = [], contactMembers = {}, notifyPush = null, repairContactOnNg = false, reworkContactSkip = null, videoRecipes = [], onSaveVideoRecipe = null, onOpenKnowledge = null, knowledgeCourses = [], knowledgeRecords = [], alertBand = null }) => {
+const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = null, travelCfg = null, juggleEnabled = false, onClose, onSave: onSaveRaw, onFinish, defectProcessOptions, complaintOptions, lots, templates = [], comboPresets = [], voiceSettingsConfig = {}, voiceCommandsConfig = null, undoTimeout = 5, sharedNotes = [], onOpenWorkStandards = null, workers = [], mapZones = [], saveData = null, currentUserName = '', strictModeRules = {}, strictModeThreshold = 5, execFontScale = 100, onSetExecFontScale = null, modelGroups = [], customTargetTimes = {}, overrunAlertConfig = {}, db = null, rotaryConfig = {}, observationPlans = [], contactEnabled = false, contactRequests = [], contactGroups = [], contactMembers = {}, notifyPush = null, repairContactOnNg = false, reworkContactSkip = null, videoRecipes = [], onSaveVideoRecipe = null, onOpenKnowledge = null, knowledgeCourses = [], knowledgeRecords = [], onNgRecorded = null, alertBand = null }) => {
   // 📨 P058/P027 連絡・呼出の下書き(不具合報告の「📨 報告して連絡」からも開く)
   const [contactDraft, setContactDraft] = useState(null);
   // 親側で `lots.find(l => l.id === executionLotId)` が undefined を返すケースに備える。
@@ -9418,6 +9418,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
       writeInterruption(newInt).then((ok) => {
         if (!ok) return;
         if (type === 'defect') {
+          if (onNgRecorded) onNgRecorded(lot); // 🧾 不具合登録も欠点(Q2)=未着手のスキップを全数へ戻す(H5)
           setShowDefectModal(false);
           setDefectLabel('');
           setDefectCauseProcess('');
@@ -12059,6 +12060,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
         ...(ngReason ? { ngReason } : (captured.ngReason ? {} : {})),
       };
       openRepairContact(key, ngReason || captured.ngReason || '');
+      if (onNgRecorded) onNgRecorded(lot); // 🧾 欠点が出たら未着手のスキップを全数へ戻す(H5)
     } else if (action === 'rework') {
       // 🚦 修正作業も手作業(製品と同じ)
       const gate = startGuard({ targetStep: REWORK_STEP, excludeKey: key });
@@ -12114,7 +12116,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
           newTasks[k] = { ...cap, status: 'ng', ngAt: nowTs, endTime: nowTs, startTime: null, ngReason: ngReason || cap.ngReason || 'やり直し（再測定）', workerName: inspectorName, reworks: cap.reworks || [] };
           redoCount += 1;
         });
-        if (redoCount > 0) openRepairContact(key, ngReason || (tasks[key]?.ngReason) || 'やり直し（再測定）', fromHere ? 'この工程から下をやり直し' : '全工程やり直し');
+        if (redoCount > 0) { openRepairContact(key, ngReason || (tasks[key]?.ngReason) || 'やり直し（再測定）', fromHere ? 'この工程から下をやり直し' : '全工程やり直し'); if (onNgRecorded) onNgRecorded(lot); }
       }
     }
 
@@ -35957,6 +35959,25 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
      }
    };
 
+   // 🧾 H5(2026-12-15): 欠点(NG・不具合登録)が記録されたら、同じ品目の「未着手のスキップロット」をすぐ全数へ戻す。
+   //   消すのはシステム(抜取判定)が作ったスキップのタスクだけ・根拠は skip:false で残す(純関数 lotsToRevertOnNg/revertPlanFor)。
+   //   ⚠ 失敗しても作業は止めない(欠点の記録は別に保存済み)。戻せなかった時は console に出す。
+   const revertSkipsOnNg = async (srcLot) => {
+     try {
+       if (!srcLot) return;
+       const at = Date.now();
+       const plans = lotsToRevertOnNg({ lots, cfg: settings?.templateSkip, item: srcLot.model, templateId: srcLot.templateId, excludeLotId: srcLot.id, at, reason: 'ng' });
+       for (const pl of plans) {
+         await saveData('lots', pl.lotId, { templateSkip: pl.templateSkip });
+         if (pl.removeTaskKeys.length) {
+           const removals = {};
+           pl.removeTaskKeys.forEach(k => { removals[`tasks.${k}`] = DATA_DELETE; });
+           await DATA(db).setFields(APP_DATA_ID, 'lots', pl.lotId, { ...removals, updatedAt: DATA_SERVER_NOW });
+         }
+       }
+     } catch (err) { console.error('抜取スキップを全数へ戻せませんでした', err); }
+   };
+
    // === 異常値検出: ヒューマンエラーを発見してリアルタイム通知 ===
    // 完了タスクで起こりがちなエラーを検出してユーザーに見せる:
    //  - duration=0 で完了 (即完了/誤タップ)
@@ -37585,6 +37606,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
          <WorkExecutionModal
            key={executionLotId}
            lot={lots.find(l => l.id === executionLotId)}
+           onNgRecorded={revertSkipsOnNg}
            alertBand={renderQuotaBand('work')}
            itemMaster={settings?.itemMaster || null}
            {...contactPropsOf(contactHub)}
