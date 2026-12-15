@@ -53,3 +53,10 @@ test('K6 Excel上書きは自分(excludeLotId)を数えず、全数に変わっ�
   assert.match(app, /excludeLotId: p\.type === 'update' \? p\.existing\.id : null/, '上書きが自分を数えから外していない');
   assert.match(app, /revertPlanFor\(existing, \{ at: Date\.now\(\), reason: 'overwrite', keepKeys: newTaskKeys \}\)/, '上書きで古いスキップを戻していない');
 });
+
+test('K7 欠点を記録する道(NG・やり直し・不具合登録)から、未着手のスキップを全数へ戻す口(onNgRecorded→revertSkipsOnNg)を呼ぶ', () => {
+  assert.ok(app.includes('onNgRecorded={revertSkipsOnNg}'), '作業画面に戻す口を渡していない');
+  const calls = [...app.matchAll(/onNgRecorded\(lot\)/g)];
+  assert.equal(calls.length, 3, `欠点を記録する道で戻す口を呼んでいる所が ${calls.length}か所(NG・やり直し・不具合登録の3か所のはず)`);
+  assert.match(app, /lotsToRevertOnNg\(\{ lots, cfg: settings\?\.templateSkip, item: srcLot\.model, templateId: srcLot\.templateId/, '純関数で戻す物を決めていない');
+});
