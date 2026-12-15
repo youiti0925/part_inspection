@@ -201,6 +201,33 @@ export const judgeTemplateSkip = ({ model, templateId, lots = [], cfg = null, ex
   return { ...base, skip: true, reason: 'skip' };
 };
 
+/** スキップのタスクを作る「人」の名前(消してよいタスクの見分けにも使う=templateSkipRevert.js)。 */
+export const TEMPLATE_SKIP_WORKER = 'システム(抜取判定)';
+
+/**
+ * 複数行をまとめて登録する時の判定(2026-12-15・H2/H3 の直し)。
+ * 行を順に判定し、判定したロットを **仮のロットとして足しながら** 次の行を判定する
+ * (同じ回で作るロットは画面の lots に入っていない。足さないと同じ品目の10行が10行ともスキップになり得る)。
+ * 上書きの行は excludeLotId(今あるロット)を数えから外し、その仮のロットで置き換える(自分を数えない・古いスキップを数えない)。
+ * @param {{ rows: Array<{model, templateId, excludeLotId?}>, lots: Array, cfg: object }} o
+ * @returns {Array<object>} rows と同じ並びの judgeTemplateSkip の答え
+ */
+export const judgeBatch = ({ rows = [], lots = [], cfg = null } = {}) => {
+  const list = Array.isArray(rows) ? rows : [];
+  let pool = Array.isArray(lots) ? lots.slice() : [];
+  const n = list.length;
+  return list.map((row, i) => {
+    const r = isObj(row) ? row : {};
+    const ex = r.excludeLotId != null ? r.excludeLotId : null;
+    if (ex != null) pool = pool.filter((l) => !(isObj(l) && l.id === ex));
+    const j = judgeTemplateSkip({ model: r.model, templateId: r.templateId, lots: pool, cfg });
+    // 仮のロット: 最も新しい(createdAt を大きく)・未完了。スキップなら templateSkip.skip で「流した本数」に数える。
+    pool.push({ id: `__batch-${i}`, model: r.model, templateId: r.templateId, status: 'waiting', createdAt: 8.64e15 - (n - i),
+      ...(j.skip ? { templateSkip: { skip: true } } : {}) });
+    return j;
+  });
+};
+
 export const JUDGE_REASON_TEXT = Object.freeze({
   off: '機能が停止中（全数）',
   'no-item': '品目コードが空（全数）',
@@ -220,7 +247,7 @@ export const JUDGE_REASON_TEXT = Object.freeze({
 export const buildTemplateSkippedTasks = (steps, qty, { at = null } = {}) => {
   const tasks = {};
   const n = Math.max(1, Math.trunc(num(qty, 1)));
-  const base = { status: 'skipped', samplingSkipped: true, templateSkipped: true, duration: 0, startTime: null, firstStartTime: null, endTime: null, skipAt: at, workerName: 'システム(抜取判定)' };
+  const base = { status: 'skipped', samplingSkipped: true, templateSkipped: true, duration: 0, startTime: null, firstStartTime: null, endTime: null, skipAt: at, workerName: TEMPLATE_SKIP_WORKER };
   (Array.isArray(steps) ? steps : []).forEach((s) => {
     if (!isObj(s) || s.id == null) return;
     if (s.lotOnce) { tasks[`${s.id}-lot-0`] = { ...base }; return; }

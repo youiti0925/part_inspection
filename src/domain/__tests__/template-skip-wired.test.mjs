@@ -20,9 +20,9 @@ test('K2 ロット登録の4つの道(手入力・進捗取込・Excel上書き�
   const helper = app.indexOf('const templateSkipPatch = (');
   assert.ok(helper >= 0, '判定の口(templateSkipPatch)が無い');
   const h = app.slice(helper, helper + 700);
-  assert.match(h, /judgeTemplateSkip\(\{ model, templateId, lots, cfg: settings\?\.templateSkip \}\)/, '純関数で判定していない');
+  assert.match(h, /judged \|\| judgeTemplateSkip\(\{ model, templateId, lots, cfg: settings\?\.templateSkip \}\)/, '純関数で判定していない');
   assert.match(h, /tasks: buildTemplateSkippedTasks\(steps, qty, \{ at \}\)/, 'スキップの tasks を作っていない');
-  assert.match(h, /templateSkip: \{ skip: true, key: j\.key, streak: j\.streak, need: j\.need, every: j\.every, at, by: 'system' \}/, '根拠をロットに残していない');
+  assert.match(h, /templateSkip: \{ skip: true, key: j\.key, unit: j\.unit, streak: j\.streak, need: j\.need, every: j\.every, at, by: 'system' \}/, '根拠をロットに残していない');
   // 各所で 該当なし(buildProfileSkippedTasks)の直後に広げている
   for (const m of sites) {
     const before = app.slice(Math.max(0, m.index - 400), m.index);
@@ -40,4 +40,16 @@ test('K4 画面: 数字は domain の純関数から。時計を描画の中で�
   assert.ok(panel.includes("from './domain/templateSkip.js'"), '純関数を使っていない');
   assert.match(panel, /const nowMs = useMemo\(\(\) => latestCompletedMs\(lots\), \[lots\]\);/, '「今」を時計から読んでいる');
   assert.ok(panel.includes("unitLabel = '型式'"), '品目／型式の言い方を切り替える口が無い');
+});
+
+test('K5 複数行を回す道(進捗取込・Excel取込)は judgeBatch を通す(同じ回のロットを数える)', () => {
+  assert.ok(app.includes('judgeBatch({ rows: createLots.map('), '進捗取込が judgeBatch を通していない');
+  assert.ok(app.includes('const skipJudges = judgeBatch({ rows: skipRows, lots'), 'Excel取込が judgeBatch を通していない');
+  const judged = [...app.matchAll(/judged: skipJudges\[/g)];
+  assert.equal(judged.length, 3, `judgeBatch の答えを渡している道が ${judged.length}か所(進捗1・Excel上書き1・Excel新規1 の3か所のはず)`);
+});
+
+test('K6 Excel上書きは自分(excludeLotId)を数えず、全数に変わったら古いスキップを消す(根拠は残す)', () => {
+  assert.match(app, /excludeLotId: p\.type === 'update' \? p\.existing\.id : null/, '上書きが自分を数えから外していない');
+  assert.match(app, /revertPlanFor\(existing, \{ at: Date\.now\(\), reason: 'overwrite', keepKeys: newTaskKeys \}\)/, '上書きで古いスキップを戻していない');
 });
