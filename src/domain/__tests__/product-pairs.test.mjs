@@ -127,7 +127,7 @@ const PAIRS = [
   { file: 'domain/operationsSimulation/lotFocus.js', product: 'product-inspection-app/src/domain/operationsSimulation/lotFocus.js', md5: 'c2a5378e3666821dbde5f7098467deac' },
   { file: 'domain/operationsSimulation/lotPins.js', product: 'product-inspection-app/src/domain/operationsSimulation/lotPins.js', md5: '363d5b6aea671f7cfba1cff237fec29a' },
   { file: 'domain/operationsSimulation/monthly.js', product: 'product-inspection-app/src/domain/operationsSimulation/monthly.js', md5: '70958d705f98c5c057dd508195faf1c6' },
-  { file: 'domain/operationsSimulation/normalizeInput.js', product: 'product-inspection-app/src/domain/operationsSimulation/normalizeInput.js', md5: 'bc339612985cf4d2d516baa91458f107' },
+  { file: 'domain/operationsSimulation/normalizeInput.js', product: 'product-inspection-app/src/domain/operationsSimulation/normalizeInput.js', md5: 'aaf9d30f6b50dc88a0e7e4da488cb318' }, // 2026-12-15 S7: inputQuality.templateSkipped を足した(製品側にも同じ変更が要る=製品へ未反映)
   { file: 'domain/operationsSimulation/overtimePlan.js', product: 'product-inspection-app/src/domain/operationsSimulation/overtimePlan.js', md5: '7f393ff5037f689711b38ecd91d3e1b6' },
   { file: 'domain/operationsSimulation/personDay.js', product: 'product-inspection-app/src/domain/operationsSimulation/personDay.js', md5: '37f2986e732c50b7418ae60e7aef9b76' },
   { file: 'domain/operationsSimulation/policy.js', product: 'product-inspection-app/src/domain/operationsSimulation/policy.js', md5: '2c32adc4719d44815fb460240add37db' },
