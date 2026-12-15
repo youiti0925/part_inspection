@@ -49,6 +49,8 @@ export function skipHistoryOf({ lots = [], templates = [], minSkipped = SKIP_HIS
       let done = 0; let skipped = 0;
       for (const [k, v] of Object.entries(lot.tasks)) {
         if (!(k === sid || k.startsWith(`${sid}-`))) continue;
+        // 2026-12-15(H4): 抜取判定でスキップしたロットのタスクは「ほぼ毎回飛ばす(該当なし)」の数えに混ぜない(全数のロットの負荷まで消えるため)
+        if (isObj(v) && v.templateSkipped === true) continue;
         const s = isObj(v) ? str(v.status) : '';
         if (s === 'completed') done += 1; else if (s === 'skipped') skipped += 1;
       }
