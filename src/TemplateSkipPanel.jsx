@@ -6,7 +6,7 @@
 // 🚨 情報は消さない: スキップと決めたロットも検査リストに『スキップ』の札で残る(削除しない)。
 import React, { useMemo, useState } from 'react';
 import { ShieldCheck, ListChecks, Activity, Lock } from 'lucide-react';
-import { normalizeTemplateSkipCfg, templateSkipRows, templateSkipSummary, latestCompletedMs, JUDGE_REASON_TEXT } from './domain/templateSkip.js';
+import { normalizeTemplateSkipCfg, templateSkipRows, itemSkipRows, templateSkipSummary, latestCompletedMs, JUDGE_REASON_TEXT } from './domain/templateSkip.js';
 import { Bar, StackBar, Signal } from './opsim/vizKit.jsx';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
 
@@ -27,6 +27,8 @@ function TemplateSkipPanelBody({ lots = [], templates = [], settings = null, sav
   const nowMs = useMemo(() => latestCompletedMs(lots), [lots]);
   const rows = useMemo(() => templateSkipRows({ lots, cfg, nowMs, months: 3 }), [lots, cfg, nowMs]);
   const sum = useMemo(() => templateSkipSummary(rows), [rows]);
+  const itemRows = useMemo(() => itemSkipRows({ lots, cfg, nowMs, months: 3 }), [lots, cfg, nowMs]);
+  const [itemQ, setItemQ] = useState('');
   const tplName = (id) => (id === 'demo' ? '詳細デモ手順' : (templates.find((t) => t.id === id)?.name || (id ? `(${id})` : '（テンプレなし）')));
   const shown = rows.filter((r) => (!q || `${r.model} ${tplName(r.templateId)}`.toLowerCase().includes(q.toLowerCase())) && (!onlyReady || r.streak >= r.cond.qualifyLots));
 
@@ -40,7 +42,18 @@ function TemplateSkipPanelBody({ lots = [], templates = [], settings = null, sav
     if (pol === 'never') never[key] = true;
     save({ ...cfg, allow, never }, hist('許可の変更', key, pol === 'allow' ? '許可' : pol === 'never' ? '絶対に減らさない' : '必ず全数'));
   };
-  const policyOf = (r) => (r.never ? 'never' : r.allowed ? 'allow' : 'full');
+  // 品目コード単位(2026-12-15): テンプレをまたいで数える。never は品目・テンプレどちらでも勝つ。
+  const setItemPolicy = (item, pol) => {
+    const allowItem = { ...cfg.allowItem }; const neverItem = { ...cfg.neverItem };
+    delete allowItem[item]; delete neverItem[item];
+    if (pol === 'allow') allowItem[item] = true;
+    if (pol === 'never') neverItem[item] = true;
+    save({ ...cfg, allowItem, neverItem }, hist('品目の許可の変更', item, pol === 'allow' ? '許可(品目単位)' : pol === 'never' ? '絶対に減らさない(品目単位)' : '必ず全数'));
+  };
+  const itemPolicyOf = (r) => (r.never ? 'never' : r.allowed ? 'allow' : 'full');
+  // テンプレの行の札は「上書き」だけを見せる(品目の許可で効いている時は『品目に従う』=上書きなし)
+  const policyOf = (r) => (cfg.never[r.key] === true ? 'never' : cfg.allow[r.key] === true ? 'allow' : 'full');
+  const shownItems = itemRows.filter((r) => !itemQ || r.item.toLowerCase().includes(itemQ.toLowerCase()));
   const toggleEnabled = () => save({ ...cfg, enabled: !cfg.enabled }, hist('稼働切替', '', !cfg.enabled ? 'ON' : 'OFF'));
   const setDefault = (patch) => save({ ...cfg, default: { ...cfg.default, ...patch } }, hist('条件の変更', '', JSON.stringify(patch)));
 
@@ -128,11 +141,72 @@ function TemplateSkipPanelBody({ lots = [], templates = [], settings = null, sav
         </div>
       </div>
 
+      {/* ②' 品目ごとの一覧(2026-12-15・主役): 同じ{unitLabel}の全テンプレの完了ロットをまとめて数える。テンプレの上書きがある物は下に字下げで出す */}
+      <div className="bg-white rounded-xl border-2 border-indigo-200 p-3" data-template-skip-items="1">
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <ListChecks className="w-4 h-4 text-indigo-600" />
+          <span className="text-sm font-black text-slate-800">{unitLabel}ごとの実績と決めごと（テンプレをまたいで数える）</span>
+          <input value={itemQ} onChange={(e) => setItemQ(e.target.value)} placeholder={`${unitLabel}で絞る`} data-template-skip-item-search="1" className="border rounded px-2 py-1 text-xs w-44" />
+          <span className="ml-auto fi-tap-text text-slate-400">{shownItems.length} {unitLabel}</span>
+        </div>
+        <div className="overflow-x-auto max-h-[28rem] overflow-y-auto">
+          <table className="w-full text-xs border-collapse min-w-[48rem]" data-template-skip-item-table="1">
+            <thead><tr className="text-slate-500 border-b border-slate-200 text-left">
+              <th className="py-1 pr-2">{unitLabel}</th><th className="py-1 pr-2 text-right">検査した完了</th><th className="py-1 pr-2">連続無欠点</th><th className="py-1 pr-2">直近NG</th>
+              <th className="py-1 pr-2 text-right">月の見込み</th><th className="py-1 pr-2">いま新規が来たら</th><th className="py-1">決めごと（{unitLabel}単位）</th>
+            </tr></thead>
+            <tbody>
+              {shownItems.map((r) => {
+                const pol = itemPolicyOf(r);
+                const ok = r.streak >= r.cond.qualifyLots;
+                return (
+                  <React.Fragment key={r.item}>
+                    <tr data-template-skip-item-row={r.item} data-template-skip-item-judge={r.judge.reason} className="border-b border-slate-100 align-middle">
+                      <td className="py-1.5 pr-2 font-black text-slate-800 whitespace-nowrap">
+                        <Signal className="mr-1 align-[-1px]" size="w-3 h-3" level={r.judge.skip ? 'ok' : 'unknown'} title={JUDGE_REASON_TEXT[r.judge.reason]} />
+                        {r.item}<span className="ml-1 fi-tap-text font-normal text-slate-400">テンプレ{r.templateCount}</span>
+                      </td>
+                      <td className="py-1.5 pr-2 text-right font-mono">{r.inspected}</td>
+                      <td className="py-1.5 pr-2 min-w-[8rem]">
+                        <div className="flex items-center gap-1.5">
+                          <Bar className="w-20" height="h-2.5" value={r.streak} max={Math.max(1, r.cond.qualifyLots)} tone={ok ? 'ahead' : 'quiet'} title={`連続無欠点 ${r.streak} / 条件 ${r.cond.qualifyLots}${r.carried ? `（社内からの繰り越し ${r.carried} を含む）` : ''}`} />
+                          <span className={`font-mono font-black ${ok ? 'text-emerald-700' : 'text-slate-700'}`}>{r.streak}/{r.cond.qualifyLots}</span>
+                        </div>
+                      </td>
+                      <td className="py-1.5 pr-2 text-rose-700">{fmtDate(r.lastNgAt)}</td>
+                      <td className="py-1.5 pr-2 text-right font-mono font-black text-emerald-800">{fmtMin(r.minPerMonth)}</td>
+                      <td className="py-1.5 pr-2"><span className={`rounded px-1.5 py-0.5 font-bold ${r.judge.skip ? 'bg-emerald-100 text-emerald-800' : r.judge.reason === 'every-nth' ? 'bg-sky-100 text-sky-800' : 'bg-slate-100 text-slate-600'}`}>{JUDGE_REASON_TEXT[r.judge.reason]}</span></td>
+                      <td className="py-1.5">
+                        <div className="inline-flex rounded-lg border border-slate-300 overflow-hidden">
+                          {[['full', '必ず全数'], ['allow', '許可'], ['never', '🔒']].map(([k, label]) => (
+                            <button key={k} type="button" disabled={!canEdit} onClick={() => setItemPolicy(r.item, k)} data-template-skip-item-policy={`${r.item}:${k}`}
+                              className={`px-2 py-1 fi-tap-text font-bold whitespace-nowrap disabled:opacity-40 ${pol === k ? (k === 'allow' ? 'bg-emerald-600 text-white' : k === 'never' ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700 ring-1 ring-inset ring-slate-400') : 'bg-white text-slate-500 hover:bg-slate-50'}`}
+                              title={k === 'never' ? '絶対に減らさない（このテンプレの上書きより強い）' : k === 'allow' ? `この${unitLabel}の全テンプレで、条件がそろったら スキップで流す` : '今までどおり全数'}>{label}</button>
+                          ))}
+                        </div>
+                      </td>
+                    </tr>
+                    {r.overrides.map((k) => (
+                      <tr key={k} data-template-skip-item-override={k} className="border-b border-slate-50 bg-slate-50/60">
+                        <td className="py-1 pr-2 pl-6 text-indigo-800 whitespace-nowrap" colSpan={6}>↳ テンプレの上書き: {tplName(k.slice(r.item.length + 2))}（{cfg.never[k] === true ? '絶対に減らさない' : '許可'}）</td>
+                        <td className="py-1 text-slate-500 fi-tap-text">下の表で変えます</td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                );
+              })}
+              {shownItems.length === 0 ? <tr><td colSpan={7} className="py-6 text-center text-slate-400">該当する{unitLabel}がありません</td></tr> : null}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-2 fi-tap-text text-slate-500">判定は {unitLabel} → テンプレの上書き の順。「🔒絶対に減らさない」は{unitLabel}でもテンプレでも常に全数です。{unitLabel}は枝番まで完全一致で数えます。社内システムの初期状態（連続実績）は連続に足されます（欠点が1件出たら捨てます）。</div>
+      </div>
+
       {/* ③ 組ごとの一覧(決める所) */}
       <div className="bg-white rounded-xl border border-slate-200 p-3">
         <div className="flex flex-wrap items-center gap-2 mb-2">
           <ListChecks className="w-4 h-4 text-indigo-600" />
-          <span className="text-sm font-black text-slate-800">{unitLabel}×テンプレごとの実績と決めごと</span>
+          <span className="text-sm font-black text-slate-800">{unitLabel}×テンプレごとの実績と「テンプレの上書き」（{unitLabel}の決めごとより優先）</span>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`${unitLabel}・テンプレで絞る（例: SS）`} data-template-skip-search="1" className="border rounded px-2 py-1 text-xs w-56" />
           <label className="text-xs font-bold text-slate-600 flex items-center gap-1"><input type="checkbox" checked={onlyReady} onChange={(e) => setOnlyReady(e.target.checked)} className="w-4 h-4" />条件がそろった組だけ</label>
           <span className="ml-auto fi-tap-text text-slate-400">{shown.length} 組</span>
@@ -185,10 +259,10 @@ function TemplateSkipPanelBody({ lots = [], templates = [], settings = null, sav
                     </td>
                     <td className="py-1.5">
                       <div className="inline-flex rounded-lg border border-slate-300 overflow-hidden">
-                        {[['full', '必ず全数'], ['allow', '許可'], ['never', '🔒']].map(([k, label]) => (
+                        {[['full', '上書きなし'], ['allow', '許可'], ['never', '🔒']].map(([k, label]) => (
                           <button key={k} type="button" disabled={!canEdit} onClick={() => setPolicy(r.key, k)} data-template-skip-policy={`${r.key}:${k}`}
                             className={`px-2 py-1 fi-tap-text font-bold whitespace-nowrap disabled:opacity-40 ${pol === k ? (k === 'allow' ? 'bg-emerald-600 text-white' : k === 'never' ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700 ring-1 ring-inset ring-slate-400') : 'bg-white text-slate-600 hover:bg-slate-50'}`}
-                            title={k === 'never' ? '絶対に減らさない（クレーム対象など）' : k === 'allow' ? '条件がそろったら スキップで流す' : '今までどおり全数'}>{label}</button>
+                            title={k === 'never' ? '絶対に減らさない（クレーム対象など）' : k === 'allow' ? '条件がそろったら スキップで流す（このテンプレだけで数える）' : `上書きなし（${unitLabel}の決めごとに従う）`}>{label}</button>
                         ))}
                       </div>
                     </td>

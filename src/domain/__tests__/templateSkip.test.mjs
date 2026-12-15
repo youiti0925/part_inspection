@@ -178,3 +178,16 @@ test('T14 上書きは自分を数えない: 前回スキップの自分が sinc
   const js = judgeBatch({ rows: [{ model: 'SS-100', templateId: 'T1', excludeLotId: self.id }], lots: past, cfg: cfgOn() });
   assert.equal(js[0].reason, 'skip', '一括判定が自分を数えている');
 });
+
+test('T16 品目の一覧: テンプレをまたいで数える・条件がそろった品目だけ月の見込みを出す・割合は (N-1)/N', async () => {
+  const { itemSkipRows } = await import('../templateSkip.js');
+  const now = T0 + 10 * DAY;
+  const lots = [lot(1, { templateId: 'T1' }), lot(2, { templateId: 'T2' }), lot(3, { templateId: 'T3' }), lot(4, { model: 'ZZ-1' })];
+  const rows = itemSkipRows({ lots, cfg: itemCfg(), nowMs: now, months: 3 });
+  const a = rows.find((r) => r.item === 'SS-100');
+  assert.equal(a.streak, 3); assert.equal(a.templateCount, 3); assert.equal(a.shareSkipped, 0.75); assert.equal(a.allowed, true);
+  assert.ok(a.minPerMonth > 0, '条件がそろった品目に見込みが無い');
+  const z = rows.find((r) => r.item === 'ZZ-1');
+  assert.equal(z.minPerMonth, null, '条件の足りない品目に数字を作っている');
+  assert.equal(z.allowed, false);
+});
