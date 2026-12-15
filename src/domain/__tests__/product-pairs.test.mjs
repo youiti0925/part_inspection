@@ -143,7 +143,7 @@ const PAIRS = [
   { file: 'domain/operationsSimulation/shipDeadline.js', product: 'product-inspection-app/src/domain/operationsSimulation/shipDeadline.js', md5: 'c49b92d4db4144a14a6c28ec1c793340' },
   { file: 'domain/operationsSimulation/simInputDoc.js', product: 'product-inspection-app/src/domain/operationsSimulation/simInputDoc.js', md5: '2a29ee6b2093a9f3bd9b8f104db78d1d' },
   { file: 'domain/operationsSimulation/simulate.js', product: 'product-inspection-app/src/domain/operationsSimulation/simulate.js', md5: '3ec7365d324e27036c962fb6cdaa2130' },
-  { file: 'domain/operationsSimulation/skipHistory.js', product: 'product-inspection-app/src/domain/operationsSimulation/skipHistory.js', md5: '2d17aef31949de561c3f47cebf62eabd' },
+  { file: 'domain/operationsSimulation/skipHistory.js', product: 'product-inspection-app/src/domain/operationsSimulation/skipHistory.js', md5: '0ec734853398a3b202ed97ff559cdbb6' }, // 2026-12-15 H4: templateSkipped を数えない2行を足した(製品側にも同じ2行が要る=製品へ未反映)
   { file: 'domain/operationsSimulation/splitArrivalLoad.js', product: 'product-inspection-app/src/domain/operationsSimulation/splitArrivalLoad.js', md5: '4d7f22ceb0ed883fef7641e6a9dda36c' },
   { file: 'domain/operationsSimulation/templatePrefStats.js', product: 'product-inspection-app/src/domain/operationsSimulation/templatePrefStats.js', md5: '58e81f5d22e9e0a3103efeb4e04e4903' },
   { file: 'domain/operationsSimulation/untouchedPile.js', product: 'product-inspection-app/src/domain/operationsSimulation/untouchedPile.js', md5: '32f61fb36e78f43dc9b469a164bfe907' },
