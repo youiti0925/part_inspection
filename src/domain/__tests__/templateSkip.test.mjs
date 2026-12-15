@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   templateSkipKey, normalizeTemplateSkipCfg, conditionsFor, lotHadNg, isTemplateSkippedLot, streakOf,
-  judgeTemplateSkip, resolveSkipRule, streakOfItem, buildTemplateSkippedTasks, templateSkipRows, templateSkipSummary, TEMPLATE_SKIP_DEFAULT,
+  judgeTemplateSkip, judgeBatch, resolveSkipRule, streakOfItem, buildTemplateSkippedTasks, templateSkipRows, templateSkipSummary, TEMPLATE_SKIP_DEFAULT,
 } from '../templateSkip.js';
 
 const DAY = 86400000;
@@ -159,4 +159,22 @@ test('T15 初期状態の繰り越し: アプリに欠点ありの完了ロッ�
   assert.equal(j.streak, 3); assert.equal(j.skip, true);
   const j2 = judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: [lot(1, { ng: true }), lot(2)], cfg });
   assert.equal(j2.streak, 1, '欠点が出たのに繰り越しが残っている');
+});
+
+test('T13 一括判定: 同じ品目を10行入れても4本目は全数(同じ回のロットを数える)', () => {
+  const past = [lot(1), lot(2), lot(3), lot(4)];
+  const rows = Array.from({ length: 10 }, () => ({ model: 'SS-100', templateId: 'T1' }));
+  const js = judgeBatch({ rows, lots: past, cfg: cfgOn() });
+  assert.deepEqual(js.map((j) => j.reason), ['skip', 'skip', 'skip', 'every-nth', 'skip', 'skip', 'skip', 'every-nth', 'skip', 'skip']);
+  // 画面の lots を渡して1行ずつ別々に判定する(旧)と、10行ともスキップになる=これが穴だった
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: past, cfg: cfgOn() }).skip, true);
+});
+
+test('T14 上書きは自分を数えない: 前回スキップの自分が sinceFull に入らない', () => {
+  const self = lot(5, { skip: true, done: false });
+  const past = [lot(1), lot(2), lot(3), lot(4), lot(6, { skip: true }), lot(7, { skip: true }), self];
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: past, cfg: cfgOn() }).reason, 'every-nth');
+  assert.equal(judgeTemplateSkip({ model: 'SS-100', templateId: 'T1', lots: past, cfg: cfgOn(), excludeLotId: self.id }).reason, 'skip');
+  const js = judgeBatch({ rows: [{ model: 'SS-100', templateId: 'T1', excludeLotId: self.id }], lots: past, cfg: cfgOn() });
+  assert.equal(js[0].reason, 'skip', '一括判定が自分を数えている');
 });

@@ -42,7 +42,8 @@ import MapViewTimeline from './mapviews/MapViewTimeline.jsx';
 import { fmtWorkSec } from './domain/incomingWork.js';
 import { auditProgressRows } from './domain/progressSheetAudit.js';
 import { orderNosOfRows, orderNoChunks, mergeLotsForImport, dropAlreadyExisting } from './domain/importExistingCheck.js';
-import { judgeTemplateSkip, buildTemplateSkippedTasks, isTemplateSkippedLot } from './domain/templateSkip.js';
+import { judgeTemplateSkip, judgeBatch, buildTemplateSkippedTasks, isTemplateSkippedLot } from './domain/templateSkip.js';
+import { revertPlanFor } from './domain/templateSkipRevert.js';
 // 🏷 品目名簿 (品目コード → 品名)。2026-09-21 清水さん「品目テキストという枠が必要なぐらい」。
 //   直す前は読む所が3箇所あるのに書く所が0で、名簿は「在るのに永久に空」だった。
 import {
@@ -2468,10 +2469,11 @@ const profileSkippedPatch = (steps, naStepIds, qty) => {
 // 🧾 品目×テンプレの抜取判定(2026-09-06)。スキップなら全工程を『システム(抜取判定)』の skipped で作り、根拠をロットに残す。
 //   ⚠ ロットは消さない(検査リストに『スキップ』の札で残る)。負荷計算は残り工程0として数える。
 //   ⚠ 該当なし(buildProfileSkippedTasks)の **後ろ** に広げる(スキップが該当なしを上書きする)。
-const templateSkipPatch = ({ model, templateId, steps, qty, lots, settings, at }) => {
-  const j = judgeTemplateSkip({ model, templateId, lots, cfg: settings?.templateSkip });
+//   2026-12-15: 複数行を回す道は judgeBatch で先にまとめて判定し、その答えを judged で渡す(同じ回のロットを数えるため・H2)。
+const templateSkipPatch = ({ model, templateId, steps, qty, lots, settings, at, judged = null }) => {
+  const j = judged || judgeTemplateSkip({ model, templateId, lots, cfg: settings?.templateSkip });
   return j.skip
-    ? { templateSkip: { skip: true, key: j.key, streak: j.streak, need: j.need, every: j.every, at, by: 'system' }, tasks: buildTemplateSkippedTasks(steps, qty, { at }) }
+    ? { templateSkip: { skip: true, key: j.key, unit: j.unit, streak: j.streak, need: j.need, every: j.every, at, by: 'system' }, tasks: buildTemplateSkippedTasks(steps, qty, { at }) }
     : {};
 };
 
@@ -35341,7 +35343,9 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
    const progressRowModelText = (c) => resolveItemName(c.model, '', settings.itemMaster) || '';
    // 🗂 取込で作るロットの書き手ただ1本(製品 writeProgressCreates を写した。分納の便 arrival_times は部品には無いので作らない)
    const writeProgressCreates = async (createLots, { timestamp, tick }) => {
-     for (const c of createLots) {
+     // 🧾 抜取判定は先にまとめて(同じ回で作るロットを数えながら・H2)
+     const skipJudges = judgeBatch({ rows: createLots.map(c => ({ model: c.model, templateId: c.templateId })), lots, cfg: settings?.templateSkip });
+     for (const [ci, c] of createLots.entries()) {
        const id = generateId();
        // 📋 P130 品目コード専用テンプレ (model_templates) があれば、その steps をベースにする (共通テンプレより優先)
        const mtDoc = findModelTemplate(modelTemplates, c.model, c.templateId);
@@ -35383,7 +35387,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
          totalWorkTime: 0,
          workStartTime: null,
          ...profileSkippedPatch(steps, naStepIds, c.quantity),
-         ...templateSkipPatch({ model: c.model, templateId: c.templateId, steps, qty: c.quantity, lots, settings, at: timestamp }),
+         ...templateSkipPatch({ model: c.model, templateId: c.templateId, steps, qty: c.quantity, lots, settings, at: timestamp, judged: skipJudges[ci] }),
          interruptions: [],
          appliedStandard,
        });
@@ -35883,7 +35887,15 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
      setLotImportBusy(true);
      try {
        // ===== パス2: 書き込み =====
-       for (const p of plan) {
+       // 🧾 抜取判定は先にまとめて(行を順に・同じ回のロットを数えながら・上書きは自分を数えない=H2/H3)。着手済みの上書きは判定しない(行から外す)。
+       const skipRows = []; const skipIdx = new Map();
+       plan.forEach((p, i) => {
+         if (p.type === 'update' && !p.isUntouched) return;
+         skipIdx.set(i, skipRows.length);
+         skipRows.push({ model: p.row.model, templateId: p.row.templateId, excludeLotId: p.type === 'update' ? p.existing.id : null });
+       });
+       const skipJudges = judgeBatch({ rows: skipRows, lots, cfg: settings?.templateSkip });
+       for (const [pi, p] of plan.entries()) {
          if (p.type === 'update') {
            const { row, existing, isUntouched, steps, appliedStandard, naStepIds } = p;
            const updates = isUntouched
@@ -35893,7 +35905,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
                  templateId: row.templateId, priority: row.priority,
                  dueDate: row.dueDate, entryAt: row.entryAt,
                  steps, appliedStandard: appliedStandard ?? null, ...profileSkippedPatch(steps, naStepIds, row.qty), // 🚨🚨 既存ロットへ merge で書く。空の tasks:{} は検査記录を丸ごと消す
-                 ...templateSkipPatch({ model: row.model, templateId: row.templateId, steps, qty: row.qty, lots, settings, at: Date.now() }),
+                 ...templateSkipPatch({ model: row.model, templateId: row.templateId, steps, qty: row.qty, lots, settings, at: Date.now(), judged: skipJudges[skipIdx.get(pi)] }),
                }
              : { priority: row.priority, dueDate: row.dueDate, modelText: row.modelText }; // 着手済みは実測に関わる項目を書き換えない(監査確定)
            await saveData('lots', existing.id, updates);
@@ -35909,6 +35921,11 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
                }
              });
              // 📉 2026-09-28: updatedAt も必ず付ける(前回の続きだけ読む端末は updatedAt が新しい物しか読み直さない。付けないと掃除が届かない)
+             // 🧾 H3: 抜取判定が「全数」に変わった/台数が減った時、前のスキップ(システムが作った物だけ)を消し、根拠は残して skip:false にする
+             const newTaskKeys = Object.keys(updates.tasks || {});
+             const rv = revertPlanFor(existing, { at: Date.now(), reason: 'overwrite', keepKeys: newTaskKeys });
+             rv.removeTaskKeys.forEach(k => { removals[`tasks.${k}`] = DATA_DELETE; });
+             if (rv.templateSkip && !updates.templateSkip) await saveData('lots', existing.id, { templateSkip: rv.templateSkip });
              if (Object.keys(removals).length) await DATA(db).setFields(APP_DATA_ID, 'lots', existing.id, { ...removals, updatedAt: DATA_SERVER_NOW }).catch(() => {});
            }
          } else {
@@ -35924,7 +35941,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
              currentStepIndex: 0, steps, totalWorkTime: 0, workStartTime: null,
              // 🚨stepTimes の空マップ {} は送らない(2026-08-31 SS-403)。読む側は lot.stepTimes || {}。
              ...profileSkippedPatch(steps, naStepIds, row.qty), interruptions: [], // 品目別プロファイルの該当なし工程を事前スキップ
-             ...templateSkipPatch({ model: row.model, templateId: row.templateId, steps, qty: row.qty, lots, settings, at: Date.now() }),
+             ...templateSkipPatch({ model: row.model, templateId: row.templateId, steps, qty: row.qty, lots, settings, at: Date.now(), judged: skipJudges[skipIdx.get(pi)] }),
              appliedStandard, // 適用された品質規格のスナップショット
            };
            await saveData('lots', id, lot);
