@@ -117,3 +117,15 @@ test('GU8 社内版の起動(onpremOffline.js)が startOfflineGuard を呼ぶ(�
   assert.match(src, /import \{ startOfflineGuard \} from '\.\/offlineGuard\.js'/);
   assert.match(src, /startOfflineGuard\(\)/);
 });
+
+test('GU6b 札: 断られても未送信が 0 件なら札を出さない(一覧に被らない)', async () => {
+  const { doc, win } = fakeDom();
+  const stop = startOfflineGuard({ doc, win, idb: fakeIdb([]), nav: { storage: { persist: async () => false } }, everyMs: 1e9 });
+  try {
+    const el = doc.body.children[0];
+    await waitFor(() => el.attrs['data-persist'] === 'denied');
+    await new Promise((r) => setTimeout(r, 30));
+    assert.equal(el.attrs['data-persist'], 'denied');
+    assert.equal(el.style.display, 'none');
+  } finally { stop(); }
+});

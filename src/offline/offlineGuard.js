@@ -96,7 +96,8 @@ export const startOfflineGuard = ({
     const o = oldestInfo(rows);
     const lines = [];
     if (rows.length) lines.push(`${o.text}${o.warn ? '(24時間を超えています・早めにつないでください)' : ''}`);
-    if (persist === 'denied') lines.push(PERSIST_DENIED_TEXT);
+    // 🪟 2026-12-23 断られただけ(未送信 0 件)の時は札を出さない。Edge/Chrome は開いたばかりの所の頼みを断るので、初日は全部の PC でずっと札が出て一覧に被った(ゆうさん「変なメッセージでてる」)。消える物がある時(未送信 1 件以上)だけ知らせる。
+    if (persist === 'denied' && rows.length) lines.push(PERSIST_DENIED_TEXT);
     el.setAttribute('data-persist', persist);
     el.setAttribute('data-warn', o.warn ? '1' : '0');
     el.style.borderColor = o.warn ? '#d97706' : '#475569';
