@@ -22,6 +22,25 @@ export const ONPREM_OFFLINE_LIMITS = Object.freeze([
   '他の端末が入れた変更の受け取り(つながると届きます)',
 ]);
 
+/**
+ * 🏷 2026-12-23 画面の左下に、このアプリの版の印(<meta name="app-build">)を小さく出す。
+ *   入れ替えた後に「開いた画面の版が、入れた版と同じか」を写真で確かめる為(ゆうさんの決まり 12-23)。押せない・画面を隠さない。
+ */
+export const showBuildLabel = (doc = (typeof document !== 'undefined' ? document : null)) => {
+  try {
+    if (!doc || !doc.body || doc.querySelector('[data-app-build-label]')) return null;
+    const m = doc.querySelector('meta[name="app-build"]');
+    const build = m ? String(m.getAttribute('content') || '').trim() : '';
+    if (!/^[A-Za-z0-9._-]{1,64}$/.test(build)) return null;
+    const el = doc.createElement('div');
+    el.setAttribute('data-app-build-label', '1');
+    el.textContent = `版 ${build}`;
+    el.style.cssText = 'position:fixed;left:4px;bottom:2px;z-index:2147482000;font-size:10px;line-height:1.2;color:#475569;background:rgba(255,255,255,.75);padding:0 4px;border-radius:4px;pointer-events:none;user-select:none;font-family:inherit;';
+    doc.body.appendChild(el);
+    return el;
+  } catch { return null; }
+};
+
 export const startOnpremOffline = ({ swFile = '' } = {}) => {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   const go = () => {
@@ -38,6 +57,7 @@ export const startOnpremOffline = ({ swFile = '' } = {}) => {
       });
     } catch (e) { console.warn('[offline] 札を出せませんでした', e); }
     try { startOfflineGuard(); } catch (e) { console.warn('[offline] 保存の見張りを出せませんでした', e); }
+    showBuildLabel();
   };
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 };
