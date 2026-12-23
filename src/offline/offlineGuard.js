@@ -92,7 +92,18 @@ export const startOfflineGuard = ({
   btn.type = 'button'; btn.textContent = '未送信をファイルに保存';
   btn.style.cssText = 'min-height:44px;margin-top:4px;padding:6px 12px;border-radius:10px;border:2px solid #1e293b;background:#f1f5f9;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;';
   el.appendChild(msg); el.appendChild(btn); doc.body.appendChild(el);
+  // 🪟 2026-12-23 「オフライン中」の札(offlineBadge)がある画面では、この札はその中に入り、札を押して開いた時だけ出す
+  //   (いつも出すと一覧に被って何もできなかった・ゆうさん)。札が無い画面(試験など)では今まで通り自分で出す。
+  const badgeHost = () => { try { return typeof doc.querySelector === 'function' ? doc.querySelector('[data-offline-badge]') : null; } catch { return null; } };
+  const dock = (host) => {
+    if (!host || el.parentNode === host) return;
+    try {
+      host.appendChild(el);
+      el.style.position = 'static'; el.style.transform = 'none'; el.style.marginBottom = '6px'; el.style.maxWidth = 'min(560px,94vw)';
+    } catch { /* そのまま */ }
+  };
   const render = () => {
+    const host = badgeHost(); dock(host);
     const o = oldestInfo(rows);
     const lines = [];
     if (rows.length) lines.push(`${o.text}${o.warn ? '(24時間を超えています・早めにつないでください)' : ''}`);
@@ -103,8 +114,11 @@ export const startOfflineGuard = ({
     el.style.borderColor = o.warn ? '#d97706' : '#475569';
     msg.textContent = lines.join(' / ');
     btn.style.display = rows.length ? 'block' : 'none';
-    el.style.display = lines.length ? 'block' : 'none';
+    const openOk = !host || host.getAttribute('data-open') === '1';
+    el.style.display = lines.length && openOk ? 'block' : 'none';
   };
+  const onToggle = () => { if (!dead) render(); };
+  try { win.addEventListener('offline-badge-toggle', onToggle); } catch { /* 試験の win */ }
   btn.addEventListener('click', async () => {
     try { const r = (await readOutboxRows({ idb })) || rows; downloadExport(buildExport(r, Date.now(), app), { doc, win }); } catch { /* 画面は止めない */ }
   });
@@ -116,5 +130,5 @@ export const startOfflineGuard = ({
   };
   requestPersist(nav).then((p) => { persist = p; render(); }, () => {});
   tick();
-  return () => { dead = true; clearTimeout(timer); try { el.remove(); } catch { /* noop */ } win.__offlineGuardInstalled = false; };
+  return () => { dead = true; clearTimeout(timer); try { win.removeEventListener('offline-badge-toggle', onToggle); } catch { /* noop */ } try { el.remove(); } catch { /* noop */ } win.__offlineGuardInstalled = false; };
 };

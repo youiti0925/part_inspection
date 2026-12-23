@@ -36817,7 +36817,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
          animation: lotStripeBlink 0.8s ease-in-out infinite !important;
        }
      `}</style>
-     <div className="h-screen bg-slate-100 font-sans flex flex-col text-slate-900 overflow-hidden relative">
+     <div data-app-shell="1" className="h-screen bg-slate-100 font-sans flex flex-col text-slate-900 overflow-hidden relative">
        {showBreakAlert && (
          <div className="absolute top-0 left-0 right-0 bg-orange-500 text-white z-[100] p-4 flex justify-between items-center shadow-lg">
            <div className="flex items-center gap-3 text-lg font-bold"><Bell className="w-6 h-6 animate-bounce" />{String(showBreakAlert)}</div>

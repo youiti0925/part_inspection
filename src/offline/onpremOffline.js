@@ -54,6 +54,7 @@ export const startOnpremOffline = ({ swFile = '' } = {}) => {
         probeUrl: new URL('precache.json', document.baseURI).href,
         getPending: () => countOutboxPending(),
         limits: ONPREM_OFFLINE_LIMITS,
+        quiet: true,   // 🪟 2026-12-23 ゆうさん「いらない」: 「オフライン中・未送信 N 件」の札は画面に出さない(貯めて後で送る動きはそのまま)。「送れない保存」(赤)だけ出る
       });
     } catch (e) { console.warn('[offline] 札を出せませんでした', e); }
     try { startOfflineGuard(); } catch (e) { console.warn('[offline] 保存の見張りを出せませんでした', e); }

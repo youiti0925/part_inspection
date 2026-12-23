@@ -12,6 +12,10 @@
 //   ・何も無い時(つながっていて未送信 0)は何も出さない。
 // ⚠読み取り(Firestore の課金)は1件も使わない。聞くのは同じ口の静的ファイルへの HEAD だけ(30〜60秒に1回・画面が見えている間だけ)。
 // ⚠押す物は 44px 以上・字は 13px 以上(現場は手袋)。
+// 🪟 2026-12-23 札がロットに被って何もできなかった(現場の PC・ゆうさん「隠されて何もできん」)。直した形:
+//   ・たたんだ札は小さく(高さ 28px・字 12px)。⚠ここだけ 44px を割る(札は知らせで、押さなくても検査は続けられる。被る方が害が大きい)。
+//   ・札が出ている間は、アプリの外枠([data-app-shell])を下から BADGE_STRIP_PX だけ縮めて、札の置き場を空ける(中身に被らない)。
+//   ・説明の窓・「未送信をファイルに保存」(offlineGuard)は、札を押した時だけ札の上に開く。画面のほかの所を押すと閉じる。
 // ============================================================================
 
 /** 使えない物の既定(アプリが上書きできる)。 */
@@ -52,6 +56,22 @@ export const decideBadge = ({ navOnline = true, probeOk = null, pending = null, 
   }
   if (failed > 0) { tone = 'failed'; text = `${text ? `${text}・` : ''}🚨 送れない保存 ${failed} 件(押して確認)`; }
   return { show: true, offline, tone, text, count, failed };
+};
+
+/** 札が出ている間、アプリの外枠を下から縮める高さ(札 28px + 下 4px + すき間 2px)。 */
+export const BADGE_STRIP_PX = 34;
+/** 札の置き場を空ける/戻す。外枠がまだ無い画面(ログインなど)では何もしない。版の印は札と重ならない様に右へ寄せる。 */
+export const reserveBadgeStrip = (doc, on) => {
+  try {
+    if (!doc || typeof doc.querySelector !== 'function') return;
+    const shell = doc.querySelector('[data-app-shell]');
+    if (shell && shell.style) shell.style.height = on ? `calc(100vh - ${BADGE_STRIP_PX}px)` : '';
+    const lab = doc.querySelector('[data-app-build-label]');
+    if (lab && lab.style) {
+      lab.style.left = on ? 'auto' : '50%'; lab.style.right = on ? '4px' : 'auto';
+      lab.style.transform = on ? 'none' : 'translateX(-50%)';
+    }
+  } catch { /* 札は落とさない */ }
 };
 
 const TONE_STYLE = {
@@ -106,12 +126,14 @@ export const probeOnce = async (url, { fetchImpl = (typeof fetch === 'function' 
  * @param probeUrl    同じ口の小さなファイル(例: アプリの根 + 'precache.json')
  * @param getPending  async () => { count: number|null, has?: boolean, failed?: number }
  * @param limits      切れている間に使えない物の説明(行の配列)
+ * @param quiet       true = 「オフライン中」「未送信 N 件」の札を画面に出さない(2026-12-23 ゆうさん「いらない」)。端末に貯めて後で送る動きと、
+ *                    切れているかの見張り(isAppOffline)は変わらない。人の手が要る「送れない保存」(赤)だけは出す。
  * @param onFailedClick 「送れない保存」を押した時(社内版の送り直しの画面など)。無ければ説明だけ出す。
  */
 export const installOfflineBadge = ({
   probeUrl, getPending, limits = DEFAULT_OFFLINE_LIMITS, onFailedClick = null,
   doc = (typeof document !== 'undefined' ? document : null), win = (typeof window !== 'undefined' ? window : null),
-  okEveryMs = 60000, offEveryMs = 15000, pendingEveryMs = 5000,
+  okEveryMs = 60000, offEveryMs = 15000, pendingEveryMs = 5000, quiet = false,
 } = {}) => {
   if (!doc || !win || !doc.body) return () => {};
   if (win.__offlineBadgeInstalled) return () => {};
@@ -131,10 +153,10 @@ export const installOfflineBadge = ({
   // ⚠置き場は「下の真ん中」。上に置くと各アプリのヘッダー(タブ・使用者選択・検索)に重なって押せなくなる
   //   (製品の 2026-08-09 の帯と同じ罠・部品のオフライン試験で実測)。最終の保存の札は左下・製品の「保存中」は右下なので真ん中を使う。
   //   iPhone/iPad の下のバー(ホームインジケータ)に掛からない様に safe-area の分だけ上げる。説明の窓は札の上に開く。
-  el.style.cssText = 'position:fixed;bottom:calc(8px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:2147483000;display:none;max-width:94vw;flex-direction:column-reverse;align-items:center;';
+  el.style.cssText = 'position:fixed;bottom:calc(4px + env(safe-area-inset-bottom, 0px));left:50%;transform:translateX(-50%);z-index:2147483000;display:none;max-width:94vw;flex-direction:column-reverse;align-items:center;';
   const btn = doc.createElement('button');
   btn.type = 'button';
-  btn.style.cssText = 'min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid;color:#fff;font-weight:900;font-size:14px;line-height:1.3;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;text-align:left;font-family:inherit;';
+  btn.style.cssText = 'height:28px;padding:0 10px;border-radius:14px;border:1px solid;color:#fff;font-weight:700;font-size:12px;line-height:1;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;text-align:left;font-family:inherit;';
   const panel = doc.createElement('div');
   panel.style.cssText = 'display:none;margin-bottom:6px;background:#fff;color:#1e293b;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:min(560px,94vw);';
   el.appendChild(btn); el.appendChild(panel);
@@ -146,8 +168,11 @@ export const installOfflineBadge = ({
     win.__appOffline = !!d.offline;   // 通信が要る機能(機番AI など)が「切れている」と言う為(isAppOffline)
     el.setAttribute('data-state', d.show ? d.tone : 'none');
     el.setAttribute('data-count', d.count === null || d.count === undefined ? '' : String(d.count));
-    if (!d.show) { el.style.display = 'none'; open = false; panel.style.display = 'none'; return; }
+    el.setAttribute('data-quiet', quiet ? '1' : '0');
+    if (!d.show || (quiet && !(d.failed > 0))) { el.style.display = 'none'; open = false; panel.style.display = 'none'; el.setAttribute('data-open', '0'); reserveBadgeStrip(doc, false); tellOpen(); return; }
     el.style.display = 'flex';
+    el.setAttribute('data-open', open ? '1' : '0');
+    reserveBadgeStrip(doc, true);
     btn.textContent = d.text;
     btn.style.cssText = btn.style.cssText.replace(/background:[^;]*;border-color:[^;]*;/, '') + (TONE_STYLE[d.tone] || TONE_STYLE.offline);
     const lines = [];
@@ -164,7 +189,22 @@ export const installOfflineBadge = ({
     if (d.failed > 0) lines.push('<b style="color:#be123c">送れない保存があります。</b>事務所(管理者)に連絡してください。消さずに端末に残してあります。');
     panel.innerHTML = lines.join('<br>');
     panel.style.display = open ? 'block' : 'none';
+    tellOpen();
   };
+  // 札の開け閉めを、同じ場所に出る物(offlineGuard の「未送信をファイルに保存」)へ知らせる。
+  let toldOpen = null;
+  const tellOpen = () => {
+    if (toldOpen === open) return;
+    toldOpen = open;
+    try { win.dispatchEvent(new Event('offline-badge-toggle')); } catch { /* 古い端末・試験 */ }
+  };
+  // 開いた窓は、画面のほかの所を押すと閉じる(開きっぱなしでロットを隠さない)。
+  const onDocDown = (ev) => {
+    if (!open) return;
+    try { if (ev && ev.target && typeof el.contains === 'function' && el.contains(ev.target)) return; } catch { /* noop */ }
+    open = false; render();
+  };
+  try { doc.addEventListener('pointerdown', onDocDown, true); } catch { /* 古い端末・試験 */ }
 
   btn.addEventListener('click', () => {
     if (pending.failed > 0 && typeof onFailedClick === 'function') { try { onFailedClick(); } catch { /* 札は落とさない */ } }
@@ -218,6 +258,8 @@ export const installOfflineBadge = ({
     dead = true; clearTimeout(probeTimer); clearTimeout(pendTimer);
     win.removeEventListener('online', onNet); win.removeEventListener('offline', onNet);
     doc.removeEventListener('visibilitychange', onNet);
+    try { doc.removeEventListener('pointerdown', onDocDown, true); } catch { /* noop */ }
+    reserveBadgeStrip(doc, false);
     try { el.remove(); } catch { /* noop */ }
     win.__offlineBadgeInstalled = false;
   };
