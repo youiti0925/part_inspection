@@ -23,7 +23,7 @@ export const ONPREM_OFFLINE_LIMITS = Object.freeze([
 ]);
 
 /**
- * 🏷 2026-12-23 画面の左下に、このアプリの版の印(<meta name="app-build">)を小さく出す。
+ * 🏷 2026-12-23 画面の下の真ん中に、このアプリの版の印(<meta name="app-build">)を小さく出す。
  *   入れ替えた後に「開いた画面の版が、入れた版と同じか」を写真で確かめる為(ゆうさんの決まり 12-23)。押せない・画面を隠さない。
  */
 export const showBuildLabel = (doc = (typeof document !== 'undefined' ? document : null)) => {
@@ -35,7 +35,7 @@ export const showBuildLabel = (doc = (typeof document !== 'undefined' ? document
     const el = doc.createElement('div');
     el.setAttribute('data-app-build-label', '1');
     el.textContent = `版 ${build}`;
-    el.style.cssText = 'position:fixed;left:4px;bottom:2px;z-index:2147482000;font-size:10px;line-height:1.2;color:#475569;background:rgba(255,255,255,.75);padding:0 4px;border-radius:4px;pointer-events:none;user-select:none;font-family:inherit;';
+    el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:2px;z-index:2147482000;white-space:nowrap;font-size:10px;line-height:1.2;color:#475569;background:rgba(255,255,255,.75);padding:0 4px;border-radius:4px;pointer-events:none;user-select:none;font-family:inherit;';
     doc.body.appendChild(el);
     return el;
   } catch { return null; }
