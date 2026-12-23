@@ -67,7 +67,8 @@ const rects = (page) => page.evaluate(() => {
 });
 const overlap = (a, b) => !!a && !!b && a.shown && b.shown && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
-const browser = await chromium.launch();
+// CHROME_PATH = その PC の Chrome/Chromium の場所(playwright の版と入っているブラウザが合わない時に渡す)
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH, args: ['--no-sandbox'] } : {});
 try {
   for (const [w, h] of [[1024, 768], [1366, 768], [820, 600]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h } });
