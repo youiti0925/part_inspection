@@ -26860,10 +26860,24 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
     }
   };
 
-  const handleStartWork = () => {
+  const handleStartWork = async () => {
+    // 入荷待ちのロットは、作業を始める時に作業予定へ移す(移さないとマップに出ない)
+    if (lot.location === 'arrival' && !(await saveAndContinue({ location: 'planned' }))) return;
     setExecutionLotId(lot.id);
     onClose();
   };
+
+  // 👀 担当を変える前に「いま誰の担当か・誰が作業中か・届いているか」を見せる(黙って担当を取らない)
+  const nextWorker = step === 'confirm-self' ? myWorker : selectedWorker;
+  const takeover = lotTakeoverInfo(lot, workers, nextWorker?.id);
+  const lotStateNotice = (step === 'confirm-self' || step === 'pick-worker') && (
+    <div data-lot-assign-state className="mb-3 space-y-1.5 text-sm font-bold">
+      {takeover.ownerName && <div className="text-slate-700">いまの担当: {takeover.ownerName}</div>}
+      {takeover.othersWorking.length > 0 && <div className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-amber-900">⚠ {takeover.othersWorking.join('・')} さんが作業中です。声をかけてから進んでください</div>}
+      {takeover.changesOwner && <div className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-amber-900">進むと、担当が {takeover.ownerName} → {nextWorker?.name} に変わります</div>}
+      {takeover.notArrived && <div className="rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-sky-900">🚚 まだ入荷待ちです。物が届いているか確かめてください</div>}
+    </div>
+  );
 
   return (
     <div className="fixed inset-0 z-[200] bg-black/50 flex items-center justify-center p-4 backdrop-blur-sm">
@@ -26874,6 +26888,8 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
           <div className="text-xl font-bold text-slate-800">{lot.model} <span className="text-base font-normal text-slate-500">({lot.orderNo})</span></div>
           <div className="text-xs text-slate-500">{lot.quantity}台 / 入荷: {lot.entryAt ? toDateShort(lot.entryAt) : '-'} / 納期: {fmtDue(lot.dueDate) || '-'}</div>
         </div>
+
+        {lotStateNotice}
 
         {/* Step 1a: 担当者本人モード - 自分で作業確認 */}
         {step === 'confirm-self' && (
@@ -26889,10 +26905,11 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
                 if (!myWorker) return;
                 // 担当者割当時は location を 'planned' に正規化 (zone ID が入った旧データも修正)
                 // ただし 'completed' なら触らない
-                const newLocation = lot.location === 'completed' ? 'completed' : 'planned';
+                // 入荷待ちは、担当を決めただけでは動かさない(まだ届いていない物が作業予定に混ざるため)
+                const newLocation = locationAfterAssign(lot);
                 const ok = await saveAndContinue({ workerId: myWorker.id, location: newLocation });
                 if (ok) setStep('pick-zone');
-              }} className="px-6 py-2 bg-emerald-600 disabled:bg-slate-300 text-white rounded font-bold shadow hover:bg-emerald-700">{busy ? '保存中…' : 'はい・進む'}</button>
+              }} className="px-6 py-2 bg-emerald-600 disabled:bg-slate-300 text-white rounded font-bold shadow hover:bg-emerald-700">{busy ? '保存中…' : takeover.changesOwner ? '担当を代わって進む' : 'はい・進む'}</button>
             </div>
           </>
         )}
@@ -26915,7 +26932,8 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
               <button onClick={async () => {
                 if (!selectedWorker) return;
                 // 担当者割当時は location を 'planned' に正規化 (zone ID が入った旧データも修正)
-                const newLocation = lot.location === 'completed' ? 'completed' : 'planned';
+                // 入荷待ちは、担当を決めただけでは動かさない(まだ届いていない物が作業予定に混ざるため)
+                const newLocation = locationAfterAssign(lot);
                 const ok = await saveAndContinue({ workerId: selectedWorker.id, location: newLocation });
                 if (ok) setStep('pick-zone');
               }} disabled={busy || !selectedWorker} className="px-6 py-2 bg-emerald-600 disabled:bg-slate-300 text-white rounded font-bold shadow hover:bg-emerald-700">{busy ? '保存中…' : '次へ'}</button>
@@ -26968,7 +26986,7 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
             <div className="flex justify-end gap-2">
               <button onClick={() => setStep('pick-zone')} className="px-4 py-2 border rounded font-bold text-slate-600 hover:bg-slate-50">戻る</button>
               <button onClick={onClose} className="px-4 py-2 bg-slate-200 text-slate-700 rounded font-bold hover:bg-slate-300" title="作業は後で開始">割当だけ・閉じる</button>
-              <button onClick={handleStartWork} className="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow hover:bg-blue-700 flex items-center gap-2"><Play className="w-4 h-4"/>作業開始</button>
+              <button disabled={busy} onClick={handleStartWork} className="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow hover:bg-blue-700 flex items-center gap-2"><Play className="w-4 h-4"/>作業開始</button>
             </div>
           </>
         )}
