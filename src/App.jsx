@@ -7846,7 +7846,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
   }, [calcResults]);
 
   // ⚠ 打ち間違いの注意(出すだけ。値も合否も変えない)
-  const cautions = useMemo(() => findMeasureCautions({ inputs, values, pastValues: (pastData || []).map(d => d?.values) }), [inputs, values, pastData]);
+  const cautions = findMeasureCautions({ inputs, values, pastValues: (pastData || []).map(d => d?.values) });
   const cautionIds = new Set(cautions.map(c => c.id));
 
   const advanceInput = () => {
