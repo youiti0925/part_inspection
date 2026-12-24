@@ -223,6 +223,9 @@ import { JuggleGuide } from './workscreen/JuggleGuide.jsx';
 import { DefectPhotoMarkEditor, MarkedPhoto } from './workscreen/DefectPhotoMarks.jsx';
 // ⏱ 終わっていない工程を「該当なし」で閉じる時、時間・NG・写真を落とさない(製品検査 src/domain/skipKeepingRecord.js と md5 一致の写し)
 import { skipTaskKeepingRecord } from './domain/skipKeepingRecord.js';
+import { cautionText, countOverwrites, findMeasureCautions, nearLimitOf, newFinalTranscripts } from './domain/measureCaution.js';
+import { lotTakeoverInfo, locationAfterAssign } from './domain/lotTakeover.js';
+import { incompleteCloseInfo, isClosedIncomplete, reopenIncompleteTasks } from './domain/incompleteClose.js';
 // 🖐 順序実行の「済・動いている・次の一手」(製品検査 src/domain/seqScreen.js と md5 一致の写し)
 import { seqTaskKeyOf, seqTaskOf, seqMovesOf, seqStatusGridOf, seqNextOf, seqWhileAutoOf, seqRemainingOf, seqAreasOf, seqPresetOf, seqIsSettled, seqIsRunning, SEQ_PRESETS } from './domain/seqScreen.js';
 // 🖐 順序実行の作業画面の部品(製品検査 src/workscreen/SeqParts.jsx と1バイト同じ写し)
@@ -7779,6 +7782,11 @@ const TemplateEditor = ({ template, onSave, onCancel, customLayouts = {}, onSave
   );
 };
 
+// 合格だが規格の端に近い時の札(合否は変えない)
+const NearLimitChip = ({ side }) => (
+  <span data-near-limit={side} className="shrink-0 rounded border border-amber-400 bg-amber-100 px-1.5 text-xs font-bold text-amber-900" title="合格ですが、規格の端に近い値です">{side === 'upper' ? '上' : '下'}の端に近い</span>
+);
+
 const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData, lot, comboPresets = [], voiceAssistantActive = false, splitLayout = false }) => {
   const [activeInputIdx, setActiveInputIdx] = useState(0);
   const [isListening, setIsListening] = useState(false);
@@ -7837,6 +7845,10 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
     return calcResults.every(cr => cr.isOk === true || cr.isOk === null);
   }, [calcResults]);
 
+  // ⚠ 打ち間違いの注意(出すだけ。値も合否も変えない)
+  const cautions = useMemo(() => findMeasureCautions({ inputs, values, pastValues: (pastData || []).map(d => d?.values) }), [inputs, values, pastData]);
+  const cautionIds = new Set(cautions.map(c => c.id));
+
   const advanceInput = () => {
     if (activeInputIdx < inputs.length - 1) {
       setActiveInputIdx(prev => prev + 1);
@@ -7871,6 +7883,10 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
     }
   };
 
+  // 音声の受け口は始めた時の写しを持ち続けるので、いつも最新の欄・値・動きをここから読む
+  const voiceLatestRef = useRef({});
+  useEffect(() => { voiceLatestRef.current = { activeInput, advanceInput, previousInput, handleInputChange, onComplete }; });
+
   const startVoice = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { alert('このブラウザは音声入力に対応していません'); return; }
@@ -7885,15 +7901,19 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
     recognition.interimResults = true;
     recognitionRef.current = recognition;
     recognition.onresult = (event) => {
-      const transcript = Array.from(event.results).map(r => r[0].transcript).join('');
-      setVoiceTranscript(transcript);
-      if (/次へ|次|つぎ/.test(transcript)) { advanceInput(); return; }
-      if (/戻る|もどる|前/.test(transcript)) { previousInput(); return; }
-      if (/完了|かんりょう|OK|オーケー/.test(transcript)) { if (onComplete) onComplete(); return; }
-      const num = parseJapaneseNumber(transcript);
-      if (num !== null && activeInput) {
-        handleInputChange(activeInput.id, num);
-        setTimeout(advanceInput, 500);
+      setVoiceTranscript(Array.from(event.results).slice(event.resultIndex || 0).map(r => r[0].transcript).join(''));
+      // 言い終わった言葉を1つずつ読む(以前は最初からの言葉を全部つないで読み、2つ目の数字が1つ目の欄に混ざっていた)
+      for (const said of newFinalTranscripts(event)) {
+        const v = voiceLatestRef.current;
+        if (/次へ|次|つぎ/.test(said)) { v.advanceInput(); return; }
+        if (/戻る|もどる|前/.test(said)) { v.previousInput(); return; }
+        if (/完了|かんりょう|OK|オーケー/i.test(said)) { if (v.onComplete) v.onComplete(); return; }
+        const num = parseJapaneseNumber(said);
+        if (num !== null && v.activeInput) {
+          v.handleInputChange(v.activeInput.id, num);
+          v.advanceInput();
+          return;
+        }
       }
     };
     recognition.onerror = () => { setIsListening(false); };
@@ -8027,6 +8047,11 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
         const hasQsDefaults = qsDefaults && Object.values(qsDefaults).some(v => v !== '' && v !== null && v !== undefined);
         const hasPast = Array.isArray(pastData) && pastData.length > 0 && pastData[0]?.values;
         if (!hasQsDefaults && !hasPast) return null;
+        // もう測った値がある時は、上書きする前に聞く(押し間違いで測った値が消えていた)
+        const confirmOverwrite = (next) => {
+          const n = countOverwrites(values, next, inputs);
+          return !n || confirm(`もう入っている ${n}か所の値が変わります。\n上書きしてよいですか？`);
+        };
         const applyQsDefaults = () => {
           if (!hasQsDefaults) return;
           const next = { ...values };
@@ -8034,6 +8059,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
             const v = qsDefaults[inp.id];
             if (v !== undefined && v !== '' && v !== null) next[inp.id] = v;
           });
+          if (!confirmOverwrite(next)) return;
           onChange(next);
         };
         const applyPast = () => {
@@ -8044,6 +8070,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
             const v = past[inp.id];
             if (v !== undefined && v !== '' && v !== null) next[inp.id] = v;
           });
+          if (!confirmOverwrite(next)) return;
           onChange(next);
         };
         return (
@@ -8075,7 +8102,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
       })()}
 
       {!splitLayout && (
-        <div className="mt-2 grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
+        <div className="mt-2 grid grid-cols-2 gap-1.5 max-h-60 overflow-y-auto">
           {inputs.map((inp, idx) => {
             const val = values[inp.id];
             const isActive = idx === activeInputIdx;
@@ -8084,7 +8111,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
             const isCombobox = inp.inputType === 'combobox' && comboValues.length > 0;
             const isFilled = isCombobox ? (val !== '' && val != null) : (val !== '' && val != null && !isNaN(Number(val)));
             return (
-              <div key={inp.id} className={`flex items-center gap-1.5 px-2 py-1 rounded border ${isActive ? 'border-blue-400 ring-1 ring-blue-200 bg-white' : isFilled ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'}`}>
+              <div key={inp.id} className={`flex items-center gap-1.5 px-2 py-1 rounded border ${cautionIds.has(inp.id) ? 'border-amber-500 ring-1 ring-amber-300 bg-amber-50' : isActive ? 'border-blue-400 ring-1 ring-blue-200 bg-white' : isFilled ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'}`}>
                 <span className="text-xs font-bold text-slate-700 w-12 truncate shrink-0">{inp.label}</span>
                 {isCombobox ? (
                   <select
@@ -8092,7 +8119,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                     value={comboValues.includes(val) ? val : ''}
                     onChange={e => handleInputChange(inp.id, e.target.value)}
                     onFocus={() => setActiveInputIdx(idx)}
-                    className="flex-1 min-w-0 h-8 text-sm text-center font-mono font-bold rounded border bg-white outline-none"
+                    className="flex-1 min-w-0 h-11 text-base text-center font-mono font-bold rounded border bg-white outline-none"
                   >
                     <option value="">--</option>
                     {comboValues.map((pv, pi) => <option key={pi} value={pv}>{pv}</option>)}
@@ -8107,13 +8134,20 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                     onChange={e => handleInputChange(inp.id, e.target.value)}
                     onFocus={() => setActiveInputIdx(idx)}
                     onKeyDown={e => handleKeyDown(e, idx)}
-                    className="flex-1 min-w-0 h-8 text-sm text-center font-mono font-bold rounded border bg-white outline-none"
+                    className="flex-1 min-w-0 h-11 text-base text-center font-mono font-bold rounded border bg-white outline-none"
                     placeholder="--"
                   />
                 )}
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* 入れている途中で欄が動かないように、欄の下に出す */}
+      {cautions.length > 0 && (
+        <div data-measure-caution role="status" className="mt-2 rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
+          {cautions.map(c => <div key={c.id}>⚠ {cautionText(c)}</div>)}
         </div>
       )}
 
@@ -8160,6 +8194,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                 <>
                   <div className="flex items-center justify-between gap-1 mb-0.5">
                     <span className="text-xs font-bold text-slate-700 truncate">{cr.label}</span>
+                    {nearLimitOf(cr) && <NearLimitChip side={nearLimitOf(cr)} />}
                     {cr.result !== null && cr.isOk !== null && (
                       <span className={`px-1.5 py-0 rounded text-xs font-black shrink-0 ${cr.isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                         {cr.isOk ? 'OK' : 'NG'}
@@ -8182,6 +8217,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                     <span className="text-xs text-slate-500 shrink-0">{cr.unit}</span>
                     <span className="text-xs text-slate-400 shrink-0">{rangeText}</span>
                   </div>
+                  {nearLimitOf(cr) && <NearLimitChip side={nearLimitOf(cr)} />}
                   {cr.result !== null && cr.isOk !== null && (
                     <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${cr.isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                       {cr.isOk ? 'OK' : 'NG'}
