@@ -12403,6 +12403,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     const task = tasks[key] || {};
     const isNG = task.status === 'ng';
     const isReworkDone = task.status === 'rework-done';
+    const isReworking = task.status === 'reworking';
     // ロット1回キー(`stepId-lot-k`)は台番号ではなく回数として表示する
     const isLotKey = LOT_ONCE_RE.test(key);
     const unitLabel = isLotKey ? `${completedTaskMenu.unitIdx + 1}回目` : `#${completedTaskMenu.unitIdx + 1}`;
@@ -12410,12 +12411,15 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
       <div className="fixed inset-0 z-[300] bg-black/50 flex items-center justify-center p-4" onClick={() => setCompletedTaskMenu(null)}>
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden" onClick={e => e.stopPropagation()}>
           <div className="bg-slate-800 text-white p-3 text-center font-bold">
-            <div>{unitLabel} — {task.status === 'waiting' ? '未着手' : task.status === 'skipped' ? '該当なし' : task.status === 'paused' ? '一時停止中' : isNG ? 'NG判定済み' : isReworkDone ? '修正完了' : '完了済み'}</div>
+            <div>{unitLabel} — {task.status === 'waiting' ? '未着手' : task.status === 'skipped' ? '該当なし' : task.status === 'paused' ? '一時停止中' : isNG ? 'NG判定済み' : isReworking ? '修正作業中' : isReworkDone ? '修正完了' : '完了済み'}</div>
             {task.ngReason && (
               <div className="text-xs font-normal bg-red-900/40 mt-1.5 px-2 py-0.5 rounded inline-block">{isNG ? '理由' : 'NG理由(修正済)'}: {task.ngReason}</div>
             )}
           </div>
           <div className="p-4 space-y-2">
+            {isReworking && (
+              <button onClick={() => { toggleTask(completedTaskMenu.stepIdx, completedTaskMenu.unitIdx); setCompletedTaskMenu(null); }} className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-white font-black text-base flex items-center justify-center gap-2"><CheckCircle2 className="w-5 h-5"/> 修正完了</button>
+            )}
             {(task.status === 'completed') && (
               <>
                 <button onClick={() => handleTaskMenuAction('continue')} className="w-full py-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl text-blue-700 font-bold text-sm flex items-center justify-center gap-2"><PlayCircle className="w-5 h-5"/> 作業の続き</button>
