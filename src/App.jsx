@@ -31815,6 +31815,13 @@ const MonthlyReportView = ({ lots = [], workers = [], settings = {}, customTarge
 };
 
 // 🏷 settings は 品目名簿(品目コード → 品名)を引くために受け取る(2026-09-21)。
+// 未完了のまま完了にしたロットの札(理由と責任者も出す)。以前は記録に残るだけで、履歴の画面のどこにも出ていなかった。
+const IncompleteBadge = ({ lot }) => {
+  const info = incompleteCloseInfo(lot);
+  if (!info.count) return null;
+  return <div data-history-incomplete className="mt-0.5 w-fit max-w-full rounded border border-amber-300 bg-amber-50 px-1.5 py-1 text-xs font-bold text-amber-900">⚠ 未完了 {info.count}件のまま完了{info.reason ? `（${info.reason}）` : ''}{info.by ? ` ${info.by}` : ''}</div>;
+};
+
 const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEditLot, onDeleteLot }) => {
   const completedLots = lots.filter(l => l.location === 'completed' || l.status === 'completed');
   const [viewMode, setViewMode] = useState('grid');
@@ -31866,9 +31873,11 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
   const hasMore = allSortedCompletedLots.length > displayLimit;
 
   const downloadCSV = () => {
-    const headers = ['完了日時', '品目コード', '指図番号', 'ユニットNo', 'カテゴリ', '検査項目', '結果', '作業者', '実績時間(秒)', '目標時間(秒)', '達成率(%)'];
+    const headers = ['完了日時', '品目コード', '指図番号', 'ユニットNo', 'カテゴリ', '検査項目', '結果', '作業者', '実績時間(秒)', '目標時間(秒)', '達成率(%)', '未完了の理由', '未完了の責任者'];
     const rows = [];
-    sortedCompletedLots.forEach(lot => {
+    const openInfo = (t) => isClosedIncomplete(t) ? [t.skipReason || '', t.skipBy || ''] : ['', ''];
+    // 画面に出している100件だけでなく、絞り込みに合う物を全部書き出す
+    allSortedCompletedLots.forEach(lot => {
       const d = new Date(compMs(lot) || Date.now());
       const dateStr = isNaN(d.getTime()) ? '-' : d.toLocaleString();
       (lot.steps || []).forEach((step, sIdx) => {
@@ -31879,7 +31888,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
             if (task?.status === 'completed' || task?.status === 'skipped') {
               const eff = task.duration > 0 ? Math.round(((step.targetTime || 60) / task.duration) * 100) : 0;
               const wName = workers.find(w => w.id === task.workerId)?.name || task.workerName || '-';
-              rows.push([dateStr, lot.model, lot.orderNo, `回${k + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff]);
+              rows.push([dateStr, lot.model, lot.orderNo, `回${k + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff, ...openInfo(task)]);
             }
           });
           return;
@@ -31889,7 +31898,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
           if (task?.status === 'completed' || task?.status === 'skipped') {
             const eff = task.duration > 0 ? Math.round(((step.targetTime || 60) / task.duration) * 100) : 0;
             const wName = workers.find(w => w.id === task.workerId)?.name || task.workerName || '-';
-            rows.push([dateStr, lot.model, lot.orderNo, `#${i + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff]);
+            rows.push([dateStr, lot.model, lot.orderNo, `#${i + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff, ...openInfo(task)]);
           }
         }
       });
@@ -32072,6 +32081,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                   </div>
                 </div>
                 <div className="text-sm text-slate-600">指図: <span className="font-bold">{lot.orderNo}</span> | <span className="bg-slate-100 px-1.5 rounded">{lot.quantity}台</span></div>
+                <IncompleteBadge lot={lot} />
                 {/* P082: どのテンプレで検査したか(製品 App.jsx:43955 と同じ札) */}
                 <div className="flex items-center gap-1 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded px-1.5 py-1 w-fit max-w-full" title={templates?.find(t => t.id === lot.templateId)?.name || ''} data-history-card-template>
                   <ClipboardList className="w-3.5 h-3.5 shrink-0" />
@@ -32085,9 +32095,9 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                   <span>{compMs(lot) ? new Date(compMs(lot)).toLocaleString() : '-'}</span>
                   <button onClick={async (e) => {
                     e.stopPropagation();
-                    if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。`)) return;
+                    if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。${incompleteCloseInfo(lot).count ? `\n\n未完了のまま閉じた ${incompleteCloseInfo(lot).count}件は、「まだ」の状態に戻します。` : ''}`)) return;
                     // 🚨 P014(製品 SS-201 と同じ形): 失敗したら押した人に知らせる。黙って完了のまま残さない。
-                    const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: lot.mapZoneId ? 'planned' : 'arrival', completedAt: null }));
+                    const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: 'planned', completedAt: null, ...(incompleteCloseInfo(lot).count ? { tasks: reopenIncompleteTasks(lot), incompleteReason: null, incompleteResponsible: null } : {}) }));
                     if (!mayCloseAfterSave(r)) { alert(SAVE_REFUSED_MESSAGE); return; }
                   }} className="text-xs bg-amber-100 text-amber-700 hover:bg-amber-200 min-h-11 px-2 rounded font-bold flex items-center gap-1 shrink-0" title="完了を取り消して検査リストへ戻す"><RotateCcw className="w-3 h-3"/> 検査リストへ復帰</button>
                 </div>
@@ -32114,7 +32124,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                   return (
                   <tr key={lot.id} className="hover:bg-slate-50 transition-colors">
                     <td className="p-3 text-slate-500 text-xs whitespace-nowrap">{compMs(lot) ? new Date(compMs(lot)).toLocaleString() : '-'}</td>
-                    <td className="p-3 font-bold text-slate-800">{lot.orderNo}</td>
+                    <td className="p-3 font-bold text-slate-800">{lot.orderNo}<IncompleteBadge lot={lot} /></td>
                     <td className="p-3 font-bold text-slate-700">
                       {lot.model}
                       {/* 🏷 品名(品目テキスト)。品目コードだけでは何の部品か分からない(2026-09-21 清水さん) */}
@@ -32130,9 +32140,9 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                       <div className="flex justify-end gap-1.5">
                         <button onClick={() => setViewGridLot(lot)} className="p-1.5 border rounded hover:bg-indigo-50 text-indigo-600 bg-white transition-colors" title="作業表で見る（工程×台）"><LayoutGrid className="w-4 h-4" /></button>
                         <button onClick={async () => {
-                          if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。`)) return;
+                          if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。${incompleteCloseInfo(lot).count ? `\n\n未完了のまま閉じた ${incompleteCloseInfo(lot).count}件は、「まだ」の状態に戻します。` : ''}`)) return;
                           // 🚨 P014: 上のカードと必ず同じ形(片方だけ直すと「表からは戻せない」が残る)
-                          const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: lot.mapZoneId ? 'planned' : 'arrival', completedAt: null }));
+                          const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: 'planned', completedAt: null, ...(incompleteCloseInfo(lot).count ? { tasks: reopenIncompleteTasks(lot), incompleteReason: null, incompleteResponsible: null } : {}) }));
                           if (!mayCloseAfterSave(r)) { alert(SAVE_REFUSED_MESSAGE); return; }
                         }} className="p-1.5 border rounded hover:bg-amber-50 text-amber-600 bg-white transition-colors" title="検査リストへ復帰（完了を取り消す）"><RotateCcw className="w-4 h-4" /></button>
                         <button onClick={() => setReportLot(lot)} className="p-1.5 border rounded hover:bg-green-50 text-green-600 bg-white transition-colors" title="成績表プレビュー"><Printer className="w-4 h-4" /></button>
