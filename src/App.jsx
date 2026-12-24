@@ -37124,11 +37124,11 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        )}
        {!EMBED_MAP && (
        <div className={`${chromeBoxCls} z-50`} style={chromeRows} data-chrome="header"><div className="overflow-hidden">{/* 📐 ⤢広く使う の間は 1fr→0fr で畳む(製品と同じ入れ物) */}
-       <header data-fs="header" className="h-14 bg-slate-800 text-white flex items-center justify-between px-6 shadow-md z-50 shrink-0">
-         <div className="flex items-center gap-3">
+       <header data-fs="header" className="h-14 bg-slate-800 text-white flex items-center justify-between gap-2 px-3 min-[1440px]:px-6 shadow-md z-50 shrink-0 overflow-x-auto">
+         <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
            <div className="bg-blue-600 p-1.5 rounded"><Layout className="w-5 h-5 text-white" /></div>
            <h1 className="font-bold text-base tracking-tight whitespace-nowrap">部品検査</h1>
-           <div className="h-6 w-px bg-slate-600 mx-1"/>
+           <div className="h-6 w-px bg-slate-600 mx-1 hidden min-[1440px]:block"/>
            {currentUserName ? (
              <div className="flex items-center gap-1.5 bg-slate-700 rounded-full pl-2 pr-1 py-0.5">
                <User className="w-3.5 h-3.5 text-emerald-400"/>
@@ -37145,7 +37145,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
              </select>
            )}
          </div>
-         <div className="flex items-center gap-4">
+         <div className="flex items-center gap-2 min-[1440px]:gap-4 shrink-0">
            <div className="flex bg-slate-200 p-1 rounded-lg">
               {[
                 { id: 'main', label: '現場マップ', icon: MapIcon },
@@ -37160,14 +37160,14 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
                 <button
                   key={tab.id}
                   onClick={() => { setActiveTab(tab.id); setViewMode('dashboard'); }}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-bold transition-all ${(TAB_PARENT[activeTab] || activeTab) === tab.id ? 'bg-white shadow text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
+                  className={`flex items-center gap-2 px-2 min-[1440px]:px-3 py-1.5 min-h-10 rounded-md text-sm font-bold whitespace-nowrap transition-all ${(TAB_PARENT[activeTab] || activeTab) === tab.id ? 'bg-white shadow text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
                 >
-                  <tab.icon className="w-4 h-4" /> {tab.label}
+                  <tab.icon className="w-4 h-4 hidden min-[1440px]:block" /> {tab.label}
                   {tab.id === 'contact' && <span className="relative inline-block w-0 h-4"><ContactTabBadge hub={contactHub} /></span>}
                 </button>
               ))}
            </div>
-           <div className="flex items-center gap-1">
+           <div className="flex items-center gap-1 shrink-0 sticky right-0 bg-slate-800 pl-1">
              {/* 💡 P028 アプリへの要望・不具合。設定でOFFにしたら入口ごと消える */}
              {feedbackConfigOf(contactShared).enabled && <FeedbackButton compact onClick={() => setFeedbackOpen(true)} />}
              {/* 🚚 P142 これから来るもの(到着予定の一覧)。連絡を入れている時だけ */}
