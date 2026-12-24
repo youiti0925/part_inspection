@@ -9067,6 +9067,16 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
       const now0 = tasksRef.current[k] || {};
       restored[k] = { ...restored[k], redoReset: { at: undoAt, why: 'undo', before: Number(now0.duration) || 0, firstStartTime: now0.firstStartTime || null } };
     }
+    // 押す前に記録が無かった台は「未着手」と書いて戻す。鍵ごと抜くだけだとサーバには「作業中」が残り、
+    //   画面では取り消せたのに、次に開くと時計が回っていた。
+    const rowMatch = /^(?:skiprow|batch-start|batch)-(\d+)$/.exec(String(k || ''));
+    const rowStep = rowMatch ? localSteps[Number(rowMatch[1])] : null;
+    for (const [tk, now0] of Object.entries(tasksRef.current || {})) {
+      if (restored[tk] || !now0) continue;
+      if (tk !== k && !(rowStep?.id && tk.startsWith(`${rowStep.id}-`))) continue;
+      restored[tk] = { status: 'waiting', duration: 0, startTime: null, firstStartTime: null, endTime: null, batchOwner: null, batchStartedAt: null,
+        redoReset: { at: undoAt, why: 'undo', before: Number(now0.duration) || 0, firstStartTime: now0.firstStartTime || null } };
+    }
     setTasks(restored);
     if (pendingUndo.previousBatchStartTimes !== undefined) {
       setBatchStartTimes(pendingUndo.previousBatchStartTimes);
@@ -12158,7 +12168,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
 
     setTasks(newTasks);
     onSave({ tasks: newTasks, status: 'processing' });
-    startUndoTimer({ key, type: 'task', previousTasks });
+    startUndoTimer({ key, type: 'task', previousTasks, verb: ({ skip: '該当なしに', ng: 'NGに' })[action] || '変更' });
     setCompletedTaskMenu(null);
   };
 
@@ -12193,7 +12203,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     }
     setTasks(newTasks);
     onSave({ tasks: newTasks, status: 'processing' });
-    startUndoTimer({ key: `skiprow-${stepIdx}`, type: 'task', previousTasks });
+    startUndoTimer({ key: `skiprow-${stepIdx}`, type: 'task', previousTasks, verb: anySkipped ? '該当なしを解除' : '該当なしに' });
   };
 
   // まとめて開始ボタンのハンドラ。
