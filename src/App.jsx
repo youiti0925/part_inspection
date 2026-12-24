@@ -223,6 +223,9 @@ import { JuggleGuide } from './workscreen/JuggleGuide.jsx';
 import { DefectPhotoMarkEditor, MarkedPhoto } from './workscreen/DefectPhotoMarks.jsx';
 // ⏱ 終わっていない工程を「該当なし」で閉じる時、時間・NG・写真を落とさない(製品検査 src/domain/skipKeepingRecord.js と md5 一致の写し)
 import { skipTaskKeepingRecord } from './domain/skipKeepingRecord.js';
+import { cautionText, countOverwrites, findMeasureCautions, nearLimitOf, newFinalTranscripts } from './domain/measureCaution.js';
+import { lotTakeoverInfo, locationAfterAssign } from './domain/lotTakeover.js';
+import { incompleteCloseInfo, isClosedIncomplete, reopenIncompleteTasks } from './domain/incompleteClose.js';
 // 🖐 順序実行の「済・動いている・次の一手」(製品検査 src/domain/seqScreen.js と md5 一致の写し)
 import { seqTaskKeyOf, seqTaskOf, seqMovesOf, seqStatusGridOf, seqNextOf, seqWhileAutoOf, seqRemainingOf, seqAreasOf, seqPresetOf, seqIsSettled, seqIsRunning, SEQ_PRESETS } from './domain/seqScreen.js';
 // 🖐 順序実行の作業画面の部品(製品検査 src/workscreen/SeqParts.jsx と1バイト同じ写し)
@@ -7779,6 +7782,11 @@ const TemplateEditor = ({ template, onSave, onCancel, customLayouts = {}, onSave
   );
 };
 
+// 合格だが規格の端に近い時の札(合否は変えない)
+const NearLimitChip = ({ side }) => (
+  <span data-near-limit={side} className="shrink-0 rounded border border-amber-400 bg-amber-100 px-1.5 text-xs font-bold text-amber-900" title="合格ですが、規格の端に近い値です">{side === 'upper' ? '上' : '下'}の端に近い</span>
+);
+
 const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData, lot, comboPresets = [], voiceAssistantActive = false, splitLayout = false }) => {
   const [activeInputIdx, setActiveInputIdx] = useState(0);
   const [isListening, setIsListening] = useState(false);
@@ -7837,6 +7845,10 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
     return calcResults.every(cr => cr.isOk === true || cr.isOk === null);
   }, [calcResults]);
 
+  // ⚠ 打ち間違いの注意(出すだけ。値も合否も変えない)
+  const cautions = findMeasureCautions({ inputs, values, pastValues: (pastData || []).map(d => d?.values) });
+  const cautionIds = new Set(cautions.map(c => c.id));
+
   const advanceInput = () => {
     if (activeInputIdx < inputs.length - 1) {
       setActiveInputIdx(prev => prev + 1);
@@ -7871,6 +7883,10 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
     }
   };
 
+  // 音声の受け口は始めた時の写しを持ち続けるので、いつも最新の欄・値・動きをここから読む
+  const voiceLatestRef = useRef({});
+  useEffect(() => { voiceLatestRef.current = { activeInput, advanceInput, previousInput, handleInputChange, onComplete }; });
+
   const startVoice = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { alert('このブラウザは音声入力に対応していません'); return; }
@@ -7885,15 +7901,19 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
     recognition.interimResults = true;
     recognitionRef.current = recognition;
     recognition.onresult = (event) => {
-      const transcript = Array.from(event.results).map(r => r[0].transcript).join('');
-      setVoiceTranscript(transcript);
-      if (/次へ|次|つぎ/.test(transcript)) { advanceInput(); return; }
-      if (/戻る|もどる|前/.test(transcript)) { previousInput(); return; }
-      if (/完了|かんりょう|OK|オーケー/.test(transcript)) { if (onComplete) onComplete(); return; }
-      const num = parseJapaneseNumber(transcript);
-      if (num !== null && activeInput) {
-        handleInputChange(activeInput.id, num);
-        setTimeout(advanceInput, 500);
+      setVoiceTranscript(Array.from(event.results).slice(event.resultIndex || 0).map(r => r[0].transcript).join(''));
+      // 言い終わった言葉を1つずつ読む(以前は最初からの言葉を全部つないで読み、2つ目の数字が1つ目の欄に混ざっていた)
+      for (const said of newFinalTranscripts(event)) {
+        const v = voiceLatestRef.current;
+        if (/次へ|次|つぎ/.test(said)) { v.advanceInput(); return; }
+        if (/戻る|もどる|前/.test(said)) { v.previousInput(); return; }
+        if (/完了|かんりょう|OK|オーケー/i.test(said)) { if (v.onComplete) v.onComplete(); return; }
+        const num = parseJapaneseNumber(said);
+        if (num !== null && v.activeInput) {
+          v.handleInputChange(v.activeInput.id, num);
+          v.advanceInput();
+          return;
+        }
       }
     };
     recognition.onerror = () => { setIsListening(false); };
@@ -8027,6 +8047,11 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
         const hasQsDefaults = qsDefaults && Object.values(qsDefaults).some(v => v !== '' && v !== null && v !== undefined);
         const hasPast = Array.isArray(pastData) && pastData.length > 0 && pastData[0]?.values;
         if (!hasQsDefaults && !hasPast) return null;
+        // もう測った値がある時は、上書きする前に聞く(押し間違いで測った値が消えていた)
+        const confirmOverwrite = (next) => {
+          const n = countOverwrites(values, next, inputs);
+          return !n || confirm(`もう入っている ${n}か所の値が変わります。\n上書きしてよいですか？`);
+        };
         const applyQsDefaults = () => {
           if (!hasQsDefaults) return;
           const next = { ...values };
@@ -8034,6 +8059,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
             const v = qsDefaults[inp.id];
             if (v !== undefined && v !== '' && v !== null) next[inp.id] = v;
           });
+          if (!confirmOverwrite(next)) return;
           onChange(next);
         };
         const applyPast = () => {
@@ -8044,6 +8070,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
             const v = past[inp.id];
             if (v !== undefined && v !== '' && v !== null) next[inp.id] = v;
           });
+          if (!confirmOverwrite(next)) return;
           onChange(next);
         };
         return (
@@ -8075,7 +8102,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
       })()}
 
       {!splitLayout && (
-        <div className="mt-2 grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto">
+        <div className="mt-2 grid grid-cols-2 gap-1.5 max-h-60 overflow-y-auto">
           {inputs.map((inp, idx) => {
             const val = values[inp.id];
             const isActive = idx === activeInputIdx;
@@ -8084,7 +8111,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
             const isCombobox = inp.inputType === 'combobox' && comboValues.length > 0;
             const isFilled = isCombobox ? (val !== '' && val != null) : (val !== '' && val != null && !isNaN(Number(val)));
             return (
-              <div key={inp.id} className={`flex items-center gap-1.5 px-2 py-1 rounded border ${isActive ? 'border-blue-400 ring-1 ring-blue-200 bg-white' : isFilled ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'}`}>
+              <div key={inp.id} className={`flex items-center gap-1.5 px-2 py-1 rounded border ${cautionIds.has(inp.id) ? 'border-amber-500 ring-1 ring-amber-300 bg-amber-50' : isActive ? 'border-blue-400 ring-1 ring-blue-200 bg-white' : isFilled ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200 bg-white'}`}>
                 <span className="text-xs font-bold text-slate-700 w-12 truncate shrink-0">{inp.label}</span>
                 {isCombobox ? (
                   <select
@@ -8092,7 +8119,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                     value={comboValues.includes(val) ? val : ''}
                     onChange={e => handleInputChange(inp.id, e.target.value)}
                     onFocus={() => setActiveInputIdx(idx)}
-                    className="flex-1 min-w-0 h-8 text-sm text-center font-mono font-bold rounded border bg-white outline-none"
+                    className="flex-1 min-w-0 h-11 text-base text-center font-mono font-bold rounded border bg-white outline-none"
                   >
                     <option value="">--</option>
                     {comboValues.map((pv, pi) => <option key={pi} value={pv}>{pv}</option>)}
@@ -8107,13 +8134,20 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                     onChange={e => handleInputChange(inp.id, e.target.value)}
                     onFocus={() => setActiveInputIdx(idx)}
                     onKeyDown={e => handleKeyDown(e, idx)}
-                    className="flex-1 min-w-0 h-8 text-sm text-center font-mono font-bold rounded border bg-white outline-none"
+                    className="flex-1 min-w-0 h-11 text-base text-center font-mono font-bold rounded border bg-white outline-none"
                     placeholder="--"
                   />
                 )}
               </div>
             );
           })}
+        </div>
+      )}
+
+      {/* 入れている途中で欄が動かないように、欄の下に出す */}
+      {cautions.length > 0 && (
+        <div data-measure-caution role="status" className="mt-2 rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
+          {cautions.map(c => <div key={c.id}>⚠ {cautionText(c)}</div>)}
         </div>
       )}
 
@@ -8160,6 +8194,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                 <>
                   <div className="flex items-center justify-between gap-1 mb-0.5">
                     <span className="text-xs font-bold text-slate-700 truncate">{cr.label}</span>
+                    {nearLimitOf(cr) && <NearLimitChip side={nearLimitOf(cr)} />}
                     {cr.result !== null && cr.isOk !== null && (
                       <span className={`px-1.5 py-0 rounded text-xs font-black shrink-0 ${cr.isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                         {cr.isOk ? 'OK' : 'NG'}
@@ -8182,6 +8217,7 @@ const MeasurementInputPanel = ({ config, values, onChange, onComplete, pastData,
                     <span className="text-xs text-slate-500 shrink-0">{cr.unit}</span>
                     <span className="text-xs text-slate-400 shrink-0">{rangeText}</span>
                   </div>
+                  {nearLimitOf(cr) && <NearLimitChip side={nearLimitOf(cr)} />}
                   {cr.result !== null && cr.isOk !== null && (
                     <span className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 ${cr.isOk ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
                       {cr.isOk ? 'OK' : 'NG'}
@@ -9030,6 +9066,16 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     if (k && restored[k]) {
       const now0 = tasksRef.current[k] || {};
       restored[k] = { ...restored[k], redoReset: { at: undoAt, why: 'undo', before: Number(now0.duration) || 0, firstStartTime: now0.firstStartTime || null } };
+    }
+    // 押す前に記録が無かった台は「未着手」と書いて戻す。鍵ごと抜くだけだとサーバには「作業中」が残り、
+    //   画面では取り消せたのに、次に開くと時計が回っていた。
+    const rowMatch = /^(?:skiprow|batch-start|batch)-(\d+)$/.exec(String(k || ''));
+    const rowStep = rowMatch ? localSteps[Number(rowMatch[1])] : null;
+    for (const [tk, now0] of Object.entries(tasksRef.current || {})) {
+      if (restored[tk] || !now0) continue;
+      if (tk !== k && !(rowStep?.id && tk.startsWith(`${rowStep.id}-`))) continue;
+      restored[tk] = { status: 'waiting', duration: 0, startTime: null, firstStartTime: null, endTime: null, batchOwner: null, batchStartedAt: null,
+        redoReset: { at: undoAt, why: 'undo', before: Number(now0.duration) || 0, firstStartTime: now0.firstStartTime || null } };
     }
     setTasks(restored);
     if (pendingUndo.previousBatchStartTimes !== undefined) {
@@ -12122,29 +12168,33 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
 
     setTasks(newTasks);
     onSave({ tasks: newTasks, status: 'processing' });
-    startUndoTimer({ key, type: 'task', previousTasks });
+    startUndoTimer({ key, type: 'task', previousTasks, verb: ({ skip: '該当なしに', ng: 'NGに' })[action] || '変更' });
     setCompletedTaskMenu(null);
   };
 
   // 工程ごと「該当なし」: その工程の全台を該当なしにする。既に該当なしがあれば解除して未着手へ戻す。
-  const handleSkipRow = (stepIdx) => {
+  // mode: 'skip' | 'unskip' を渡すとその向きだけ行う(カード表示のボタン)。無ければ今の状態から決める(表の行)。
+  const handleSkipRow = (stepIdx, mode = null) => {
     const step = localSteps[stepIdx];
     // ロット1回工程: 台数ではなく回数キー(lot-k)を対象にする
     const qtyN = step?.lotOnce ? lotOnceCountOf(tasks, step) : (lot.quantity || 1);
     const keyOf = (u) => step?.lotOnce ? `${step.id}-lot-${u}` : (step?.id ? `${step.id}-${u}` : `${stepIdx}-${u}`);
     const previousTasks = { ...tasks };
     const newTasks = { ...tasks };
-    const anySkipped = Array.from({ length: qtyN }).some((_, u) => (tasks[keyOf(u)] || {}).status === 'skipped');
+    const anySkipped = mode ? mode === 'unskip' : Array.from({ length: qtyN }).some((_, u) => (tasks[keyOf(u)] || {}).status === 'skipped');
     const nowTs = Date.now();
     for (let u = 0; u < qtyN; u++) {
       const k = keyOf(u);
       const cur = newTasks[k] || { status: 'waiting', duration: 0 };
       if (anySkipped) {
+        // 昔の番号だけの鍵で該当なしになっている台も、一緒に未着手へ戻す
+        const old = `${stepIdx}-${u}`;
+        if (!step?.lotOnce && old !== k && newTasks[old]?.status === 'skipped') newTasks[old] = { ...newTasks[old], status: 'waiting', startTime: null, endTime: null };
         // 🚨 該当なし解除でも「元の秒数・着手時刻」を控える。控えが無いと復旧できない(上の restart と同じ)。
         if (cur.status === 'skipped') newTasks[k] = { status: 'waiting', duration: 0, startTime: null, firstStartTime: null, endTime: null,
           redoReset: { at: nowTs, why: 'unskip', before: Number(cur.duration) || 0, firstStartTime: cur.firstStartTime || null } };
       } else {
-        if (cur.status === 'completed' || cur.status === 'ng') continue; // 完了/NGは保護
+        if (cur.status === 'completed' || cur.status === 'ng' || cur.status === 'reworking') continue; // 完了/NG/修正中は保護
         const captured = (cur.status === 'processing' && cur.startTime)
           ? { ...cur, duration: (cur.duration || 0) + Math.floor((nowTs - cur.startTime) / 1000), startTime: null, firstStartTime: cur.firstStartTime || cur.startTime }
           : cur;
@@ -12153,7 +12203,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     }
     setTasks(newTasks);
     onSave({ tasks: newTasks, status: 'processing' });
-    startUndoTimer({ key: `skiprow-${stepIdx}`, type: 'task', previousTasks });
+    startUndoTimer({ key: `skiprow-${stepIdx}`, type: 'task', previousTasks, verb: anySkipped ? '該当なしを解除' : '該当なしに' });
   };
 
   // まとめて開始ボタンのハンドラ。
@@ -12353,6 +12403,7 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
     const task = tasks[key] || {};
     const isNG = task.status === 'ng';
     const isReworkDone = task.status === 'rework-done';
+    const isReworking = task.status === 'reworking';
     // ロット1回キー(`stepId-lot-k`)は台番号ではなく回数として表示する
     const isLotKey = LOT_ONCE_RE.test(key);
     const unitLabel = isLotKey ? `${completedTaskMenu.unitIdx + 1}回目` : `#${completedTaskMenu.unitIdx + 1}`;
@@ -12360,12 +12411,15 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
       <div className="fixed inset-0 z-[300] bg-black/50 flex items-center justify-center p-4" onClick={() => setCompletedTaskMenu(null)}>
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xs overflow-hidden" onClick={e => e.stopPropagation()}>
           <div className="bg-slate-800 text-white p-3 text-center font-bold">
-            <div>{unitLabel} — {task.status === 'waiting' ? '未着手' : task.status === 'skipped' ? '該当なし' : task.status === 'paused' ? '一時停止中' : isNG ? 'NG判定済み' : isReworkDone ? '修正完了' : '完了済み'}</div>
+            <div>{unitLabel} — {task.status === 'waiting' ? '未着手' : task.status === 'skipped' ? '該当なし' : task.status === 'paused' ? '一時停止中' : isNG ? 'NG判定済み' : isReworking ? '修正作業中' : isReworkDone ? '修正完了' : '完了済み'}</div>
             {task.ngReason && (
               <div className="text-xs font-normal bg-red-900/40 mt-1.5 px-2 py-0.5 rounded inline-block">{isNG ? '理由' : 'NG理由(修正済)'}: {task.ngReason}</div>
             )}
           </div>
           <div className="p-4 space-y-2">
+            {isReworking && (
+              <button onClick={() => { toggleTask(completedTaskMenu.stepIdx, completedTaskMenu.unitIdx); setCompletedTaskMenu(null); }} className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-white font-black text-base flex items-center justify-center gap-2"><CheckCircle2 className="w-5 h-5"/> 修正完了</button>
+            )}
             {(task.status === 'completed') && (
               <>
                 <button onClick={() => handleTaskMenuAction('continue')} className="w-full py-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl text-blue-700 font-bold text-sm flex items-center justify-center gap-2"><PlayCircle className="w-5 h-5"/> 作業の続き</button>
@@ -13830,10 +13884,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                    ? (lotOnceKeysOf(tasks, step).length ? lotOnceKeysOf(tasks, step) : [`${step.id}-lot-0`])
                                    : Array.from({ length: lot.quantity }).map((_, u) => step?.id ? `${step.id}-${u}` : `${sIdx}-${u}`);
                                  // step.id ベース + 旧数値キー 両方を見て、いずれかが skipped 状態を持っていれば skipped 扱い
-                                 const allSkipped = allKeys.every((k, u) => {
-                                   const numKey = `${sIdx}-${u}`;
-                                   return tasks[k]?.status === 'skipped' || tasks[numKey]?.status === 'skipped';
-                                 });
+                                 // 終わった台とNGの台が混ざっていても、残りが全部「該当なし」なら解除できるようにする(そうしないと戻す所が無い)
+                                 const unitStatuses = allKeys.map((k, u) => (tasks[`${sIdx}-${u}`]?.status === 'skipped' ? 'skipped' : (tasks[k] || tasks[`${sIdx}-${u}`])?.status));
+                                 const allSkipped = unitStatuses.includes('skipped') && unitStatuses.every(st => ['skipped', 'completed', 'ng', 'reworking'].includes(st));
                                  // step.id ベース + 旧 ${sIdx}-${u} 数値キーの両方を見る
                                  // (旧コード `k.replace(step?.id || '', sIdx)` は step.id 空文字時に先頭に sIdx を「挿入」してしまうバグだった)
                                  const anyCompleted = allKeys.some((k, u) => {
@@ -13841,36 +13894,18 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                    const t = tasks[k] || tasks[numKey];
                                    return t?.status === 'completed' || t?.status === 'ng' || t?.status === 'reworking';
                                  });
+                                 // 表の行の「該当なし」と同じ決まりを使う: 終わった台とNGの台は残す・時間は控える・取り消しも出る
+                                 //   (以前はここだけ、終わった台の時間を0にして消す作りだった)
                                  const handleSkipStep = () => {
                                    if (allSkipped) {
-                                     // 既に該当なし → 解除確認
                                      if (!confirm(`「${step.title}」の該当なし指定を解除して「未着手」に戻しますか？`)) return;
-                                     const newTasks = { ...tasks };
-                                     // step.id ベース + 旧数値キー 両方を削除 (古いデータに対応)
-                                     // ⚠消したキーは __deleteMapKeys で明示しないとFirestoreに残り、次の同期で該当なしが復活する
-                                     const removed = [];
-                                     allKeys.forEach((k, u) => {
-                                       const numKey = `${sIdx}-${u}`;
-                                       if (newTasks[k]?.status === 'skipped') { delete newTasks[k]; removed.push(k); }
-                                       if (newTasks[numKey]?.status === 'skipped') { delete newTasks[numKey]; removed.push(numKey); }
-                                     });
-                                     setTasks(newTasks);
-                                     onSave({ tasks: newTasks, ...(removed.length ? { __deleteMapKeys: { tasks: removed } } : {}) });
-                                   } else {
-                                     // 該当なしに設定
-                                     if (anyCompleted) {
-                                       if (!confirm(`「${step.title}」は一部に作業実績があります。\n全ての台を「該当なし」に上書きしますか？\n(実績データは破棄されます)`)) return;
-                                     } else {
-                                       if (!confirm(`「${step.title}」を全台「該当なし」にしますか？\n(この工程を実施しない)`)) return;
-                                     }
-                                     const newTasks = { ...tasks };
-                                     const now = Date.now();
-                                     allKeys.forEach(k => {
-                                       newTasks[k] = { status: 'skipped', duration: 0, skipAt: now, firstStartTime: now, endTime: now, workerName: tasks[k]?.workerName || '' };
-                                     });
-                                     setTasks(newTasks);
-                                     onSave({ tasks: newTasks });
+                                     handleSkipRow(sIdx, 'unskip');
+                                     return;
                                    }
+                                   if (!confirm(anyCompleted
+                                     ? `「${step.title}」の、まだ終わっていない台を「該当なし」にしますか？\n（終わった台とNGの台の記録はそのまま残ります）`
+                                     : `「${step.title}」を全台「該当なし」にしますか？\n(この工程を実施しない)`)) return;
+                                   handleSkipRow(sIdx, 'skip');
                                  };
                                  return (
                                    <button
@@ -14026,9 +14061,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                          <span className="text-xs font-mono mt-0.5">{formatTime(task.duration)}</span>
                                        </>
                                      ) : (
-                                       <span className="text-sm font-mono font-bold mt-1">{formatTime(liveSec)}</span>
+                                       <span className="text-sm font-mono font-bold mt-1">{task.status === 'skipped' ? '該当なし' : formatTime(liveSec)}</span>
                                      )}
-                                     {!isNG && cellTgt > 0 && <span className={`text-xs leading-none mt-0.5 font-mono ${cellOver ? 'text-white font-bold' : cellWarn ? 'font-bold' : 'opacity-50'}`} style={cellWarn && !cellOver ? { color: oaCfg.warnColor } : undefined}>{cellOver ? '⏰超過 ' : ''}目標{formatTime(cellTgt)}{cellBN > 1 ? `(${cellBN}台)` : ''}</span>}
+                                     {!isNG && task.status !== 'skipped' && cellTgt > 0 && <span className={`text-xs leading-none mt-0.5 font-mono ${cellOver ? 'text-white font-bold' : cellWarn ? 'font-bold' : 'opacity-50'}`} style={cellWarn && !cellOver ? { color: oaCfg.warnColor } : undefined}>{cellOver ? '⏰超過 ' : ''}目標{formatTime(cellTgt)}{cellBN > 1 ? `(${cellBN}台)` : ''}</span>}
                                      {/* 進捗ゲージ: 経過/目標 をひと目で (緑→警告色→超過で満タン) */}
                                      {task.status === 'processing' && cellTgt > 0 && (
                                        <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-black/20 rounded-b-lg overflow-hidden">
@@ -26825,10 +26860,24 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
     }
   };
 
-  const handleStartWork = () => {
+  const handleStartWork = async () => {
+    // 入荷待ちのロットは、作業を始める時に作業予定へ移す(移さないとマップに出ない)
+    if (lot.location === 'arrival' && !(await saveAndContinue({ location: 'planned' }))) return;
     setExecutionLotId(lot.id);
     onClose();
   };
+
+  // 👀 担当を変える前に「いま誰の担当か・誰が作業中か・届いているか」を見せる(黙って担当を取らない)
+  const nextWorker = step === 'confirm-self' ? myWorker : selectedWorker;
+  const takeover = lotTakeoverInfo(lot, workers, nextWorker?.id);
+  const lotStateNotice = (step === 'confirm-self' || step === 'pick-worker') && (
+    <div data-lot-assign-state className="mb-3 space-y-1.5 text-sm font-bold">
+      {takeover.ownerName && <div className="text-slate-700">いまの担当: {takeover.ownerName}</div>}
+      {takeover.othersWorking.length > 0 && <div className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-amber-900">⚠ {takeover.othersWorking.join('・')} さんが作業中です。声をかけてから進んでください</div>}
+      {takeover.changesOwner && <div className="rounded-lg border border-amber-400 bg-amber-50 px-3 py-2 text-amber-900">進むと、担当が {takeover.ownerName} → {nextWorker?.name} に変わります</div>}
+      {takeover.notArrived && <div className="rounded-lg border border-sky-300 bg-sky-50 px-3 py-2 text-sky-900">🚚 まだ入荷待ちです。物が届いているか確かめてください</div>}
+    </div>
+  );
 
   return (
     <div className="fixed inset-0 z-[200] bg-black/50 flex items-center justify-center p-4 backdrop-blur-sm">
@@ -26839,6 +26888,8 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
           <div className="text-xl font-bold text-slate-800">{lot.model} <span className="text-base font-normal text-slate-500">({lot.orderNo})</span></div>
           <div className="text-xs text-slate-500">{lot.quantity}台 / 入荷: {lot.entryAt ? toDateShort(lot.entryAt) : '-'} / 納期: {fmtDue(lot.dueDate) || '-'}</div>
         </div>
+
+        {lotStateNotice}
 
         {/* Step 1a: 担当者本人モード - 自分で作業確認 */}
         {step === 'confirm-self' && (
@@ -26854,10 +26905,11 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
                 if (!myWorker) return;
                 // 担当者割当時は location を 'planned' に正規化 (zone ID が入った旧データも修正)
                 // ただし 'completed' なら触らない
-                const newLocation = lot.location === 'completed' ? 'completed' : 'planned';
+                // 入荷待ちは、担当を決めただけでは動かさない(まだ届いていない物が作業予定に混ざるため)
+                const newLocation = locationAfterAssign(lot);
                 const ok = await saveAndContinue({ workerId: myWorker.id, location: newLocation });
                 if (ok) setStep('pick-zone');
-              }} className="px-6 py-2 bg-emerald-600 disabled:bg-slate-300 text-white rounded font-bold shadow hover:bg-emerald-700">{busy ? '保存中…' : 'はい・進む'}</button>
+              }} className="px-6 py-2 bg-emerald-600 disabled:bg-slate-300 text-white rounded font-bold shadow hover:bg-emerald-700">{busy ? '保存中…' : takeover.changesOwner ? '担当を代わって進む' : 'はい・進む'}</button>
             </div>
           </>
         )}
@@ -26880,7 +26932,8 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
               <button onClick={async () => {
                 if (!selectedWorker) return;
                 // 担当者割当時は location を 'planned' に正規化 (zone ID が入った旧データも修正)
-                const newLocation = lot.location === 'completed' ? 'completed' : 'planned';
+                // 入荷待ちは、担当を決めただけでは動かさない(まだ届いていない物が作業予定に混ざるため)
+                const newLocation = locationAfterAssign(lot);
                 const ok = await saveAndContinue({ workerId: selectedWorker.id, location: newLocation });
                 if (ok) setStep('pick-zone');
               }} disabled={busy || !selectedWorker} className="px-6 py-2 bg-emerald-600 disabled:bg-slate-300 text-white rounded font-bold shadow hover:bg-emerald-700">{busy ? '保存中…' : '次へ'}</button>
@@ -26933,7 +26986,7 @@ const LotAssignmentModal = ({ lot, workers, mapZones, currentUserName, onClose, 
             <div className="flex justify-end gap-2">
               <button onClick={() => setStep('pick-zone')} className="px-4 py-2 border rounded font-bold text-slate-600 hover:bg-slate-50">戻る</button>
               <button onClick={onClose} className="px-4 py-2 bg-slate-200 text-slate-700 rounded font-bold hover:bg-slate-300" title="作業は後で開始">割当だけ・閉じる</button>
-              <button onClick={handleStartWork} className="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow hover:bg-blue-700 flex items-center gap-2"><Play className="w-4 h-4"/>作業開始</button>
+              <button disabled={busy} onClick={handleStartWork} className="px-6 py-2 bg-blue-600 text-white rounded font-bold shadow hover:bg-blue-700 flex items-center gap-2"><Play className="w-4 h-4"/>作業開始</button>
             </div>
           </>
         )}
@@ -31762,6 +31815,13 @@ const MonthlyReportView = ({ lots = [], workers = [], settings = {}, customTarge
 };
 
 // 🏷 settings は 品目名簿(品目コード → 品名)を引くために受け取る(2026-09-21)。
+// 未完了のまま完了にしたロットの札(理由と責任者も出す)。以前は記録に残るだけで、履歴の画面のどこにも出ていなかった。
+const IncompleteBadge = ({ lot }) => {
+  const info = incompleteCloseInfo(lot);
+  if (!info.count) return null;
+  return <div data-history-incomplete className="mt-0.5 w-fit max-w-full rounded border border-amber-300 bg-amber-50 px-1.5 py-1 text-xs font-bold text-amber-900">⚠ 未完了 {info.count}件のまま完了{info.reason ? `（${info.reason}）` : ''}{info.by ? ` ${info.by}` : ''}</div>;
+};
+
 const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEditLot, onDeleteLot }) => {
   const completedLots = lots.filter(l => l.location === 'completed' || l.status === 'completed');
   const [viewMode, setViewMode] = useState('grid');
@@ -31813,9 +31873,11 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
   const hasMore = allSortedCompletedLots.length > displayLimit;
 
   const downloadCSV = () => {
-    const headers = ['完了日時', '品目コード', '指図番号', 'ユニットNo', 'カテゴリ', '検査項目', '結果', '作業者', '実績時間(秒)', '目標時間(秒)', '達成率(%)'];
+    const headers = ['完了日時', '品目コード', '指図番号', 'ユニットNo', 'カテゴリ', '検査項目', '結果', '作業者', '実績時間(秒)', '目標時間(秒)', '達成率(%)', '未完了の理由', '未完了の責任者'];
     const rows = [];
-    sortedCompletedLots.forEach(lot => {
+    const openInfo = (t) => isClosedIncomplete(t) ? [t.skipReason || '', t.skipBy || ''] : ['', ''];
+    // 画面に出している100件だけでなく、絞り込みに合う物を全部書き出す
+    allSortedCompletedLots.forEach(lot => {
       const d = new Date(compMs(lot) || Date.now());
       const dateStr = isNaN(d.getTime()) ? '-' : d.toLocaleString();
       (lot.steps || []).forEach((step, sIdx) => {
@@ -31826,7 +31888,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
             if (task?.status === 'completed' || task?.status === 'skipped') {
               const eff = task.duration > 0 ? Math.round(((step.targetTime || 60) / task.duration) * 100) : 0;
               const wName = workers.find(w => w.id === task.workerId)?.name || task.workerName || '-';
-              rows.push([dateStr, lot.model, lot.orderNo, `回${k + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff]);
+              rows.push([dateStr, lot.model, lot.orderNo, `回${k + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff, ...openInfo(task)]);
             }
           });
           return;
@@ -31836,7 +31898,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
           if (task?.status === 'completed' || task?.status === 'skipped') {
             const eff = task.duration > 0 ? Math.round(((step.targetTime || 60) / task.duration) * 100) : 0;
             const wName = workers.find(w => w.id === task.workerId)?.name || task.workerName || '-';
-            rows.push([dateStr, lot.model, lot.orderNo, `#${i + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff]);
+            rows.push([dateStr, lot.model, lot.orderNo, `#${i + 1}`, step.category || '', step.title, task.status === 'completed' ? 'OK' : 'N/A', wName, task.duration || 0, step.targetTime || 60, eff, ...openInfo(task)]);
           }
         }
       });
@@ -32019,6 +32081,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                   </div>
                 </div>
                 <div className="text-sm text-slate-600">指図: <span className="font-bold">{lot.orderNo}</span> | <span className="bg-slate-100 px-1.5 rounded">{lot.quantity}台</span></div>
+                <IncompleteBadge lot={lot} />
                 {/* P082: どのテンプレで検査したか(製品 App.jsx:43955 と同じ札) */}
                 <div className="flex items-center gap-1 text-xs font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded px-1.5 py-1 w-fit max-w-full" title={templates?.find(t => t.id === lot.templateId)?.name || ''} data-history-card-template>
                   <ClipboardList className="w-3.5 h-3.5 shrink-0" />
@@ -32032,9 +32095,9 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                   <span>{compMs(lot) ? new Date(compMs(lot)).toLocaleString() : '-'}</span>
                   <button onClick={async (e) => {
                     e.stopPropagation();
-                    if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。`)) return;
+                    if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。${incompleteCloseInfo(lot).count ? `\n\n未完了のまま閉じた ${incompleteCloseInfo(lot).count}件は、「まだ」の状態に戻します。` : ''}`)) return;
                     // 🚨 P014(製品 SS-201 と同じ形): 失敗したら押した人に知らせる。黙って完了のまま残さない。
-                    const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: lot.mapZoneId ? 'planned' : 'arrival', completedAt: null }));
+                    const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: 'planned', completedAt: null, ...(incompleteCloseInfo(lot).count ? { tasks: reopenIncompleteTasks(lot), incompleteReason: null, incompleteResponsible: null } : {}) }));
                     if (!mayCloseAfterSave(r)) { alert(SAVE_REFUSED_MESSAGE); return; }
                   }} className="text-xs bg-amber-100 text-amber-700 hover:bg-amber-200 min-h-11 px-2 rounded font-bold flex items-center gap-1 shrink-0" title="完了を取り消して検査リストへ戻す"><RotateCcw className="w-3 h-3"/> 検査リストへ復帰</button>
                 </div>
@@ -32061,7 +32124,7 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                   return (
                   <tr key={lot.id} className="hover:bg-slate-50 transition-colors">
                     <td className="p-3 text-slate-500 text-xs whitespace-nowrap">{compMs(lot) ? new Date(compMs(lot)).toLocaleString() : '-'}</td>
-                    <td className="p-3 font-bold text-slate-800">{lot.orderNo}</td>
+                    <td className="p-3 font-bold text-slate-800">{lot.orderNo}<IncompleteBadge lot={lot} /></td>
                     <td className="p-3 font-bold text-slate-700">
                       {lot.model}
                       {/* 🏷 品名(品目テキスト)。品目コードだけでは何の部品か分からない(2026-09-21 清水さん) */}
@@ -32077,9 +32140,9 @@ const HistoryView = ({ lots, workers, templates, settings = null, saveData, onEd
                       <div className="flex justify-end gap-1.5">
                         <button onClick={() => setViewGridLot(lot)} className="p-1.5 border rounded hover:bg-indigo-50 text-indigo-600 bg-white transition-colors" title="作業表で見る（工程×台）"><LayoutGrid className="w-4 h-4" /></button>
                         <button onClick={async () => {
-                          if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。`)) return;
+                          if (!confirm(`このロット（${lot.model} / ${lot.orderNo}）を検査リストへ復帰しますか？\n完了を取り消し、再度作業ができるようになります（実績は残ります）。${incompleteCloseInfo(lot).count ? `\n\n未完了のまま閉じた ${incompleteCloseInfo(lot).count}件は、「まだ」の状態に戻します。` : ''}`)) return;
                           // 🚨 P014: 上のカードと必ず同じ形(片方だけ直すと「表からは戻せない」が残る)
-                          const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: lot.mapZoneId ? 'planned' : 'arrival', completedAt: null }));
+                          const r = await settleSaveBriefly(saveData('lots', lot.id, { status: 'paused', location: 'planned', completedAt: null, ...(incompleteCloseInfo(lot).count ? { tasks: reopenIncompleteTasks(lot), incompleteReason: null, incompleteResponsible: null } : {}) }));
                           if (!mayCloseAfterSave(r)) { alert(SAVE_REFUSED_MESSAGE); return; }
                         }} className="p-1.5 border rounded hover:bg-amber-50 text-amber-600 bg-white transition-colors" title="検査リストへ復帰（完了を取り消す）"><RotateCcw className="w-4 h-4" /></button>
                         <button onClick={() => setReportLot(lot)} className="p-1.5 border rounded hover:bg-green-50 text-green-600 bg-white transition-colors" title="成績表プレビュー"><Printer className="w-4 h-4" /></button>
@@ -37061,11 +37124,11 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
        )}
        {!EMBED_MAP && (
        <div className={`${chromeBoxCls} z-50`} style={chromeRows} data-chrome="header"><div className="overflow-hidden">{/* 📐 ⤢広く使う の間は 1fr→0fr で畳む(製品と同じ入れ物) */}
-       <header data-fs="header" className="h-14 bg-slate-800 text-white flex items-center justify-between px-6 shadow-md z-50 shrink-0">
-         <div className="flex items-center gap-3">
+       <header data-fs="header" className="h-14 bg-slate-800 text-white flex items-center justify-between gap-2 px-3 min-[1440px]:px-6 shadow-md z-50 shrink-0 overflow-x-auto">
+         <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
            <div className="bg-blue-600 p-1.5 rounded"><Layout className="w-5 h-5 text-white" /></div>
            <h1 className="font-bold text-base tracking-tight whitespace-nowrap">部品検査</h1>
-           <div className="h-6 w-px bg-slate-600 mx-1"/>
+           <div className="h-6 w-px bg-slate-600 mx-1 hidden min-[1440px]:block"/>
            {currentUserName ? (
              <div className="flex items-center gap-1.5 bg-slate-700 rounded-full pl-2 pr-1 py-0.5">
                <User className="w-3.5 h-3.5 text-emerald-400"/>
@@ -37082,7 +37145,7 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
              </select>
            )}
          </div>
-         <div className="flex items-center gap-4">
+         <div className="flex items-center gap-2 min-[1440px]:gap-4 shrink-0">
            <div className="flex bg-slate-200 p-1 rounded-lg">
               {[
                 { id: 'main', label: '現場マップ', icon: MapIcon },
@@ -37097,14 +37160,14 @@ bindContactHelpers({ dueMsOf, fmtDue, toMsAny, getEffectiveTargetTime, getLotEla
                 <button
                   key={tab.id}
                   onClick={() => { setActiveTab(tab.id); setViewMode('dashboard'); }}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-bold transition-all ${(TAB_PARENT[activeTab] || activeTab) === tab.id ? 'bg-white shadow text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
+                  className={`flex items-center gap-2 px-2 min-[1440px]:px-3 py-1.5 min-h-10 rounded-md text-sm font-bold whitespace-nowrap transition-all ${(TAB_PARENT[activeTab] || activeTab) === tab.id ? 'bg-white shadow text-blue-600' : 'text-slate-500 hover:text-slate-700'}`}
                 >
-                  <tab.icon className="w-4 h-4" /> {tab.label}
+                  <tab.icon className="w-4 h-4 hidden min-[1440px]:block" /> {tab.label}
                   {tab.id === 'contact' && <span className="relative inline-block w-0 h-4"><ContactTabBadge hub={contactHub} /></span>}
                 </button>
               ))}
            </div>
-           <div className="flex items-center gap-1">
+           <div className="flex items-center gap-1 shrink-0 sticky right-0 bg-slate-800 pl-1">
              {/* 💡 P028 アプリへの要望・不具合。設定でOFFにしたら入口ごと消える */}
              {feedbackConfigOf(contactShared).enabled && <FeedbackButton compact onClick={() => setFeedbackOpen(true)} />}
              {/* 🚚 P142 これから来るもの(到着予定の一覧)。連絡を入れている時だけ */}
