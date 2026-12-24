@@ -12163,24 +12163,28 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
   };
 
   // 工程ごと「該当なし」: その工程の全台を該当なしにする。既に該当なしがあれば解除して未着手へ戻す。
-  const handleSkipRow = (stepIdx) => {
+  // mode: 'skip' | 'unskip' を渡すとその向きだけ行う(カード表示のボタン)。無ければ今の状態から決める(表の行)。
+  const handleSkipRow = (stepIdx, mode = null) => {
     const step = localSteps[stepIdx];
     // ロット1回工程: 台数ではなく回数キー(lot-k)を対象にする
     const qtyN = step?.lotOnce ? lotOnceCountOf(tasks, step) : (lot.quantity || 1);
     const keyOf = (u) => step?.lotOnce ? `${step.id}-lot-${u}` : (step?.id ? `${step.id}-${u}` : `${stepIdx}-${u}`);
     const previousTasks = { ...tasks };
     const newTasks = { ...tasks };
-    const anySkipped = Array.from({ length: qtyN }).some((_, u) => (tasks[keyOf(u)] || {}).status === 'skipped');
+    const anySkipped = mode ? mode === 'unskip' : Array.from({ length: qtyN }).some((_, u) => (tasks[keyOf(u)] || {}).status === 'skipped');
     const nowTs = Date.now();
     for (let u = 0; u < qtyN; u++) {
       const k = keyOf(u);
       const cur = newTasks[k] || { status: 'waiting', duration: 0 };
       if (anySkipped) {
+        // 昔の番号だけの鍵で該当なしになっている台も、一緒に未着手へ戻す
+        const old = `${stepIdx}-${u}`;
+        if (!step?.lotOnce && old !== k && newTasks[old]?.status === 'skipped') newTasks[old] = { ...newTasks[old], status: 'waiting', startTime: null, endTime: null };
         // 🚨 該当なし解除でも「元の秒数・着手時刻」を控える。控えが無いと復旧できない(上の restart と同じ)。
         if (cur.status === 'skipped') newTasks[k] = { status: 'waiting', duration: 0, startTime: null, firstStartTime: null, endTime: null,
           redoReset: { at: nowTs, why: 'unskip', before: Number(cur.duration) || 0, firstStartTime: cur.firstStartTime || null } };
       } else {
-        if (cur.status === 'completed' || cur.status === 'ng') continue; // 完了/NGは保護
+        if (cur.status === 'completed' || cur.status === 'ng' || cur.status === 'reworking') continue; // 完了/NG/修正中は保護
         const captured = (cur.status === 'processing' && cur.startTime)
           ? { ...cur, duration: (cur.duration || 0) + Math.floor((nowTs - cur.startTime) / 1000), startTime: null, firstStartTime: cur.firstStartTime || cur.startTime }
           : cur;
@@ -13866,10 +13870,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                    ? (lotOnceKeysOf(tasks, step).length ? lotOnceKeysOf(tasks, step) : [`${step.id}-lot-0`])
                                    : Array.from({ length: lot.quantity }).map((_, u) => step?.id ? `${step.id}-${u}` : `${sIdx}-${u}`);
                                  // step.id ベース + 旧数値キー 両方を見て、いずれかが skipped 状態を持っていれば skipped 扱い
-                                 const allSkipped = allKeys.every((k, u) => {
-                                   const numKey = `${sIdx}-${u}`;
-                                   return tasks[k]?.status === 'skipped' || tasks[numKey]?.status === 'skipped';
-                                 });
+                                 // 終わった台とNGの台が混ざっていても、残りが全部「該当なし」なら解除できるようにする(そうしないと戻す所が無い)
+                                 const unitStatuses = allKeys.map((k, u) => (tasks[`${sIdx}-${u}`]?.status === 'skipped' ? 'skipped' : (tasks[k] || tasks[`${sIdx}-${u}`])?.status));
+                                 const allSkipped = unitStatuses.includes('skipped') && unitStatuses.every(st => ['skipped', 'completed', 'ng', 'reworking'].includes(st));
                                  // step.id ベース + 旧 ${sIdx}-${u} 数値キーの両方を見る
                                  // (旧コード `k.replace(step?.id || '', sIdx)` は step.id 空文字時に先頭に sIdx を「挿入」してしまうバグだった)
                                  const anyCompleted = allKeys.some((k, u) => {
@@ -13877,36 +13880,18 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                    const t = tasks[k] || tasks[numKey];
                                    return t?.status === 'completed' || t?.status === 'ng' || t?.status === 'reworking';
                                  });
+                                 // 表の行の「該当なし」と同じ決まりを使う: 終わった台とNGの台は残す・時間は控える・取り消しも出る
+                                 //   (以前はここだけ、終わった台の時間を0にして消す作りだった)
                                  const handleSkipStep = () => {
                                    if (allSkipped) {
-                                     // 既に該当なし → 解除確認
                                      if (!confirm(`「${step.title}」の該当なし指定を解除して「未着手」に戻しますか？`)) return;
-                                     const newTasks = { ...tasks };
-                                     // step.id ベース + 旧数値キー 両方を削除 (古いデータに対応)
-                                     // ⚠消したキーは __deleteMapKeys で明示しないとFirestoreに残り、次の同期で該当なしが復活する
-                                     const removed = [];
-                                     allKeys.forEach((k, u) => {
-                                       const numKey = `${sIdx}-${u}`;
-                                       if (newTasks[k]?.status === 'skipped') { delete newTasks[k]; removed.push(k); }
-                                       if (newTasks[numKey]?.status === 'skipped') { delete newTasks[numKey]; removed.push(numKey); }
-                                     });
-                                     setTasks(newTasks);
-                                     onSave({ tasks: newTasks, ...(removed.length ? { __deleteMapKeys: { tasks: removed } } : {}) });
-                                   } else {
-                                     // 該当なしに設定
-                                     if (anyCompleted) {
-                                       if (!confirm(`「${step.title}」は一部に作業実績があります。\n全ての台を「該当なし」に上書きしますか？\n(実績データは破棄されます)`)) return;
-                                     } else {
-                                       if (!confirm(`「${step.title}」を全台「該当なし」にしますか？\n(この工程を実施しない)`)) return;
-                                     }
-                                     const newTasks = { ...tasks };
-                                     const now = Date.now();
-                                     allKeys.forEach(k => {
-                                       newTasks[k] = { status: 'skipped', duration: 0, skipAt: now, firstStartTime: now, endTime: now, workerName: tasks[k]?.workerName || '' };
-                                     });
-                                     setTasks(newTasks);
-                                     onSave({ tasks: newTasks });
+                                     handleSkipRow(sIdx, 'unskip');
+                                     return;
                                    }
+                                   if (!confirm(anyCompleted
+                                     ? `「${step.title}」の、まだ終わっていない台を「該当なし」にしますか？\n（終わった台とNGの台の記録はそのまま残ります）`
+                                     : `「${step.title}」を全台「該当なし」にしますか？\n(この工程を実施しない)`)) return;
+                                   handleSkipRow(sIdx, 'skip');
                                  };
                                  return (
                                    <button
@@ -14062,9 +14047,9 @@ const WorkExecutionModal = ({ lot: _lotProp, itemMaster = null, onSwitchLot = nu
                                          <span className="text-xs font-mono mt-0.5">{formatTime(task.duration)}</span>
                                        </>
                                      ) : (
-                                       <span className="text-sm font-mono font-bold mt-1">{formatTime(liveSec)}</span>
+                                       <span className="text-sm font-mono font-bold mt-1">{task.status === 'skipped' ? '該当なし' : formatTime(liveSec)}</span>
                                      )}
-                                     {!isNG && cellTgt > 0 && <span className={`text-xs leading-none mt-0.5 font-mono ${cellOver ? 'text-white font-bold' : cellWarn ? 'font-bold' : 'opacity-50'}`} style={cellWarn && !cellOver ? { color: oaCfg.warnColor } : undefined}>{cellOver ? '⏰超過 ' : ''}目標{formatTime(cellTgt)}{cellBN > 1 ? `(${cellBN}台)` : ''}</span>}
+                                     {!isNG && task.status !== 'skipped' && cellTgt > 0 && <span className={`text-xs leading-none mt-0.5 font-mono ${cellOver ? 'text-white font-bold' : cellWarn ? 'font-bold' : 'opacity-50'}`} style={cellWarn && !cellOver ? { color: oaCfg.warnColor } : undefined}>{cellOver ? '⏰超過 ' : ''}目標{formatTime(cellTgt)}{cellBN > 1 ? `(${cellBN}台)` : ''}</span>}
                                      {/* 進捗ゲージ: 経過/目標 をひと目で (緑→警告色→超過で満タン) */}
                                      {task.status === 'processing' && cellTgt > 0 && (
                                        <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-black/20 rounded-b-lg overflow-hidden">
